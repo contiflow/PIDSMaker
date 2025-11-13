@@ -169,3 +169,5 @@ nohup.out
 artifacts/
 data/
 docs/site/
+logs/ 
+*.tar

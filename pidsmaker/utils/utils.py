@@ -1,5 +1,6 @@
 import csv
 import hashlib
+import inspect
 import os
 import random
 import re
@@ -359,7 +360,23 @@ def log(msg: str, return_line=False, pre_return_line=False, *args, **kwargs):
 
     now = datetime.now()
     timestamp = now.strftime("%Y-%m-%d %H:%M:%S")
-    print(f"{timestamp} - {msg}", *args, **kwargs)
+    
+    # Get caller's file name and function name
+    # Skip log-related wrapper functions to find the actual caller
+    skip_functions = {'log', 'log_tqdm'}
+    stack = inspect.stack()
+    caller_frame = None
+    for frame_info in stack[1:]:  # Skip current frame (log function itself)
+        if frame_info.function not in skip_functions:
+            caller_frame = frame_info
+            break
+    
+    if caller_frame:
+        caller_file = os.path.basename(caller_frame.filename)
+        caller_func = caller_frame.function
+        print(f"{timestamp} [{caller_file}:{caller_func}] - {msg}", *args, **kwargs)
+    else:
+        print(f"{timestamp} - {msg}", *args, **kwargs)
 
     if return_line:
         print("")
@@ -548,6 +565,49 @@ def compute_class_weights(labels, num_classes):
     class_weights[non_zero_classes] = total_count / (num_classes * class_counts[non_zero_classes])
 
     return class_weights
+
+
+def parse_class_weights(class_weights_cfg, num_classes):
+    """
+    Parse class weights provided via configuration.
+
+    Parameters
+    ----------
+    class_weights_cfg: Optional[Union[str, list, tuple]]
+        The raw configuration entry. Accepts comma-separated string, list or tuple.
+    num_classes: int
+        Expected number of classes.
+    """
+    if class_weights_cfg is None:
+        return None
+
+    # Accept literal "none" or empty values
+    if isinstance(class_weights_cfg, str):
+        weights_str = class_weights_cfg.strip()
+        if weights_str == "" or weights_str.lower() == "none":
+            return None
+        if weights_str.startswith("[") and weights_str.endswith("]"):
+            weights_str = weights_str[1:-1]
+        weight_tokens = [w.strip() for w in weights_str.split(",") if w.strip() != ""]
+    elif isinstance(class_weights_cfg, (list, tuple)):
+        weight_tokens = list(class_weights_cfg)
+    else:
+        raise ValueError(
+            f"Unsupported class weight configuration type: {type(class_weights_cfg)}"
+        )
+
+    if len(weight_tokens) != num_classes:
+        raise ValueError(
+            f"Invalid number of class weights ({len(weight_tokens)}). "
+            f"Expected {num_classes}."
+        )
+
+    try:
+        weights = torch.tensor([float(w) for w in weight_tokens], dtype=torch.float)
+    except ValueError as exc:
+        raise ValueError(f"Failed to parse class weights: {weight_tokens}") from exc
+
+    return weights
 
 
 def calculate_average_from_file(filename):

@@ -1,0 +1,36 @@
+===== 问题 92 =====
+You will be provided with a time-ordered sequence of system log entries. Each entry is denoted as a system event in the format: subject,event_type,object. Your task is to perform a comprehensive analysis based on three distinct dimensions: 1.Temporal Analysis: Investigate the chronological order of events to identify sequential patterns between different events. 2.Contextual Analysis: Model the context by constructing a neighborhood graph centered on a subject or object. 3.Propagation Analysis: Track the propagation of system events from a subject or object to understand its evolutionary path.After the analysis, please assign scores to each of the three dimensions (1-5). The output must be a json format: {"temporal_score": %.2f, "contextual_score": %.2f, "propagation_score": %.2f}.
+bin bash,CLONE,bin bash
+bin bash,OPEN,proc 17 status
+bin bash,READ,proc 17 status
+bin bash,OPEN,proc filesystems
+bin bash,READ,proc filesystems
+usr bin fluxbox,CLONE,usr bin fluxbox
+usr bin fluxbox,EXECUTE,bin bash
+usr bin fluxbox,OPEN,proc filesystems
+usr bin fluxbox,READ,proc filesystems
+usr bin fluxbox,OPEN,run shm org chromium XgSkbC
+usr bin fluxbox,UNLINK,run shm org chromium XgSkbC
+usr bin fluxbox,READ,run shm org chromium XgSkbC
+usr bin fluxbox,OPEN,run shm org chromium j0HLxq
+usr bin fluxbox,UNLINK,run shm org chromium j0HLxq
+usr bin fluxbox,READ,run shm org chromium j0HLxq
+usr bin fluxbox,OPEN,run shm org chromium iYa5aF
+usr bin fluxbox,UNLINK,run shm org chromium iYa5aF
+usr bin fluxbox,READ,run shm org chromium iYa5aF
+usr bin fluxbox,OPEN,run shm org chromium uUZyDv
+usr bin fluxbox,UNLINK,run shm org chromium uUZyDv
+usr bin fluxbox,READ,run shm org chromium uUZyDv
+usr bin fluxbox,OPEN,run shm org chromium whJ2cV
+usr bin fluxbox,UNLINK,run shm org chromium whJ2cV
+usr bin fluxbox,READ,run shm org chromium whJ2cV
+usr bin fluxbox,OPEN,run shm org chromium w8cv7G
+usr bin fluxbox,UNLINK,run shm org chromium w8cv7G
+usr bin fluxbox,READ,run shm org chromium w8cv7G
+
+--- 回答 ---
+{
+  "temporal_score": 4.80,
+  "contextual_score": 4.60,
+  "propagation_score": 4.70
+}

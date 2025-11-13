@@ -1,0 +1,38 @@
+===== 问题 100 =====
+You will be provided with a time-ordered sequence of system log entries. Each entry is denoted as a system event in the format: subject,event_type,object. Your task is to perform a comprehensive analysis based on three distinct dimensions: 1.Temporal Analysis: Investigate the chronological order of events to identify sequential patterns between different events. 2.Contextual Analysis: Model the context by constructing a neighborhood graph centered on a subject or object. 3.Propagation Analysis: Track the propagation of system events from a subject or object to understand its evolutionary path. After the analysis, please provide potential causal relations between subjects or objects in descending order of confidence level (0-5). The output must be a json list: [{"subject": "", "object": "", "confidence level": %.2f}]
+1AA5BAA8-2ADC-40B7-A96E-2844759D7019,EVENT_OPEN,A4541D05-B294-4916-B09D-C8CAE6952B4B
+1AA5BAA8-2ADC-40B7-A96E-2844759D7019,EVENT_OPEN,C4CF784D-1E4E-4C5C-ADA7-94DAFC4CC325
+C790FEB7-53A4-4968-8F80-BEBEC9E03AD1,EVENT_OPEN,A4541D05-B294-4916-B09D-C8CAE6952B4B
+C790FEB7-53A4-4968-8F80-BEBEC9E03AD1,EVENT_OPEN,C4CF784D-1E4E-4C5C-ADA7-94DAFC4CC325
+75E0EC00-A116-418F-A97A-B0F0DB4507F8,EVENT_OPEN,A4541D05-B294-4916-B09D-C8CAE6952B4B
+
+--- 回答 ---
+```json
+[
+  {
+    "subject": "1AA5BAA8-2ADC-40B7-A96E-2844759D7019",
+    "object": "A4541D05-B294-4916-B09D-C8CAE6952B4B",
+    "confidence level": 4.80
+  },
+  {
+    "subject": "1AA5BAA8-2ADC-40B7-A96E-2844759D7019",
+    "object": "C4CF784D-1E4E-4C5C-ADA7-94DAFC4CC325",
+    "confidence level": 4.70
+  },
+  {
+    "subject": "C790FEB7-53A4-4968-8F80-BEBEC9E03AD1",
+    "object": "A4541D05-B294-4916-B09D-C8CAE6952B4B",
+    "confidence level": 4.60
+  },
+  {
+    "subject": "C790FEB7-53A4-4968-8F80-BEBEC9E03AD1",
+    "object": "C4CF784D-1E4E-4C5C-ADA7-94DAFC4CC325",
+    "confidence level": 4.50
+  },
+  {
+    "subject": "75E0EC00-A116-418F-A97A-B0F0DB4507F8",
+    "object": "A4541D05-B294-4916-B09D-C8CAE6952B4B",
+    "confidence level": 4.30
+  }
+]
+```

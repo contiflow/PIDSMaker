@@ -1,0 +1,48 @@
+===== 问题 21 =====
+You will be provided with a time-ordered sequence of system log entries. Each entry is denoted as a system event in the format: subject,event_type,object. Your task is to perform a comprehensive analysis based on three distinct dimensions: 1.Temporal Analysis: Investigate the chronological order of events to identify sequential patterns between different events. 2.Contextual Analysis: Model the context by constructing a neighborhood graph centered on a subject or object. 3.Propagation Analysis: Track the propagation of system events from a subject or object to understand its evolutionary path.After the analysis, please assign scores to each of the three dimensions (1-5). The output must be a json format: {"temporal_score": %.2f, "contextual_score": %.2f, "propagation_score": %.2f}.
+firefox,CREATE_OBJECT,dev shm org chromium kwCiyZ
+firefox,UNLINK,dev shm org chromium kwCiyZ
+firefox,TRUNCATE,dev shm org chromium kwCiyZ
+firefox,READ,dev shm org chromium kwCiyZ
+firefox,CLOSE,dev shm org chromium kwCiyZ
+firefox,CLONE,firefox
+firefox,CREATE_OBJECT,dev shm org chromium rAZ8jo
+firefox,UNLINK,dev shm org chromium rAZ8jo
+firefox,TRUNCATE,dev shm org chromium rAZ8jo
+firefox,READ,dev shm org chromium rAZ8jo
+firefox,CLOSE,dev shm org chromium rAZ8jo
+firefox,EXIT,firefox
+firefox,UNIT,firefox
+firefox,FORK,firefox
+firefox,CREATE_OBJECT,dev shm org chromium aYRJVC
+firefox,CLOSE,dev shm org chromium aYRJVC
+firefox,UNLINK,dev shm org chromium aYRJVC
+firefox,OPEN,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries A5698EE66D632B5489CD7F132754D96BB7B1B493
+firefox,READ,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries A5698EE66D632B5489CD7F132754D96BB7B1B493
+firefox,CLOSE,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries A5698EE66D632B5489CD7F132754D96BB7B1B493
+firefox,RENAME,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries A5698EE66D632B5489CD7F132754D96BB7B1B493
+firefox,CREATE_OBJECT,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries A5698EE66D632B5489CD7F132754D96BB7B1B493
+firefox,WRITE,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries A5698EE66D632B5489CD7F132754D96BB7B1B493
+firefox,TRUNCATE,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries A5698EE66D632B5489CD7F132754D96BB7B1B493
+firefox,CREATE_OBJECT,dev shm org chromium 4dyZPc
+firefox,CLOSE,dev shm org chromium 4dyZPc
+firefox,UNLINK,dev shm org chromium 4dyZPc
+firefox,CREATE_OBJECT,home admin  mozilla firefox wyd8o2f2 default datareporting archived 2018-04 1523638711730 1725a3d1-0710-47fa-8cad-3a2a7e21a364 main jsonlz4 tmp
+firefox,WRITE,home admin  mozilla firefox wyd8o2f2 default datareporting archived 2018-04 1523638711730 1725a3d1-0710-47fa-8cad-3a2a7e21a364 main jsonlz4 tmp
+firefox,CLOSE,home admin  mozilla firefox wyd8o2f2 default datareporting archived 2018-04 1523638711730 1725a3d1-0710-47fa-8cad-3a2a7e21a364 main jsonlz4 tmp
+firefox,RENAME,home admin  mozilla firefox wyd8o2f2 default datareporting archived 2018-04 1523638711730 1725a3d1-0710-47fa-8cad-3a2a7e21a364 main jsonlz4 tmp
+firefox,UNLINK,home admin  cache mozilla firefox wyd8o2f2 default cache2 doomed 1129893456
+firefox,CREATE_OBJECT,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries EAD29A79D0C803A8A1950E7B9D340157A5E72D2B
+firefox,WRITE,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries EAD29A79D0C803A8A1950E7B9D340157A5E72D2B
+firefox,TRUNCATE,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries EAD29A79D0C803A8A1950E7B9D340157A5E72D2B
+firefox,CLOSE,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries EAD29A79D0C803A8A1950E7B9D340157A5E72D2B
+firefox,OPEN,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries EAD29A79D0C803A8A1950E7B9D340157A5E72D2B
+firefox,READ,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries EAD29A79D0C803A8A1950E7B9D340157A5E72D2B
+firefox,UNLINK,home admin  cache mozilla firefox wyd8o2f2 default cache2 doomed 1727822881
+
+--- 回答 ---
+{
+  "temporal_score": 4.80,
+  "contextual_score": 4.60,
+  "propagation_score": 4.70
+}

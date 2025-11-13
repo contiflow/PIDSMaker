@@ -1,0 +1,36 @@
+===== 问题 64 =====
+You will be provided with a time-ordered sequence of system log entries. Each entry is denoted as a system event in the format: subject,event_type,object. Your task is to perform a comprehensive analysis based on three distinct dimensions: 1.Temporal Analysis: Investigate the chronological order of events to identify sequential patterns between different events. 2.Contextual Analysis: Model the context by constructing a neighborhood graph centered on a subject or object. 3.Propagation Analysis: Track the propagation of system events from a subject or object to understand its evolutionary path.After the analysis, please assign scores to each of the three dimensions (1-5). The output must be a json format: {"temporal_score": %.2f, "contextual_score": %.2f, "propagation_score": %.2f}.
+home admin Downloads firefox firefox,CLONE,home admin Downloads firefox firefox
+home admin Downloads firefox firefox,EXECUTE,home admin Downloads firefox firefox
+home admin Downloads firefox firefox,OPEN,home admin  mozilla firefox pe11scpa default datareporting session-state json
+home admin Downloads firefox firefox,READ,home admin  mozilla firefox pe11scpa default datareporting session-state json
+home admin Downloads firefox firefox,OPEN,home admin  cache mozilla firefox pe11scpa default cache2 entries BFE280DFA83ED1B7949A745282CB9AECEC564506
+home admin Downloads firefox firefox,READ,home admin  cache mozilla firefox pe11scpa default cache2 entries BFE280DFA83ED1B7949A745282CB9AECEC564506
+home admin Downloads firefox firefox,WRITE,home admin  cache mozilla firefox pe11scpa default cache2 entries BFE280DFA83ED1B7949A745282CB9AECEC564506
+home admin Downloads firefox firefox,UNLINK,home admin  cache mozilla firefox pe11scpa default cache2 entries BFE280DFA83ED1B7949A745282CB9AECEC564506
+home admin Downloads firefox firefox,OPEN,home admin  cache mozilla firefox pe11scpa default cache2 entries 868CA38F1C4C4A0A02B58FDC1FEA18952546615D
+home admin Downloads firefox firefox,READ,home admin  cache mozilla firefox pe11scpa default cache2 entries 868CA38F1C4C4A0A02B58FDC1FEA18952546615D
+home admin Downloads firefox firefox,WRITE,home admin  cache mozilla firefox pe11scpa default cache2 entries 868CA38F1C4C4A0A02B58FDC1FEA18952546615D
+home admin Downloads firefox firefox,UNLINK,home admin  cache mozilla firefox pe11scpa default cache2 entries 868CA38F1C4C4A0A02B58FDC1FEA18952546615D
+home admin Downloads firefox firefox,OPEN,home admin Downloads firefox firefox
+home admin Downloads firefox firefox,OPEN,proc 5108 status
+home admin Downloads firefox firefox,READ,proc 5108 status
+home admin Downloads firefox firefox,OPEN,home admin  cache mozilla firefox pe11scpa default cache2 entries F0238C75B934C9718D57C098933066F10F8EC250
+home admin Downloads firefox firefox,READ,home admin  cache mozilla firefox pe11scpa default cache2 entries F0238C75B934C9718D57C098933066F10F8EC250
+home admin Downloads firefox firefox,WRITE,home admin  cache mozilla firefox pe11scpa default cache2 entries F0238C75B934C9718D57C098933066F10F8EC250
+home admin Downloads firefox firefox,UNLINK,home admin  cache mozilla firefox pe11scpa default cache2 entries F0238C75B934C9718D57C098933066F10F8EC250
+home admin Downloads firefox firefox,OPEN,proc 8 stat
+home admin Downloads firefox firefox,READ,proc 8 stat
+home admin Downloads firefox firefox,OPEN,proc 1393 stat
+home admin Downloads firefox firefox,READ,proc 1393 stat
+home admin Downloads firefox firefox,OPEN,home admin  cache mozilla firefox pe11scpa default thumbnails d6c4c026ba5174d9a93ea8ec1429f5ca png tmp
+home admin Downloads firefox firefox,WRITE,home admin  cache mozilla firefox pe11scpa default thumbnails d6c4c026ba5174d9a93ea8ec1429f5ca png tmp
+home admin Downloads firefox firefox,READ,home admin  cache mozilla firefox pe11scpa default thumbnails d6c4c026ba5174d9a93ea8ec1429f5ca png tmp
+home admin Downloads firefox firefox,OPEN,run shm pulse-shm-1979143418
+
+--- 回答 ---
+{
+  "temporal_score": 4.80,
+  "contextual_score": 4.60,
+  "propagation_score": 4.70
+}

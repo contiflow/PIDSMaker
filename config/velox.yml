@@ -6,6 +6,22 @@ detection:
   graph_preprocessing:
     intra_graph_batching:
       used_methods: edges
+    edge_features: edge_type
+    
   gnn_training:
     encoder:
       used_methods: none # uses only a linear layer
+    decoder:
+      predict_edge_type:
+        class_weights: "[5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0]"
+# "[4.6389, 4.6678, 4.6809, 4.6717, 4.6389, 4.5333, 4.6389, 4.5667, 4.6912, 4.6389]"
+# 4.6389
+# 4.6678
+# 4.6809
+# 4.6717
+# 4.6389
+# 4.5333
+# 4.6389
+# 4.5667
+# 4.6912
+# 4.6389

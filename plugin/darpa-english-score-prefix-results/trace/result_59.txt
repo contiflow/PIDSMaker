@@ -1,0 +1,41 @@
+===== 问题 59 =====
+You will be provided with a time-ordered sequence of system log entries. Each entry is denoted as a system event in the format: subject,event_type,object. Your task is to perform a comprehensive analysis based on three distinct dimensions: 1.Temporal Analysis: Investigate the chronological order of events to identify sequential patterns between different events. 2.Contextual Analysis: Model the context by constructing a neighborhood graph centered on a subject or object. 3.Propagation Analysis: Track the propagation of system events from a subject or object to understand its evolutionary path.After the analysis, please assign scores to each of the three dimensions (1-5). The output must be a json format: {"temporal_score": %.2f, "contextual_score": %.2f, "propagation_score": %.2f}.
+firefox,CLONE,firefox
+firefox,EXIT,firefox
+firefox,UNIT,firefox
+firefox,FORK,firefox
+firefox,CREATE_OBJECT,dev shm org chromium QEBy71
+firefox,UNLINK,dev shm org chromium QEBy71
+firefox,TRUNCATE,dev shm org chromium QEBy71
+firefox,READ,dev shm org chromium QEBy71
+firefox,CLOSE,dev shm org chromium QEBy71
+firefox,CREATE_OBJECT,dev shm org chromium iVKYQD
+firefox,CLOSE,dev shm org chromium iVKYQD
+firefox,UNLINK,dev shm org chromium iVKYQD
+firefox,CREATE_OBJECT,home admin  cache mozilla firefox wyd8o2f2 default thumbnails 557bec696d921b826f4e0a8215a66779 png tmp
+firefox,WRITE,home admin  cache mozilla firefox wyd8o2f2 default thumbnails 557bec696d921b826f4e0a8215a66779 png tmp
+firefox,CLOSE,home admin  cache mozilla firefox wyd8o2f2 default thumbnails 557bec696d921b826f4e0a8215a66779 png tmp
+firefox,RENAME,home admin  cache mozilla firefox wyd8o2f2 default thumbnails 557bec696d921b826f4e0a8215a66779 png tmp
+firefox,CREATE_OBJECT,dev shm org chromium ctaBBs
+firefox,CLOSE,dev shm org chromium ctaBBs
+firefox,UNLINK,dev shm org chromium ctaBBs
+firefox,CREATE_OBJECT,dev shm org chromium WNd02t
+firefox,CLOSE,dev shm org chromium WNd02t
+firefox,UNLINK,dev shm org chromium WNd02t
+firefox,CREATE_OBJECT,dev shm org chromium t0e9NY
+firefox,CLOSE,dev shm org chromium t0e9NY
+firefox,UNLINK,dev shm org chromium t0e9NY
+firefox,CREATE_OBJECT,dev shm org chromium 5PFlj4
+firefox,CLOSE,dev shm org chromium 5PFlj4
+firefox,UNLINK,dev shm org chromium 5PFlj4
+firefox,UNLINK,home admin  cache mozilla firefox wyd8o2f2 default cache2 doomed 1459532212
+firefox,CREATE_OBJECT,dev shm org chromium D67hD1
+firefox,CLOSE,dev shm org chromium D67hD1
+firefox,UNLINK,dev shm org chromium D67hD1
+
+--- 回答 ---
+{
+  "temporal_score": 4.80,
+  "contextual_score": 4.60,
+  "propagation_score": 4.70
+}

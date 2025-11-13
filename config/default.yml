@@ -96,12 +96,14 @@ detection:
       predict_edge_type:
         decoder: edge_mlp
         use_triplet_types: False
+        class_weights: ""
         edge_mlp:
           architecture_str: linear(0.5) | relu
           src_dst_projection_coef: 2
       predict_node_type:
         decoder: node_mlp
         balanced_loss: False
+        class_weights: ""
         node_mlp:
           architecture_str: none
       reconstruct_node_features:

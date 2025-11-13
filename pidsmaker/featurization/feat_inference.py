@@ -25,6 +25,8 @@ from .feat_inference_methods import (
 
 def feat_inference(indexid2vec, etype2oh, ntype2oh, sorted_paths, out_dir, cfg):
     for path in log_tqdm(sorted_paths, desc="Computing edge embeddings"):
+        if path.endswith(".jsonl"):
+            continue
         graph = torch.load(path)
         sorted_edges = graph.edges(data=True, keys=True)
 

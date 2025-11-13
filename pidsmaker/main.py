@@ -7,7 +7,9 @@ from collections import defaultdict
 
 import torch
 import wandb
-
+import logging
+logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')
+logger = logging.getLogger(__name__)
 from pidsmaker.config import (
     get_runtime_required_args,
     get_uncertainty_methods_to_run,
@@ -44,7 +46,26 @@ from pidsmaker.utils.utils import log, remove_underscore_keys, set_seed
 
 
 def get_task_to_module(cfg):
-    return {
+    task_mapping = {}
+    
+    # Add log_parsing if enabled
+    if hasattr(cfg.preprocessing, 'log_parsing') and cfg.preprocessing.log_parsing.enabled:
+        from pidsmaker.preprocessing import log_parsing
+        task_mapping["log_parsing"] = {
+            "module": log_parsing,
+            "task_path": cfg.preprocessing.log_parsing._task_path,
+        }
+    
+    # Add path_generation if enabled
+    if hasattr(cfg.preprocessing, 'path_generation') and cfg.preprocessing.path_generation.enabled:
+        from pidsmaker.preprocessing import path_generation
+        task_mapping["path_generation"] = {
+            "module": path_generation,
+            "task_path": cfg.preprocessing.path_generation._task_path,
+        }
+    
+    # Standard tasks
+    task_mapping.update({
         "build_graphs": {
             "module": build_graphs,
             "task_path": cfg.preprocessing.build_graphs._task_path,
@@ -77,7 +98,9 @@ def get_task_to_module(cfg):
             "module": tracing,
             "task_path": cfg.triage.tracing._task_path,
         },
-    }
+    })
+    
+    return task_mapping
 
 
 def clean_cfg_for_log(cfg):
@@ -88,8 +111,9 @@ def clean_cfg_for_log(cfg):
 
 def main(cfg, project=None, exp=None, sweep_id=None, **kwargs):
     set_seed(cfg)
-
+    logger.info("Setting seed...")
     def run_task(task: str, cfg, method=None, iteration=None):
+        logger.info(f"Running task: {task}")
         start = time.time()
         return_value = None
 
@@ -101,26 +125,29 @@ def main(cfg, project=None, exp=None, sweep_id=None, **kwargs):
             }
         else:
             subtask_concat_value = None
-
+        logger.info(f"Subtask concat value: {subtask_concat_value}")
         # This updates all task paths
         should_restart = update_task_paths_to_restart(
             cfg, subtask_concat_value=subtask_concat_value
         )
-
+        logger.info(f"Should restart: {should_restart}")
         task_to_module = get_task_to_module(cfg)
         module = task_to_module[task]["module"]
         task_path = task_to_module[task]["task_path"]
 
         if should_restart[task]:
+            logger.info(f"Running module: {module}")
             return_value = module.main(cfg)
             set_task_to_done(task_path)
 
         return {"time": time.time() - start, "return": return_value}
 
     def run_pipeline(cfg, method=None, iteration=None):
+        logger.info("Running pipeline")
         tasks = get_task_to_module(cfg).keys()
+        logger.info(f"Tasks: {tasks}")
         task_results = {task: run_task(task, cfg, method, iteration) for task in tasks}
-
+        logger.info(f"Task results: {task_results}")
         metrics = task_results["evaluation"]["return"] or {}
         metrics = {
             **metrics,
@@ -246,6 +273,7 @@ def main(cfg, project=None, exp=None, sweep_id=None, **kwargs):
 
 
 if __name__ == "__main__":
+    logger.info("Starting PIDSMaker")
     args, unknown_args = get_runtime_required_args(return_unknown_args=True)
 
     exp_name = (
@@ -254,7 +282,7 @@ if __name__ == "__main__":
         else f"{args.dataset}_{args.model}"
     )
     tags = args.tags.split(",") if args.tags != "" else [args.model]
-
+    logger.info(f"Tags: {tags}")
     if args.project != "":
         project = args.project
     else:
@@ -273,10 +301,13 @@ if __name__ == "__main__":
     cfg = get_yml_cfg(args)
     wandb.config.update(clean_cfg_for_log(cfg))
 
+    logger.info("Starting main")
     main(cfg, project=project, exp=exp_name, sweep_id=args.sweep_id)
+    logger.info("Main finished")
 
     wandb.finish()
 
     # If it's a one-time run, we delete the files as we can't leverage them in future
     if cfg._restart_from_scratch:
         shutil.rmtree(cfg.preprocessing.build_graphs._task_path, ignore_errors=True)
+        logger.info(f"Removed task path: {cfg.preprocessing.build_graphs._task_path}")

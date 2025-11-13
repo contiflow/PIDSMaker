@@ -1,0 +1,21 @@
+===== 问题 63 =====
+You will be provided with a time-ordered sequence of system log entries. Each entry is denoted as a system event in the format: subject,event_type,object. Your task is to perform a comprehensive analysis based on three distinct dimensions: 1.Temporal Analysis: Investigate the chronological order of events to identify sequential patterns between different events. 2.Contextual Analysis: Model the context by constructing a neighborhood graph centered on a subject or object. 3.Propagation Analysis: Track the propagation of system events from a subject or object to understand its evolutionary path.After the analysis, please assign scores to each of the three dimensions (1-5). The output must be a json format: {"temporal_score": %.2f, "contextual_score": %.2f, "propagation_score": %.2f}.
+F4AB7207-A3F8-438E-952C-198544FCF31A,EVENT_LOADLIBRARY,1E72FD98-BB81-4BD5-ACE3-E7A842D19335
+F4AB7207-A3F8-438E-952C-198544FCF31A,EVENT_CREATE_OBJECT,967E5FD5-EE6C-4E49-9916-C480539D5344
+F4AB7207-A3F8-438E-952C-198544FCF31A,EVENT_CREATE_OBJECT,7970C8F1-2A20-403F-82F3-81651E1A2E38
+F4AB7207-A3F8-438E-952C-198544FCF31A,EVENT_CREATE_OBJECT,B177E9C0-46C7-4BF0-879F-9380FCA48901
+F4AB7207-A3F8-438E-952C-198544FCF31A,EVENT_CREATE_OBJECT,CEB8308B-EF8D-4EB8-8497-45764FEF194C
+F4AB7207-A3F8-438E-952C-198544FCF31A,EVENT_CREATE_OBJECT,7246ABA5-71BA-44F3-9D67-7EADDA7B8F27
+40B43D4C-10A3-4228-82E2-DC1F3532B4C3,EVENT_OPEN,FDBFCBB7-6825-4208-BFF5-16BBA3A4D2BB
+40B43D4C-10A3-4228-82E2-DC1F3532B4C3,EVENT_CHECK_FILE_ATTRIBUTES,FDBFCBB7-6825-4208-BFF5-16BBA3A4D2BB
+40B43D4C-10A3-4228-82E2-DC1F3532B4C3,EVENT_FCNTL,FDBFCBB7-6825-4208-BFF5-16BBA3A4D2BB
+73B50652-8D0A-41E1-8458-5AC385102D39,EVENT_LOADLIBRARY,1E72FD98-BB81-4BD5-ACE3-E7A842D19335
+73B50652-8D0A-41E1-8458-5AC385102D39,EVENT_OPEN,FDBFCBB7-6825-4208-BFF5-16BBA3A4D2BB
+73B50652-8D0A-41E1-8458-5AC385102D39,EVENT_CHECK_FILE_ATTRIBUTES,FDBFCBB7-6825-4208-BFF5-16BBA3A4D2BB
+
+--- 回答 ---
+{
+  "temporal_score": 4.67,
+  "contextual_score": 4.33,
+  "propagation_score": 4.50
+}

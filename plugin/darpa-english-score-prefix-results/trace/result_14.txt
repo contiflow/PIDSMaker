@@ -1,0 +1,42 @@
+===== 问题 14 =====
+You will be provided with a time-ordered sequence of system log entries. Each entry is denoted as a system event in the format: subject,event_type,object. Your task is to perform a comprehensive analysis based on three distinct dimensions: 1.Temporal Analysis: Investigate the chronological order of events to identify sequential patterns between different events. 2.Contextual Analysis: Model the context by constructing a neighborhood graph centered on a subject or object. 3.Propagation Analysis: Track the propagation of system events from a subject or object to understand its evolutionary path.After the analysis, please assign scores to each of the three dimensions (1-5). The output must be a json format: {"temporal_score": %.2f, "contextual_score": %.2f, "propagation_score": %.2f}.
+thunderbird,FORK,thunderbird
+thunderbird,EXECUTE,thunderbird
+thunderbird,EXIT,thunderbird
+thunderbird,CLONE,thunderbird
+thunderbird,OPEN,proc 17867 stat
+thunderbird,READ,proc 17867 stat
+thunderbird,CLOSE,proc 17867 stat
+thunderbird,CLONE,Cache2 I O
+thunderbird,CONNECT,128 55 12 10 53
+thunderbird,RECVMSG,128 55 12 10 53
+thunderbird,CLOSE,128 55 12 10 53
+thunderbird,CREATE_OBJECT,tmp nsmail tmp
+thunderbird,CLOSE,tmp nsmail tmp
+thunderbird,OPEN,tmp nsmail tmp
+thunderbird,WRITE,tmp nsmail tmp
+thunderbird,READ,tmp nsmail tmp
+thunderbird,UNLINK,tmp nsmail tmp
+thunderbird,CREATE_OBJECT,tmp nscopy tmp
+thunderbird,CLOSE,tmp nscopy tmp
+thunderbird,OPEN,tmp nscopy tmp
+thunderbird,WRITE,tmp nscopy tmp
+thunderbird,READ,tmp nscopy tmp
+thunderbird,UNLINK,tmp nscopy tmp
+Cache2 I O,EXIT,Cache2 I O
+thunderbird,OPEN,proc 18225 fd
+thunderbird,CLOSE,proc 18225 fd
+thunderbird,OPEN,proc 21819 status
+thunderbird,READ,proc 21819 status
+thunderbird,CLOSE,proc 21819 status
+thunderbird,UNLINK,home admin  cache thunderbird 9rg24kxh default cache2 doomed 1028472052
+thunderbird,OPEN,proc 21928 task 21928 stat
+thunderbird,READ,proc 21928 task 21928 stat
+thunderbird,CLOSE,proc 21928 task 21928 stat
+
+--- 回答 ---
+{
+  "temporal_score": 4.80,
+  "contextual_score": 4.20,
+  "propagation_score": 4.60
+}

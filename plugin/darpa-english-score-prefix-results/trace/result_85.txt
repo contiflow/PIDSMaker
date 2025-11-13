@@ -1,0 +1,63 @@
+===== 问题 85 =====
+You will be provided with a time-ordered sequence of system log entries. Each entry is denoted as a system event in the format: subject,event_type,object. Your task is to perform a comprehensive analysis based on three distinct dimensions: 1.Temporal Analysis: Investigate the chronological order of events to identify sequential patterns between different events. 2.Contextual Analysis: Model the context by constructing a neighborhood graph centered on a subject or object. 3.Propagation Analysis: Track the propagation of system events from a subject or object to understand its evolutionary path.After the analysis, please assign scores to each of the three dimensions (1-5). The output must be a json format: {"temporal_score": %.2f, "contextual_score": %.2f, "propagation_score": %.2f}.
+firefox,CLONE,firefox
+firefox,EXIT,firefox
+firefox,UNIT,firefox
+firefox,FORK,firefox
+firefox,CREATE_OBJECT,home admin  cache mozilla firefox wyd8o2f2 default safebrowsing-updating test-harmful-simple sbstore
+firefox,WRITE,home admin  cache mozilla firefox wyd8o2f2 default safebrowsing-updating test-harmful-simple sbstore
+firefox,CLOSE,home admin  cache mozilla firefox wyd8o2f2 default safebrowsing-updating test-harmful-simple sbstore
+firefox,OPEN,home admin  cache mozilla firefox wyd8o2f2 default safebrowsing-updating test-harmful-simple sbstore
+firefox,READ,home admin  cache mozilla firefox wyd8o2f2 default safebrowsing-updating test-harmful-simple sbstore
+firefox,UNLINK,home admin  cache mozilla firefox wyd8o2f2 default safebrowsing-updating test-harmful-simple sbstore
+firefox,CREATE_OBJECT,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries 0D92E4CEC766D4AFB77D47C7373D0B1B4F956B9F
+firefox,WRITE,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries 0D92E4CEC766D4AFB77D47C7373D0B1B4F956B9F
+firefox,TRUNCATE,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries 0D92E4CEC766D4AFB77D47C7373D0B1B4F956B9F
+firefox,CLOSE,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries 0D92E4CEC766D4AFB77D47C7373D0B1B4F956B9F
+firefox,CREATE_OBJECT,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries C2A447494E4D80597ED3982A90C23D959D28CAF0
+firefox,WRITE,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries C2A447494E4D80597ED3982A90C23D959D28CAF0
+firefox,TRUNCATE,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries C2A447494E4D80597ED3982A90C23D959D28CAF0
+firefox,CLOSE,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries C2A447494E4D80597ED3982A90C23D959D28CAF0
+firefox,UNLINK,home admin  cache mozilla firefox wyd8o2f2 default cache2 doomed 471414560
+firefox,OPEN,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries 308449A2EAF33CA8B9C14C9CCF084DBE3AA2185D
+firefox,READ,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries 308449A2EAF33CA8B9C14C9CCF084DBE3AA2185D
+firefox,CLOSE,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries 308449A2EAF33CA8B9C14C9CCF084DBE3AA2185D
+firefox,RENAME,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries 308449A2EAF33CA8B9C14C9CCF084DBE3AA2185D
+firefox,CREATE_OBJECT,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries 308449A2EAF33CA8B9C14C9CCF084DBE3AA2185D
+firefox,WRITE,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries 308449A2EAF33CA8B9C14C9CCF084DBE3AA2185D
+firefox,TRUNCATE,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries 308449A2EAF33CA8B9C14C9CCF084DBE3AA2185D
+firefox,OPEN,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries C2A447494E4D80597ED3982A90C23D959D28CAF0
+firefox,READ,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries C2A447494E4D80597ED3982A90C23D959D28CAF0
+firefox,OPEN,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries 0D92E4CEC766D4AFB77D47C7373D0B1B4F956B9F
+firefox,READ,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries 0D92E4CEC766D4AFB77D47C7373D0B1B4F956B9F
+firefox,RENAME,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries 0D92E4CEC766D4AFB77D47C7373D0B1B4F956B9F
+firefox,CREATE_OBJECT,dev shm org chromium fOcsNV
+firefox,CLOSE,dev shm org chromium fOcsNV
+firefox,UNLINK,dev shm org chromium fOcsNV
+firefox,CREATE_OBJECT,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries C907AE86A9129312402107F7ED0D191BF73894A5
+firefox,WRITE,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries C907AE86A9129312402107F7ED0D191BF73894A5
+firefox,TRUNCATE,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries C907AE86A9129312402107F7ED0D191BF73894A5
+firefox,CREATE_OBJECT,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries 8C4E36341C31EACAFE00AD8625360F37BE85D4D5
+firefox,WRITE,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries 8C4E36341C31EACAFE00AD8625360F37BE85D4D5
+firefox,CLOSE,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries C907AE86A9129312402107F7ED0D191BF73894A5
+firefox,TRUNCATE,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries 8C4E36341C31EACAFE00AD8625360F37BE85D4D5
+firefox,CLOSE,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries 8C4E36341C31EACAFE00AD8625360F37BE85D4D5
+firefox,OPEN,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries 8C4E36341C31EACAFE00AD8625360F37BE85D4D5
+firefox,READ,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries 8C4E36341C31EACAFE00AD8625360F37BE85D4D5
+firefox,OPEN,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries C907AE86A9129312402107F7ED0D191BF73894A5
+firefox,READ,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries C907AE86A9129312402107F7ED0D191BF73894A5
+firefox,RENAME,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries C907AE86A9129312402107F7ED0D191BF73894A5
+firefox,RENAME,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries 8C4E36341C31EACAFE00AD8625360F37BE85D4D5
+firefox,CREATE_OBJECT,home admin  mozilla firefox wyd8o2f2 default datareporting archived 2018-04 1523639747548 fa55ebba-b350-4f4d-8047-206576c4ca08 main jsonlz4 tmp
+firefox,WRITE,home admin  mozilla firefox wyd8o2f2 default datareporting archived 2018-04 1523639747548 fa55ebba-b350-4f4d-8047-206576c4ca08 main jsonlz4 tmp
+firefox,CLOSE,home admin  mozilla firefox wyd8o2f2 default datareporting archived 2018-04 1523639747548 fa55ebba-b350-4f4d-8047-206576c4ca08 main jsonlz4 tmp
+firefox,RENAME,home admin  mozilla firefox wyd8o2f2 default datareporting archived 2018-04 1523639747548 fa55ebba-b350-4f4d-8047-206576c4ca08 main jsonlz4 tmp
+
+--- 回答 ---
+```json
+{
+  "temporal_score": 4.80,
+  "contextual_score": 4.60,
+  "propagation_score": 4.70
+}
+```

@@ -1,0 +1,21 @@
+===== 问题 30 =====
+You will be provided with a time-ordered sequence of system log entries. Each entry is denoted as a system event in the format: subject,event_type,object. Your task is to perform a comprehensive analysis based on three distinct dimensions: 1.Temporal Analysis: Investigate the chronological order of events to identify sequential patterns between different events. 2.Contextual Analysis: Model the context by constructing a neighborhood graph centered on a subject or object. 3.Propagation Analysis: Track the propagation of system events from a subject or object to understand its evolutionary path.After the analysis, please assign scores to each of the three dimensions (1-5). The output must be a json format: {"temporal_score": %.2f, "contextual_score": %.2f, "propagation_score": %.2f}.
+A781B384-38D4-4D83-AF1A-6DB5CD6CDF94,EVENT_CREATE_OBJECT,B64E090C-CA23-4BE1-AB1F-6F94A4AE3FD2
+AEBE996E-6808-4B5F-8D87-8BD854AD664A,EVENT_OTHER,B64E090C-CA23-4BE1-AB1F-6F94A4AE3FD2
+EE3FFF01-7697-486D-8118-AA0D1D37A93B,EVENT_CREATE_OBJECT,B64E090C-CA23-4BE1-AB1F-6F94A4AE3FD2
+AEBE996E-6808-4B5F-8D87-8BD854AD664A,EVENT_OTHER,4E558D85-8FDD-4708-BD88-75E377BDFE37
+A781B384-38D4-4D83-AF1A-6DB5CD6CDF94,EVENT_CREATE_OBJECT,4E558D85-8FDD-4708-BD88-75E377BDFE37
+EE3FFF01-7697-486D-8118-AA0D1D37A93B,EVENT_CREATE_OBJECT,4E558D85-8FDD-4708-BD88-75E377BDFE37
+AEBE996E-6808-4B5F-8D87-8BD854AD664A,EVENT_OTHER,B769B267-3F21-4662-AEE7-476BD7CC420F
+AEBE996E-6808-4B5F-8D87-8BD854AD664A,EVENT_OTHER,A2261597-819A-44EB-A06F-4C1A1665FFF5
+FC77B316-9462-4EA2-ABC7-16A78DB662D8,EVENT_CREATE_OBJECT,B769B267-3F21-4662-AEE7-476BD7CC420F
+FC77B316-9462-4EA2-ABC7-16A78DB662D8,EVENT_CREATE_OBJECT,A2261597-819A-44EB-A06F-4C1A1665FFF5
+FC77B316-9462-4EA2-ABC7-16A78DB662D8,EVENT_CREATE_OBJECT,877C0301-1032-4414-8964-E9B7E709C824
+FC77B316-9462-4EA2-ABC7-16A78DB662D8,EVENT_CREATE_OBJECT,259DCEC3-539A-4E3B-AA2D-CDDB611DA4A5
+
+--- 回答 ---
+{
+  "temporal_score": 4.80,
+  "contextual_score": 4.60,
+  "propagation_score": 4.90
+}

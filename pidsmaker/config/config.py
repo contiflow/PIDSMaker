@@ -255,7 +255,7 @@ DATASET_DEFAULT_CONFIG = {
 # Arguments
 
 TASK_DEPENDENCIES = {
-    "build_graphs": [],
+    "build_graphs": [],  # Can work with or without path_generation
     "transformation": ["build_graphs"],
     "feat_training": ["transformation"],
     "feat_inference": ["feat_training"],
@@ -442,6 +442,7 @@ OBJECTIVES_CFG = {
         **DECODERS_CFG,
         "balanced_loss": Arg(bool),
         "use_triplet_types": Arg(bool),
+        "class_weights": Arg(str),
     },
     "predict_node_type": {
         "decoder": Arg(
@@ -449,6 +450,7 @@ OBJECTIVES_CFG = {
         ),
         **DECODERS_CFG,
         "balanced_loss": Arg(bool),
+        "class_weights": Arg(str),
     },
     "predict_masked_struct": {
         "loss": Arg(str, vals=OR(PRED_LOSSES)),
@@ -519,6 +521,50 @@ THRESHOLD_METHODS = ["max_val_loss", "mean_val_loss", "threatrace", "magic", "fl
 # --- Tasks, subtasks, and argument configurations ---
 TASK_ARGS = {
     "preprocessing": {
+        # "log_parsing": {
+        #     "enabled": Arg(bool, desc="Whether to enable log parsing from raw log files."),
+        #     "used_method": Arg(
+        #         str, 
+        #         vals=OR(["action_based", "event_based"]), 
+        #         desc="The method to parse logs: 'action_based' uses action keywords, 'event_based' uses EVENT_ prefix."
+        #     ),
+        #     "input_dir": Arg(
+        #         str, 
+        #         desc="Input directory containing raw log files to parse."
+        #     ),
+        #     "actions_set": Arg(
+        #         str,
+        #         desc="Comma-separated list of action keywords for action_based method. Default: CREATE,DELETE,MODIFY,READ,RENAME,WRITE,MESSAGE,OPEN,START,LOAD,TERMINATE,ADD,EDIT,REMOVE,COMMAND,REMOTE_CREATE,GRANT,INTERACTIVE,LOGIN,LOGOUT,RDP,REMOTE,UNLOCK"
+        #     ),
+        #     "deduplicate": Arg(
+        #         bool,
+        #         desc="Whether to remove duplicate entries based on (subject, event, object) triple."
+        #     ),
+        # },
+        # "path_generation": {
+        #     "enabled": Arg(bool, desc="Whether to enable path generation from parsed logs."),
+        #     "used_method": Arg(
+        #         str,
+        #         vals=OR(["random_walk"]),
+        #         desc="The method to generate paths: 'random_walk' performs random walk on the graph."
+        #     ),
+        #     "input_dir": Arg(
+        #         str,
+        #         desc="Input directory containing JSONL files from log_parsing."
+        #     ),
+        #     "max_sequence_length": Arg(
+        #         int,
+        #         desc="Maximum length of generated path sequences."
+        #     ),
+        #     "num_nodes_to_select": Arg(
+        #         int,
+        #         desc="Number of nodes to randomly select for random walk."
+        #     ),
+        #     "seed": Arg(
+        #         int,
+        #         desc="Random seed for reproducibility."
+        #     ),
+        # },
         "build_graphs": {
             "used_method": Arg(
                 str, vals=OR(["default", "magic"]), desc="The method to build time window graphs."

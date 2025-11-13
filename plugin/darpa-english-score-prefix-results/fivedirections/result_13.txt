@@ -1,0 +1,22 @@
+===== 问题 13 =====
+You will be provided with a time-ordered sequence of system log entries. Each entry is denoted as a system event in the format: subject,event_type,object. Your task is to perform a comprehensive analysis based on three distinct dimensions: 1.Temporal Analysis: Investigate the chronological order of events to identify sequential patterns between different events. 2.Contextual Analysis: Model the context by constructing a neighborhood graph centered on a subject or object. 3.Propagation Analysis: Track the propagation of system events from a subject or object to understand its evolutionary path.After the analysis, please assign scores to each of the three dimensions (1-5). The output must be a json format: {"temporal_score": %.2f, "contextual_score": %.2f, "propagation_score": %.2f}.
+255E412F-EFDC-4A34-AACB-878071C24533,EVENT_OPEN,C2E36212-CA05-4B8A-9AC6-D0A6414A18C1
+255E412F-EFDC-4A34-AACB-878071C24533,EVENT_CHECK_FILE_ATTRIBUTES,C2E36212-CA05-4B8A-9AC6-D0A6414A18C1
+255E412F-EFDC-4A34-AACB-878071C24533,EVENT_FCNTL,C2E36212-CA05-4B8A-9AC6-D0A6414A18C1
+255E412F-EFDC-4A34-AACB-878071C24533,EVENT_OPEN,ED79AC96-E75E-4B06-9088-4611C28003C4
+5E9C46FE-21BF-44FB-BF18-09FA8345D54C,EVENT_CREATE_OBJECT,6DCD7FEC-1BCE-4B34-A3B1-3F8B30B9F9F1
+5E9C46FE-21BF-44FB-BF18-09FA8345D54C,EVENT_CREATE_THREAD,0DCDC841-8022-4F4E-B200-1885DC3A4CDF
+5E9C46FE-21BF-44FB-BF18-09FA8345D54C,EVENT_CREATE_OBJECT,A1A291B3-8D27-4AB0-990A-E886BF7FE6C8
+5E9C46FE-21BF-44FB-BF18-09FA8345D54C,EVENT_CREATE_OBJECT,B25E8802-6369-410D-9828-A44AB2FC4516
+5E9C46FE-21BF-44FB-BF18-09FA8345D54C,EVENT_OTHER,EDB9D4A6-5AEF-4352-B77E-ADEE75E097B8
+5E9C46FE-21BF-44FB-BF18-09FA8345D54C,EVENT_OTHER,AAB09EE6-46F3-438D-B1A0-71D0AE4A8622
+0DCDC841-8022-4F4E-B200-1885DC3A4CDF,EVENT_OTHER,A1A291B3-8D27-4AB0-990A-E886BF7FE6C8
+5E9C46FE-21BF-44FB-BF18-09FA8345D54C,EVENT_OTHER,A1A291B3-8D27-4AB0-990A-E886BF7FE6C8
+5E9C46FE-21BF-44FB-BF18-09FA8345D54C,EVENT_CHECK_FILE_ATTRIBUTES,C2E36212-CA05-4B8A-9AC6-D0A6414A18C1
+
+--- 回答 ---
+{
+  "temporal_score": 4.67,
+  "contextual_score": 4.33,
+  "propagation_score": 4.83
+}

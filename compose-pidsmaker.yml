@@ -1,16 +1,11 @@
 services:
   pids:
-    build:
-      context: .
-      args:
-        USER_ID: ${HOST_UID}
-        GROUP_ID: ${HOST_GID}
-        USER_NAME: ${USER_NAME}
+    image: contiflow/pidsmaker:latest
     container_name: ${COMPOSE_PROJECT_NAME}-pids
     networks:
       - shared_network
     ports:
-      - "8000:8000"
+      - "8452:8000"
     environment:
       DB_HOST: postgres
       DOCKER_PORT: ${DOCKER_PORT:-5432}

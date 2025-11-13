@@ -1,0 +1,45 @@
+===== 问题 51 =====
+You will be provided with a time-ordered sequence of system log entries. Each entry is denoted as a system event in the format: subject,event_type,object. Your task is to perform a comprehensive analysis based on three distinct dimensions: 1.Temporal Analysis: Investigate the chronological order of events to identify sequential patterns between different events. 2.Contextual Analysis: Model the context by constructing a neighborhood graph centered on a subject or object. 3.Propagation Analysis: Track the propagation of system events from a subject or object to understand its evolutionary path.After the analysis, please assign scores to each of the three dimensions (1-5). The output must be a json format: {"temporal_score": %.2f, "contextual_score": %.2f, "propagation_score": %.2f}.
+firefox,CLONE,firefox
+firefox,EXIT,firefox
+firefox,UNIT,firefox
+xfce4-appfinder,EXIT,xfce4-appfinder
+xfce4-appfinder,EXECUTE,firefox
+firefox,FORK,firefox
+firefox,OPEN,home admin  mozilla firefox wyd8o2f2 default xulstore json
+firefox,READ,home admin  mozilla firefox wyd8o2f2 default xulstore json
+firefox,CLOSE,home admin  mozilla firefox wyd8o2f2 default xulstore json
+firefox,CREATE_OBJECT,home admin  cache mozilla firefox wyd8o2f2 default safebrowsing-updating test-trackwhite-simple sbstore
+firefox,WRITE,home admin  cache mozilla firefox wyd8o2f2 default safebrowsing-updating test-trackwhite-simple sbstore
+firefox,CLOSE,home admin  cache mozilla firefox wyd8o2f2 default safebrowsing-updating test-trackwhite-simple sbstore
+firefox,OPEN,home admin  cache mozilla firefox wyd8o2f2 default safebrowsing-updating test-trackwhite-simple sbstore
+firefox,READ,home admin  cache mozilla firefox wyd8o2f2 default safebrowsing-updating test-trackwhite-simple sbstore
+firefox,UNLINK,home admin  cache mozilla firefox wyd8o2f2 default safebrowsing-updating test-trackwhite-simple sbstore
+xfce4-appfinder,OPEN,proc 18193 fd
+xfce4-appfinder,CLOSE,proc 18193 fd
+xfce4-appfinder,OPEN,proc 18581 fd
+xfce4-appfinder,CLOSE,proc 18581 fd
+firefox,CREATE_OBJECT,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries D412B3C0336A39CD994FCB4705720328B9016394
+firefox,WRITE,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries D412B3C0336A39CD994FCB4705720328B9016394
+firefox,TRUNCATE,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries D412B3C0336A39CD994FCB4705720328B9016394
+firefox,CLOSE,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries D412B3C0336A39CD994FCB4705720328B9016394
+firefox,CREATE_OBJECT,dev shm org chromium GB7vwE
+firefox,UNLINK,dev shm org chromium GB7vwE
+firefox,TRUNCATE,dev shm org chromium GB7vwE
+firefox,READ,dev shm org chromium GB7vwE
+firefox,CLOSE,dev shm org chromium GB7vwE
+firefox,UNLINK,home admin  cache mozilla firefox wyd8o2f2 default cache2 doomed 863507038
+firefox,OPEN,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries 4C70C2F95A578FCAE5515928B4BD552CED20B14C
+firefox,READ,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries 4C70C2F95A578FCAE5515928B4BD552CED20B14C
+firefox,WRITE,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries 4C70C2F95A578FCAE5515928B4BD552CED20B14C
+firefox,TRUNCATE,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries 4C70C2F95A578FCAE5515928B4BD552CED20B14C
+firefox,CLOSE,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries 4C70C2F95A578FCAE5515928B4BD552CED20B14C
+firefox,RENAME,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries 4C70C2F95A578FCAE5515928B4BD552CED20B14C
+firefox,CREATE_OBJECT,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries 4C70C2F95A578FCAE5515928B4BD552CED20B14C
+
+--- 回答 ---
+{
+  "temporal_score": 4.80,
+  "contextual_score": 4.60,
+  "propagation_score": 4.70
+}

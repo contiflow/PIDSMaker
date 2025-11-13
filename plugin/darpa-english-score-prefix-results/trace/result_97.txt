@@ -1,0 +1,52 @@
+===== 问题 97 =====
+You will be provided with a time-ordered sequence of system log entries. Each entry is denoted as a system event in the format: subject,event_type,object. Your task is to perform a comprehensive analysis based on three distinct dimensions: 1.Temporal Analysis: Investigate the chronological order of events to identify sequential patterns between different events. 2.Contextual Analysis: Model the context by constructing a neighborhood graph centered on a subject or object. 3.Propagation Analysis: Track the propagation of system events from a subject or object to understand its evolutionary path.After the analysis, please assign scores to each of the three dimensions (1-5). The output must be a json format: {"temporal_score": %.2f, "contextual_score": %.2f, "propagation_score": %.2f}.
+firefox,CLONE,firefox
+firefox,EXIT,firefox
+firefox,UNIT,firefox
+firefox,FORK,firefox
+firefox,CREATE_OBJECT,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries 5A864226E56A7DD185291DF44310978DDC4E65E5
+firefox,WRITE,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries 5A864226E56A7DD185291DF44310978DDC4E65E5
+firefox,TRUNCATE,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries 5A864226E56A7DD185291DF44310978DDC4E65E5
+firefox,CLOSE,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries 5A864226E56A7DD185291DF44310978DDC4E65E5
+firefox,RENAME,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries 5A864226E56A7DD185291DF44310978DDC4E65E5
+firefox,UNLINK,home admin  cache mozilla firefox wyd8o2f2 default cache2 doomed 586905789
+firefox,OPEN,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries 8DBA9AF47FC9C69AFBE4E31782251E06882552A8
+firefox,READ,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries 8DBA9AF47FC9C69AFBE4E31782251E06882552A8
+firefox,CLOSE,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries 8DBA9AF47FC9C69AFBE4E31782251E06882552A8
+firefox,RENAME,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries 8DBA9AF47FC9C69AFBE4E31782251E06882552A8
+firefox,CREATE_OBJECT,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries 8DBA9AF47FC9C69AFBE4E31782251E06882552A8
+firefox,WRITE,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries 8DBA9AF47FC9C69AFBE4E31782251E06882552A8
+firefox,TRUNCATE,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries 8DBA9AF47FC9C69AFBE4E31782251E06882552A8
+firefox,OPEN,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries D9B105181A7F7C5B00C1939443B8FB712DA69A7D
+firefox,READ,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries D9B105181A7F7C5B00C1939443B8FB712DA69A7D
+firefox,CLOSE,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries D9B105181A7F7C5B00C1939443B8FB712DA69A7D
+firefox,RENAME,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries D9B105181A7F7C5B00C1939443B8FB712DA69A7D
+firefox,CREATE_OBJECT,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries D9B105181A7F7C5B00C1939443B8FB712DA69A7D
+firefox,WRITE,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries D9B105181A7F7C5B00C1939443B8FB712DA69A7D
+firefox,TRUNCATE,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries D9B105181A7F7C5B00C1939443B8FB712DA69A7D
+firefox,CREATE_OBJECT,dev shm org chromium 13wVaC
+firefox,UNLINK,dev shm org chromium 13wVaC
+firefox,TRUNCATE,dev shm org chromium 13wVaC
+firefox,READ,dev shm org chromium 13wVaC
+firefox,CLOSE,dev shm org chromium 13wVaC
+firefox,LINK,home admin 127 0 1 1 +20920
+firefox,CREATE_OBJECT,dev shm org chromium zb3B7Y
+firefox,CLOSE,dev shm org chromium zb3B7Y
+firefox,UNLINK,dev shm org chromium zb3B7Y
+firefox,CREATE_OBJECT,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries 796A71C933DE119C757F01F073A4173580EE8A1D
+firefox,WRITE,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries 796A71C933DE119C757F01F073A4173580EE8A1D
+firefox,TRUNCATE,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries 796A71C933DE119C757F01F073A4173580EE8A1D
+firefox,CLOSE,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries 796A71C933DE119C757F01F073A4173580EE8A1D
+firefox,OPEN,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries 796A71C933DE119C757F01F073A4173580EE8A1D
+firefox,READ,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries 796A71C933DE119C757F01F073A4173580EE8A1D
+firefox,RENAME,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries 796A71C933DE119C757F01F073A4173580EE8A1D
+firefox,UNLINK,home admin  cache mozilla firefox wyd8o2f2 default cache2 doomed 680074450
+
+--- 回答 ---
+```json
+{
+  "temporal_score": 4.80,
+  "contextual_score": 4.60,
+  "propagation_score": 4.70
+}
+```

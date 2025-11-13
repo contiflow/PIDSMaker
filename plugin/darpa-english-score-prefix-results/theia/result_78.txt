@@ -1,0 +1,41 @@
+===== 问题 78 =====
+You will be provided with a time-ordered sequence of system log entries. Each entry is denoted as a system event in the format: subject,event_type,object. Your task is to perform a comprehensive analysis based on three distinct dimensions: 1.Temporal Analysis: Investigate the chronological order of events to identify sequential patterns between different events. 2.Contextual Analysis: Model the context by constructing a neighborhood graph centered on a subject or object. 3.Propagation Analysis: Track the propagation of system events from a subject or object to understand its evolutionary path.After the analysis, please assign scores to each of the three dimensions (1-5). The output must be a json format: {"temporal_score": %.2f, "contextual_score": %.2f, "propagation_score": %.2f}.
+bin bash,CLONE,bin bash
+bin bash,OPEN,proc 12 cmdline
+bin bash,READ,proc 12 cmdline
+bin bash,OPEN,proc 474 status
+bin bash,READ,proc 474 status
+bin bash,OPEN,proc 1824 stat
+bin bash,READ,proc 1824 stat
+home admin Downloads firefox firefox,CLONE,home admin Downloads firefox firefox
+home admin Downloads firefox firefox,EXECUTE,home admin Downloads firefox firefox
+home admin Downloads firefox firefox,OPEN,usr lib x86_64-linux-gnu libgobject-2 0 so 0 3200 4
+home admin Downloads firefox firefox,READ,usr lib x86_64-linux-gnu libgobject-2 0 so 0 3200 4
+home admin Downloads firefox firefox,OPEN,home admin  config user-dirs dirs
+home admin Downloads firefox firefox,READ,home admin  config user-dirs dirs
+home admin Downloads firefox firefox,OPEN,home admin Downloads firefox firefox
+home admin Downloads firefox firefox,EXECUTE,home admin Downloads firefox crashreporter
+home admin Downloads firefox firefox,CLONE,home admin Downloads firefox crashreporter
+home admin Downloads firefox crashreporter,CLONE,home admin Downloads firefox crashreporter
+home admin Downloads firefox crashreporter,EXECUTE,home admin Downloads firefox firefox
+home admin Downloads firefox crashreporter,OPEN,usr lib x86_64-linux-gnu libgobject-2 0 so 0 3200 4
+home admin Downloads firefox crashreporter,READ,usr lib x86_64-linux-gnu libgobject-2 0 so 0 3200 4
+home admin Downloads firefox crashreporter,CLONE,home admin Downloads firefox firefox
+home admin Downloads firefox crashreporter,OPEN,home admin  config user-dirs dirs
+home admin Downloads firefox crashreporter,READ,home admin  config user-dirs dirs
+home admin Downloads firefox firefox,OPEN,proc 1824 stat
+home admin Downloads firefox firefox,READ,proc 1824 stat
+home admin Downloads firefox firefox,OPEN,home admin  cache mozilla firefox pe11scpa default cache2 entries 2A968DF8603F7BF578FC83814B79EDAB877E6A0B
+home admin Downloads firefox firefox,READ,home admin  cache mozilla firefox pe11scpa default cache2 entries 2A968DF8603F7BF578FC83814B79EDAB877E6A0B
+home admin Downloads firefox firefox,WRITE,home admin  cache mozilla firefox pe11scpa default cache2 entries 2A968DF8603F7BF578FC83814B79EDAB877E6A0B
+home admin Downloads firefox firefox,UNLINK,home admin  cache mozilla firefox pe11scpa default cache2 entries 2A968DF8603F7BF578FC83814B79EDAB877E6A0B
+home admin Downloads firefox firefox,OPEN,home admin  cache mozilla firefox pe11scpa default cache2 entries 01547E1264DF5D6600C1A3F5DCB88D81C7495C3C
+home admin Downloads firefox firefox,WRITE,home admin  cache mozilla firefox pe11scpa default cache2 entries 01547E1264DF5D6600C1A3F5DCB88D81C7495C3C
+home admin Downloads firefox firefox,UNLINK,home admin  cache mozilla firefox pe11scpa default cache2 entries 01547E1264DF5D6600C1A3F5DCB88D81C7495C3C
+
+--- 回答 ---
+{
+  "temporal_score": 4.80,
+  "contextual_score": 4.60,
+  "propagation_score": 4.70
+}

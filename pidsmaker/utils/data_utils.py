@@ -26,6 +26,10 @@ from pidsmaker.utils.dataset_utils import (
 )
 from pidsmaker.utils.utils import get_multi_datasets, log_dataset_stats, log_tqdm
 
+import logging
+
+logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')
+logger = logging.getLogger(__name__)
 
 class CollatableTemporalData(TemporalData):
     """
@@ -265,6 +269,7 @@ def extract_msg_from_data(
         edge_features = list(
             map(lambda x: x.strip(), cfg.detection.graph_preprocessing.edge_features.split(","))
         )
+        
         num_edge_types = get_num_edge_type(cfg)
         edge_feats = build_edge_feats(fields, msg, edge_features, possible_triplets, num_edge_types)
 

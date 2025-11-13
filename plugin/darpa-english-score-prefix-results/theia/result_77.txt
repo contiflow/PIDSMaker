@@ -1,0 +1,35 @@
+===== 问题 77 =====
+You will be provided with a time-ordered sequence of system log entries. Each entry is denoted as a system event in the format: subject,event_type,object. Your task is to perform a comprehensive analysis based on three distinct dimensions: 1.Temporal Analysis: Investigate the chronological order of events to identify sequential patterns between different events. 2.Contextual Analysis: Model the context by constructing a neighborhood graph centered on a subject or object. 3.Propagation Analysis: Track the propagation of system events from a subject or object to understand its evolutionary path.After the analysis, please assign scores to each of the three dimensions (1-5). The output must be a json format: {"temporal_score": %.2f, "contextual_score": %.2f, "propagation_score": %.2f}.
+bin bash,CLONE,bin bash
+bin bash,OPEN,lib x86_64-linux-gnu libc-2 15 so
+bin bash,READ,lib x86_64-linux-gnu libc-2 15 so
+bin bash,OPEN,proc 12 status
+bin bash,READ,proc 12 status
+bin bash,OPEN,lib x86_64-linux-gnu libselinux so 1
+bin bash,READ,lib x86_64-linux-gnu libselinux so 1
+bin bash,OPEN,lib x86_64-linux-gnu security pam_cap so
+bin bash,READ,lib x86_64-linux-gnu security pam_cap so
+usr lib thunderbird thunderbird,CLONE,usr lib thunderbird thunderbird
+usr lib thunderbird thunderbird,OPEN,lib x86_64-linux-gnu libc-2 15 so
+usr lib thunderbird thunderbird,READ,lib x86_64-linux-gnu libc-2 15 so
+usr sbin cron,CLONE,usr sbin cron
+usr sbin cron,OPEN,lib x86_64-linux-gnu security pam_cap so
+usr sbin cron,READ,lib x86_64-linux-gnu security pam_cap so
+usr sbin cron,OPEN,lib x86_64-linux-gnu libc-2 15 so
+usr sbin cron,READ,lib x86_64-linux-gnu libc-2 15 so
+usr lib thunderbird thunderbird,OPEN,lib x86_64-linux-gnu libselinux so 1
+usr lib thunderbird thunderbird,READ,lib x86_64-linux-gnu libselinux so 1
+usr lib thunderbird thunderbird,OPEN,usr share fonts truetype ttf-dejavu DejaVuSerif-Bold ttf
+usr bin apt-config,OPEN,lib x86_64-linux-gnu libselinux so 1
+usr bin apt-config,READ,lib x86_64-linux-gnu libselinux so 1
+usr bin apt-config,OPEN,lib x86_64-linux-gnu libc-2 15 so
+usr bin apt-config,READ,lib x86_64-linux-gnu libc-2 15 so
+usr bin apt-config,OPEN,etc dpkg dpkg cfg d multiarch
+usr bin apt-config,READ,etc dpkg dpkg cfg d multiarch
+
+--- 回答 ---
+{
+  "temporal_score": 4.75,
+  "contextual_score": 4.60,
+  "propagation_score": 4.80
+}

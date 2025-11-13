@@ -1,0 +1,36 @@
+===== 问题 54 =====
+You will be provided with a time-ordered sequence of system log entries. Each entry is denoted as a system event in the format: subject,event_type,object. Your task is to perform a comprehensive analysis based on three distinct dimensions: 1.Temporal Analysis: Investigate the chronological order of events to identify sequential patterns between different events. 2.Contextual Analysis: Model the context by constructing a neighborhood graph centered on a subject or object. 3.Propagation Analysis: Track the propagation of system events from a subject or object to understand its evolutionary path.After the analysis, please assign scores to each of the three dimensions (1-5). The output must be a json format: {"temporal_score": %.2f, "contextual_score": %.2f, "propagation_score": %.2f}.
+firefox,CLONE,firefox
+firefox,EXIT,firefox
+firefox,UNIT,firefox
+firefox,FORK,firefox
+firefox,CLONE,Gecko_IOThread
+firefox,FORK,Gecko_IOThread
+Gecko_IOThread,OPEN,proc 17754 fd
+Gecko_IOThread,CLOSE,proc 17754 fd
+Gecko_IOThread,EXECUTE,firefox
+Gecko_IOThread,EXIT,Gecko_IOThread
+Gecko_IOThread,OPEN,proc 18636 fd
+Gecko_IOThread,CLOSE,proc 18636 fd
+firefox,UNLINK,home admin  cache mozilla firefox wyd8o2f2 default cache2 doomed 1850859819
+firefox,CREATE_OBJECT,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries 5A5C661912A409B55FD270CD3C4847FCFD316C56
+firefox,WRITE,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries 5A5C661912A409B55FD270CD3C4847FCFD316C56
+firefox,TRUNCATE,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries 5A5C661912A409B55FD270CD3C4847FCFD316C56
+firefox,CLOSE,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries 5A5C661912A409B55FD270CD3C4847FCFD316C56
+Gecko_IOThread,OPEN,proc 20975 fd
+Gecko_IOThread,CLOSE,proc 20975 fd
+firefox,OPEN,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries 5A5C661912A409B55FD270CD3C4847FCFD316C56
+firefox,READ,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries 5A5C661912A409B55FD270CD3C4847FCFD316C56
+Gecko_IOThread,OPEN,proc 21339 fd
+Gecko_IOThread,CLOSE,proc 21339 fd
+Gecko_IOThread,OPEN,proc 21516 fd
+Gecko_IOThread,CLOSE,proc 21516 fd
+Gecko_IOThread,OPEN,proc 22193 fd
+Gecko_IOThread,CLOSE,proc 22193 fd
+
+--- 回答 ---
+{
+  "temporal_score": 4.80,
+  "contextual_score": 4.60,
+  "propagation_score": 4.70
+}

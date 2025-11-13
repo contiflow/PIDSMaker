@@ -1,0 +1,35 @@
+===== 问题 44 =====
+You will be provided with a time-ordered sequence of system log entries. Each entry is denoted as a system event in the format: subject,event_type,object. Your task is to perform a comprehensive analysis based on three distinct dimensions: 1.Temporal Analysis: Investigate the chronological order of events to identify sequential patterns between different events. 2.Contextual Analysis: Model the context by constructing a neighborhood graph centered on a subject or object. 3.Propagation Analysis: Track the propagation of system events from a subject or object to understand its evolutionary path.After the analysis, please assign scores to each of the three dimensions (1-5). The output must be a json format: {"temporal_score": %.2f, "contextual_score": %.2f, "propagation_score": %.2f}.
+firefox,CLONE,firefox
+firefox,EXIT,firefox
+firefox,UNIT,firefox
+firefox,FORK,firefox
+firefox,RENAME,home admin  cache mozilla firefox wyd8o2f2 default cache2 index log
+firefox,CREATE_OBJECT,home admin  cache mozilla firefox wyd8o2f2 default cache2 index log
+firefox,WRITE,home admin  cache mozilla firefox wyd8o2f2 default cache2 index log
+firefox,CLOSE,home admin  cache mozilla firefox wyd8o2f2 default cache2 index log
+firefox,UNLINK,home admin  cache mozilla firefox wyd8o2f2 default cache2 doomed 1187128842
+firefox,CREATE_OBJECT,dev shm org chromium TqReDZ
+firefox,CLOSE,dev shm org chromium TqReDZ
+firefox,UNLINK,dev shm org chromium TqReDZ
+firefox,CREATE_OBJECT,dev shm org chromium lyQUco
+firefox,UNLINK,dev shm org chromium lyQUco
+firefox,TRUNCATE,dev shm org chromium lyQUco
+firefox,CLOSE,dev shm org chromium lyQUco
+firefox,UNLINK,home admin  cache mozilla firefox wyd8o2f2 default cache2 doomed 173930688
+firefox,OPEN,proc 20140 mountinfo
+firefox,READ,proc 20140 mountinfo
+firefox,CLOSE,proc 20140 mountinfo
+firefox,CREATE_OBJECT,dev shm org chromium fOcsNV
+firefox,CLOSE,dev shm org chromium fOcsNV
+firefox,UNLINK,dev shm org chromium fOcsNV
+firefox,OPEN,proc 20953 fd
+firefox,CLOSE,proc 20953 fd
+firefox,UNLINK,home admin  cache mozilla firefox wyd8o2f2 default cache2 doomed 869923674
+
+--- 回答 ---
+{
+  "temporal_score": 4.80,
+  "contextual_score": 4.60,
+  "propagation_score": 4.75
+}

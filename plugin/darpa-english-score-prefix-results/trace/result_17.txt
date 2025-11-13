@@ -1,0 +1,42 @@
+===== 问题 17 =====
+You will be provided with a time-ordered sequence of system log entries. Each entry is denoted as a system event in the format: subject,event_type,object. Your task is to perform a comprehensive analysis based on three distinct dimensions: 1.Temporal Analysis: Investigate the chronological order of events to identify sequential patterns between different events. 2.Contextual Analysis: Model the context by constructing a neighborhood graph centered on a subject or object. 3.Propagation Analysis: Track the propagation of system events from a subject or object to understand its evolutionary path.After the analysis, please assign scores to each of the three dimensions (1-5). The output must be a json format: {"temporal_score": %.2f, "contextual_score": %.2f, "propagation_score": %.2f}.
+firefox,CLONE,firefox
+firefox,CLONE,Web Content
+Web Content,UNIT,Web Content
+Web Content,EXIT,Web Content
+firefox,EXIT,firefox
+firefox,UNIT,firefox
+firefox,FORK,firefox
+firefox,CREATE_OBJECT,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries C4E34D7D40B55215875BAE639AABBC4752AC7DE8
+firefox,WRITE,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries C4E34D7D40B55215875BAE639AABBC4752AC7DE8
+firefox,TRUNCATE,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries C4E34D7D40B55215875BAE639AABBC4752AC7DE8
+firefox,CLOSE,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries C4E34D7D40B55215875BAE639AABBC4752AC7DE8
+firefox,UNLINK,home admin  cache mozilla firefox wyd8o2f2 default cache2 doomed 440546560
+firefox,OPEN,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries C4E34D7D40B55215875BAE639AABBC4752AC7DE8
+firefox,READ,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries C4E34D7D40B55215875BAE639AABBC4752AC7DE8
+firefox,CREATE_OBJECT,dev shm org chromium KF2ruB
+firefox,UNLINK,dev shm org chromium KF2ruB
+firefox,TRUNCATE,dev shm org chromium KF2ruB
+firefox,CLOSE,dev shm org chromium KF2ruB
+firefox,CREATE_OBJECT,dev shm org chromium vTYgKE
+firefox,CLOSE,dev shm org chromium vTYgKE
+firefox,UNLINK,dev shm org chromium vTYgKE
+firefox,UNLINK,home admin  cache mozilla firefox wyd8o2f2 default cache2 doomed 1800484440
+firefox,OPEN,proc 21136 mountinfo
+firefox,READ,proc 21136 mountinfo
+firefox,CLOSE,proc 21136 mountinfo
+firefox,OPEN,proc 21463 stat
+firefox,READ,proc 21463 stat
+firefox,CLOSE,proc 21463 stat
+firefox,CREATE_OBJECT,dev shm org chromium KOoWS6
+firefox,UNLINK,dev shm org chromium KOoWS6
+firefox,TRUNCATE,dev shm org chromium KOoWS6
+firefox,READ,dev shm org chromium KOoWS6
+firefox,CLOSE,dev shm org chromium KOoWS6
+
+--- 回答 ---
+{
+  "temporal_score": 4.75,
+  "contextual_score": 4.50,
+  "propagation_score": 4.25
+}

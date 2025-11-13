@@ -1,0 +1,36 @@
+===== 问题 10 =====
+You will be provided with a time-ordered sequence of system log entries. Each entry is denoted as a system event in the format: subject,event_type,object. Your task is to perform a comprehensive analysis based on three distinct dimensions: 1.Temporal Analysis: Investigate the chronological order of events to identify sequential patterns between different events. 2.Contextual Analysis: Model the context by constructing a neighborhood graph centered on a subject or object. 3.Propagation Analysis: Track the propagation of system events from a subject or object to understand its evolutionary path.After the analysis, please assign scores to each of the three dimensions (1-5). The output must be a json format: {"temporal_score": %.2f, "contextual_score": %.2f, "propagation_score": %.2f}.
+sbin upstart-socket-bridge,RECVMSG,NA 0
+usr lib accountsservice accounts-daemon,RECVMSG,NA 0
+usr bin fluxbox,CLONE,usr bin fluxbox
+usr bin fluxbox,RECVFROM,NA 0
+usr bin fluxbox,CONNECT,NA 0
+usr bin fluxbox,OPEN,usr lib x86_64-linux-gnu libavahi-glib so 1 0 2
+usr bin fluxbox,READ,usr lib x86_64-linux-gnu libavahi-glib so 1 0 2
+usr bin fluxbox,SENDTO,NA 0
+usr bin fluxbox,READ_SOCKET_PARAMS,NA 0
+usr bin fluxbox,SENDMSG,NA 0
+usr bin fluxbox,RECVMSG,NA 0
+usr bin fluxbox,WRITE_SOCKET_PARAMS,NA 0
+usr bin fluxbox,OPEN,run shm org chromium 0qWBaT
+usr bin fluxbox,UNLINK,run shm org chromium 0qWBaT
+usr bin fluxbox,READ,run shm org chromium 0qWBaT
+usr bin fluxbox,OPEN,run shm org chromium kkkVqE
+usr bin fluxbox,UNLINK,run shm org chromium kkkVqE
+usr bin fluxbox,READ,run shm org chromium kkkVqE
+usr bin fluxbox,OPEN,run shm org chromium PpsoXc
+usr bin fluxbox,UNLINK,run shm org chromium PpsoXc
+usr bin fluxbox,READ,run shm org chromium PpsoXc
+usr bin fluxbox,OPEN,run shm org chromium T1wiSG
+usr bin fluxbox,UNLINK,run shm org chromium T1wiSG
+usr bin fluxbox,READ,run shm org chromium T1wiSG
+usr bin fluxbox,OPEN,run shm org chromium sKRkih
+usr bin fluxbox,UNLINK,run shm org chromium sKRkih
+usr bin fluxbox,READ,run shm org chromium sKRkih
+
+--- 回答 ---
+{
+  "temporal_score": 4.80,
+  "contextual_score": 4.60,
+  "propagation_score": 4.70
+}

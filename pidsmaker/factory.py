@@ -15,6 +15,7 @@ from pidsmaker.utils.dataset_utils import (
     get_num_edge_type,
     get_rel2id,
 )
+from pidsmaker.utils.utils import parse_class_weights
 
 
 def build_model(data_sample, device, cfg, max_node_num):
@@ -357,6 +358,14 @@ def objective_factory(cfg, in_dim, graph_reindexer, device, objective_cfg=None):
             balanced_loss = objective_cfg.predict_edge_type.balanced_loss
 
             num_edge_types = get_num_edge_type(cfg)
+            manual_class_weights = parse_class_weights(
+                getattr(objective_cfg.predict_edge_type, "class_weights", None),
+                num_edge_types,
+            )
+            if manual_class_weights is not None and balanced_loss:
+                raise ValueError(
+                    "predict_edge_type: `class_weights` cannot be set when `balanced_loss=True`."
+                )
 
             decoder = decoder_factory(
                 method, objective, cfg, in_dim=node_out_dim, out_dim=num_edge_types, device=device
@@ -367,12 +376,21 @@ def objective_factory(cfg, in_dim, graph_reindexer, device, objective_cfg=None):
                     loss_fn=loss_fn,
                     balanced_loss=balanced_loss,
                     edge_type_dim=num_edge_types,
+                    class_weights=manual_class_weights,
                 )
             )
 
         elif objective == "predict_node_type":
             loss_fn = categorical_loss_fn_factory("cross_entropy")
             balanced_loss = objective_cfg.predict_node_type.balanced_loss
+            manual_class_weights = parse_class_weights(
+                getattr(objective_cfg.predict_node_type, "class_weights", None),
+                cfg.dataset.num_node_types,
+            )
+            if manual_class_weights is not None and balanced_loss:
+                raise ValueError(
+                    "predict_node_type: `class_weights` cannot be set when `balanced_loss=True`."
+                )
 
             decoder = decoder_factory(
                 method, objective, cfg, in_dim=node_out_dim, out_dim=node_out_dim, device=device
@@ -383,6 +401,7 @@ def objective_factory(cfg, in_dim, graph_reindexer, device, objective_cfg=None):
                     loss_fn=loss_fn,
                     balanced_loss=balanced_loss,
                     node_type_dim=cfg.dataset.num_node_types,
+                    class_weights=manual_class_weights,
                 )
             )
 

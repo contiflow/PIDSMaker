@@ -213,7 +213,17 @@ def set_task_paths(cfg, subtask_concat_value=None):
         for subtask_name, subtask_args in subtask.items():
             subtask_cfg = getattr(task_cfg, subtask_name)
             restart_values = flatten_arg_values(subtask_cfg)
-            if (
+            
+            # Handle special cases for restart values
+            if subtask_name == "log_parsing":
+                # Add input_dir to restart values if it exists
+                if hasattr(subtask_cfg, 'input_dir'):
+                    restart_values.append(subtask_cfg.input_dir)
+            elif subtask_name == "path_generation":
+                # Add input_dir to restart values if it exists
+                if hasattr(subtask_cfg, 'input_dir') and subtask_cfg.input_dir:
+                    restart_values.append(subtask_cfg.input_dir)
+            elif (
                 subtask_name == "build_graphs"
             ):  # to restart from beginning if train files are changed
                 restart_values += cfg.dataset.train_files
@@ -224,7 +234,8 @@ def set_task_paths(cfg, subtask_concat_value=None):
             if subtask_concat_value is not None:
                 if subtask_name == subtask_concat_value["subtask"]:
                     restart_values += [subtask_concat_value["concat_value"]]
-
+            
+            # print("restart_values", subtask_name, "=", restart_values)
             clean_hash_args = [
                 "".join([c for c in str(arg) if c not in set(" []\"'")])
                 for arg in restart_values
@@ -262,6 +273,16 @@ def set_task_paths(cfg, subtask_concat_value=None):
             os.makedirs(subtask_cfg._logs_dir, exist_ok=True)
 
     # Preprocessing paths
+    if hasattr(cfg.preprocessing, 'log_parsing') and cfg.preprocessing.log_parsing.enabled:
+        cfg.preprocessing.log_parsing._output_dir = os.path.join(
+            cfg.preprocessing.log_parsing._task_path, "jsonl/"
+        )
+    
+    if hasattr(cfg.preprocessing, 'path_generation') and cfg.preprocessing.path_generation.enabled:
+        cfg.preprocessing.path_generation._output_dir = os.path.join(
+            cfg.preprocessing.path_generation._task_path, "sequences/"
+        )
+    
     cfg.preprocessing.build_graphs._graphs_dir = os.path.join(
         cfg.preprocessing.build_graphs._task_path, "nx/"
     )
@@ -760,9 +781,9 @@ def add_cfg_args_to_parser(cfg, parser):
 def get_darpa_tc_node_feats_from_cfg(cfg):
     features = cfg.preprocessing.build_graphs.node_label_features
     return {
-        "subject": list(map(lambda x: x.strip(), features.subject.split(","))),
-        "file": list(map(lambda x: x.strip(), features.file.split(","))),
-        "netflow": list(map(lambda x: x.strip(), features.netflow.split(","))),
+        "subject": [x.strip() for x in features.subject.split(",")],
+        "file": [x.strip() for x in features.file.split(",")],
+        "netflow": [x.strip() for x in features.netflow.split(",")],
     }
 
 

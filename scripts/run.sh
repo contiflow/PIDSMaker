@@ -10,9 +10,13 @@ fi
 
 # Construct the argument string to pass to the Python script
 args=""
+logname=""
 for arg in "$@"; do
     args+="$arg "
+    logname+="$arg-"
 done
 
 # Execute the Python script with the passed arguments
-PYTHONHASHSEED=0 nohup python ../pidsmaker/main.py $args --wandb &
+PYTHONHASHSEED=0 cd .. && nohup python -m pidsmaker.main $args --wandb >& run_${logname}.log 2>&1 &
+echo "Command is running in the background with nohup."
+echo "To monitor progress, check the run_${logname}.log file."

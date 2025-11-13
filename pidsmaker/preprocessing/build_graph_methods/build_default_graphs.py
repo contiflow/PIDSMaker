@@ -1,5 +1,8 @@
+import hashlib
+import json
 import os
-from collections import defaultdict
+import random
+from collections import defaultdict, deque
 from datetime import datetime, timedelta
 
 import networkx as nx
@@ -23,10 +26,10 @@ from pidsmaker.utils.utils import (
 def compute_indexid2msg(cfg):
     """
     Returns a dict that maps {
-        node => [node type, feature msg],
+        node_index_id => [node type, feature msg(concatenated string of features)],
     }
     """
-    cur, connect = init_database_connection(cfg)
+    cur, _ = init_database_connection(cfg)
 
     use_hashed_label = cfg.preprocessing.build_graphs.use_hashed_label
     node_label_features = get_darpa_tc_node_feats_from_cfg(cfg)
@@ -125,7 +128,8 @@ def compute_and_save_split2nodes(cfg):
     split2nodes = defaultdict(set)
 
     for split, files in split_to_files.items():
-        graph_list = [torch.load(path) for path in files]
+        graph_paths = [path for path in files if not path.endswith(".jsonl")]
+        graph_list = [torch.load(path) for path in graph_paths]
         for G in log_tqdm(graph_list, desc=f"Check nodes in {split} set"):
             for node in G.nodes():
                 split2nodes[split].add(node)
@@ -137,6 +141,118 @@ def compute_and_save_split2nodes(cfg):
     torch.save(split2nodes, os.path.join(out_dir, "split2nodes.pkl"))
 
     return split2nodes
+
+
+def _build_adjacency_from_edges(edge_list, node_info):
+    graph = defaultdict(set)
+    for edge in edge_list:
+        src = edge["src"]
+        dst = edge["dst"]
+        graph[src].add(dst)
+        graph[dst].add(src)
+
+    # Ensure isolated nodes are still present
+    for node in node_info:
+        graph.setdefault(node, set())
+    return graph
+
+
+def _compute_component_sizes(graph):
+    component_sizes = {}
+    visited = set()
+
+    for node in graph:
+        if node in visited:
+            continue
+        queue = deque([node])
+        visited.add(node)
+        component = []
+
+        while queue:
+            current = queue.popleft()
+            component.append(current)
+            for neighbor in graph[current]:
+                if neighbor not in visited:
+                    visited.add(neighbor)
+                    queue.append(neighbor)
+
+        size = len(component)
+        for idx in component:
+            component_sizes[idx] = size
+
+    return component_sizes
+
+
+def _random_walk_sequence(start_node, max_length, graph, component_sizes, rng):
+    if start_node not in graph or not graph[start_node]:
+        return [start_node]
+
+    component_size = component_sizes.get(start_node, 1)
+    walk_limit = max(1, min(max_length, component_size))
+
+    sequence = [start_node]
+    visited = set(sequence)
+    current = start_node
+
+    while len(sequence) < walk_limit:
+        neighbors = [n for n in graph[current] if n not in visited]
+        if not neighbors:
+            break
+        next_node = rng.choice(neighbors)
+        sequence.append(next_node)
+        visited.add(next_node)
+        current = next_node
+
+    return sequence
+
+
+def _extract_edges_for_walk(edge_list, node_sequence):
+    nodes = set(node_sequence)
+    edges = [
+        {
+            "src": edge["src"],
+            "dst": edge["dst"],
+            "time": edge["time"],
+            "label": edge["label"],
+            "event_uuid": edge["event_uuid"],
+        }
+        for edge in edge_list
+        if edge["src"] in nodes and edge["dst"] in nodes
+    ]
+
+    edges.sort(key=lambda e: e["time"])
+    return edges
+
+
+def generate_random_walks(edge_list, node_info, max_length=10, seed=None):
+    if not edge_list:
+        return []
+
+    graph = _build_adjacency_from_edges(edge_list, node_info)
+    if not graph:
+        return []
+
+    component_sizes = _compute_component_sizes(graph)
+    rng = random.Random(seed)
+
+    visited_nodes = set()
+    walk_records = []
+
+    for node in sorted(graph.keys()):
+        if node in visited_nodes:
+            continue
+        sequence = _random_walk_sequence(node, max_length, graph, component_sizes, rng)
+        visited_nodes.update(sequence)
+
+        edges = _extract_edges_for_walk(edge_list, sequence)
+        walk_records.append(
+            {
+                "nodes": sequence,
+                "edges": edges,
+            }
+        )
+
+    return walk_records
 
 
 def generate_timestamps(start_time, end_time, interval_minutes):
@@ -153,10 +269,22 @@ def generate_timestamps(start_time, end_time, interval_minutes):
 
 
 def gen_edge_fused_tw(indexid2msg, cfg):
-    cur, connect = init_database_connection(cfg)
+    """
+    生成边融合的时间窗口图。
+    
+    从数据库中查询事件，按时间窗口分组，并构建 NetworkX 图。
+    如果启用边融合，会将相同节点间的连续相同类型边合并为单条边。
+    
+    Args:
+        indexid2msg: 节点索引ID到节点信息的映射字典
+        cfg: 配置对象，包含数据预处理和图构建的配置参数
+    """
+    # 初始化数据库连接和边类型过滤器
+    cur, _ = init_database_connection(cfg)
     rel2id = get_rel2id(cfg)
     include_edge_type = rel2id
 
+    # 加载模拟攻击边（mimicry edges），用于数据增强
     mimicry_edge_num = cfg.preprocessing.build_graphs.mimicry_edge_num
     if mimicry_edge_num is not None and mimicry_edge_num > 0:
         attack_mimicry_events = mimicry.gen_mimicry_edges(cfg)
@@ -164,13 +292,19 @@ def gen_edge_fused_tw(indexid2msg, cfg):
         attack_mimicry_events = defaultdict(list)
 
     def get_batches(arr, batch_size):
+        """将数组分批处理，用于内存优化"""
         for i in range(0, len(arr), batch_size):
             yield arr[i : i + batch_size]
 
-    # In test mode, we ensure to get 1 TW in each set
+    # 获取要处理的天数列表
     days = get_days_from_cfg(cfg)
 
     log("Building graphs...")
+    max_random_walk_length = max(
+        1, getattr(cfg.preprocessing.build_graphs, "random_walk_max_length", 10)
+    )
+
+    # 按天循环处理数据
     for day in days:
         date_start = cfg.dataset.year_month + "-" + str(day) + " 00:00:00"
         date_stop = cfg.dataset.year_month + "-" + str(day + 1) + " 00:00:00"
@@ -178,12 +312,14 @@ def gen_edge_fused_tw(indexid2msg, cfg):
         timestamps = [date_start, date_stop]
         test_mode_set_done = False
 
+        # 处理每个时间间隔
         for i in range(0, len(timestamps) - 1):
             start = timestamps[i]
             stop = timestamps[i + 1]
             start_ns_timestamp = datetime_to_ns_time_US(start)
             end_ns_timestamp = datetime_to_ns_time_US(stop)
 
+            # 在当前时间窗口内插入模拟攻击事件（如果启用）
             attack_index = 0
             mimicry_events = []
             for attack_tuple in cfg.dataset.attack_to_time_window:
@@ -200,6 +336,7 @@ def gen_edge_fused_tw(indexid2msg, cfg):
                     mimicry_events.extend(attack_mimicry_events[attack_index])
                 attack_index += 1
 
+            # 从数据库查询指定时间范围内的事件
             sql = """
             select * from event_table
             where
@@ -212,6 +349,7 @@ def gen_edge_fused_tw(indexid2msg, cfg):
             if len(events) == 0:
                 continue
 
+            # 过滤事件：只保留配置中指定的边类型
             events_list = []
             for (
                 src_node,
@@ -236,6 +374,7 @@ def gen_edge_fused_tw(indexid2msg, cfg):
                     )
                     events_list.append(event_tuple)
 
+            # 将模拟攻击事件添加到事件列表
             for (
                 src_node,
                 src_index_id,
@@ -259,19 +398,23 @@ def gen_edge_fused_tw(indexid2msg, cfg):
                     )
                     events_list.append(event_tuple)
 
-            start_time = events_list[0][-2]
-            temp_list = []
-            BATCH = 1024
-            window_size_in_sec = cfg.preprocessing.build_graphs.time_window_size * 60_000_000_000
+            # 按时间窗口分批处理事件，减少内存占用
+            start_time = events_list[0][-2]  # 当前时间窗口的起始时间
+            temp_list = []  # 当前时间窗口内的事件列表
+            BATCH = 1024  # 批处理大小
+            window_size_in_sec = cfg.preprocessing.build_graphs.time_window_size * 60_000_000_000  # 时间窗口大小（纳秒）
 
             last_batch = False
+            # 分批处理事件，每批最多 BATCH 条
             for batch_edges in get_batches(events_list, BATCH):
                 for j in batch_edges:
                     temp_list.append(j)
 
+                # 判断是否为最后一批
                 if (len(batch_edges) < BATCH) or (temp_list[-1] == events_list[-1]):
                     last_batch = True
 
+                # 如果达到时间窗口大小或处理完所有事件，构建图
                 if (batch_edges[-1][-2] > start_time + window_size_in_sec) or last_batch:
                     time_interval = (
                         ns_time_to_datetime_US(start_time)
@@ -281,10 +424,15 @@ def gen_edge_fused_tw(indexid2msg, cfg):
 
                     # log(f"Start create edge fused time window graph for {time_interval}")
 
-                    node_info = {}
-                    edge_list = []
+                    # 构建节点和边信息
+                    node_info = {}  # 节点ID到节点信息的映射
+                    edge_list = []  # 最终的边列表
+                    
                     if cfg.preprocessing.build_graphs.fuse_edge:
-                        edge_info = {}
+                        # 边融合模式：将相同节点间的连续相同类型边合并
+                        edge_info = {}  # (src, dst) -> [(timestamp, operation, event_uuid), ...]
+                        
+                        # 收集所有事件，按边分组
                         for (
                             src_node,
                             src_index_id,
@@ -295,6 +443,7 @@ def gen_edge_fused_tw(indexid2msg, cfg):
                             timestamp_rec,
                             _id,
                         ) in temp_list:
+                            # 记录节点信息
                             if src_index_id not in node_info:
                                 node_type, label = indexid2msg[src_index_id]
                                 node_info[src_index_id] = {
@@ -308,6 +457,7 @@ def gen_edge_fused_tw(indexid2msg, cfg):
                                     "node_type": node_type,
                                 }
 
+                            # 按边（src, dst）分组事件
                             if (src_index_id, dst_index_id) not in edge_info:
                                 edge_info[(src_index_id, dst_index_id)] = []
 
@@ -315,26 +465,33 @@ def gen_edge_fused_tw(indexid2msg, cfg):
                                 (timestamp_rec, operation, event_uuid)
                             )
 
+                        # 对每条边进行融合：只保留类型变化的第一个事件
                         for (src, dst), data in edge_info.items():
+                            # 按时间戳排序
                             sorted_data = sorted(data, key=lambda x: x[0])
                             operation_list = [entry[1] for entry in sorted_data]
 
+                            # 找出类型变化的索引位置（每种类型只保留第一次出现）
                             indices = []
                             current_type = None
                             current_start_index = None
 
                             for idx, item in enumerate(operation_list):
                                 if item == current_type:
+                                    # 相同类型，跳过（融合）
                                     continue
                                 else:
+                                    # 类型变化，记录上一个类型的起始位置
                                     if current_type is not None and current_start_index is not None:
                                         indices.append(current_start_index)
                                     current_type = item
                                     current_start_index = idx
 
+                            # 记录最后一个类型
                             if current_type is not None and current_start_index is not None:
                                 indices.append(current_start_index)
 
+                            # 只添加类型变化时的边
                             for k in indices:
                                 edge_list.append(
                                     {
@@ -346,6 +503,7 @@ def gen_edge_fused_tw(indexid2msg, cfg):
                                     }
                                 )
                     else:
+                        # 非融合模式：保留所有事件作为边
                         for (
                             src_node,
                             src_index_id,
@@ -356,6 +514,7 @@ def gen_edge_fused_tw(indexid2msg, cfg):
                             timestamp_rec,
                             _id,
                         ) in temp_list:
+                            # 记录节点信息
                             if src_index_id not in node_info:
                                 node_type, label = indexid2msg[src_index_id]
                                 node_info[src_index_id] = {
@@ -369,6 +528,7 @@ def gen_edge_fused_tw(indexid2msg, cfg):
                                     "node_type": node_type,
                                 }
 
+                            # 直接添加所有边（不融合）
                             edge_list.append(
                                 {
                                     "src": src_index_id,
@@ -379,12 +539,14 @@ def gen_edge_fused_tw(indexid2msg, cfg):
                                 }
                             )
 
-                    # log(f"Start creating graph for {time_interval}")
+                    # 构建 NetworkX 有向多重图
                     graph = nx.MultiDiGraph()
 
+                    # 添加节点
                     for node, info in node_info.items():
                         graph.add_node(node, node_type=info["node_type"], label=info["label"])
 
+                    # 添加边
                     for i, edge in enumerate(edge_list):
                         graph.add_edge(
                             edge["src"],
@@ -395,11 +557,12 @@ def gen_edge_fused_tw(indexid2msg, cfg):
                             y=0,
                         )
 
-                        # For unit tests, we only want few edges
+                        # 测试模式限制：只保留前 NUM_TEST_EDGES 条边
                         NUM_TEST_EDGES = 2000
                         if cfg._test_mode and i >= NUM_TEST_EDGES:
                             break
 
+                    # 保存图到文件
                     date_dir = f"{cfg.preprocessing.build_graphs._graphs_dir}/graph_{day}/"
                     os.makedirs(date_dir, exist_ok=True)
                     graph_name = f"{date_dir}/{time_interval}"
@@ -410,10 +573,26 @@ def gen_edge_fused_tw(indexid2msg, cfg):
                     # log(f"[{time_interval}] Num of edges: {len(edge_list)}")
                     # log(f"[{time_interval}] Num of events: {len(temp_list)}")
                     # log(f"[{time_interval}] Num of nodes: {len(node_info.keys())}")
+
+                    seed_value = int(
+                        hashlib.sha256(time_interval.encode("utf-8")).hexdigest(), 16
+                    ) % (2**32)
+                    random_walks = generate_random_walks(
+                        edge_list,
+                        node_info,
+                        max_length=max_random_walk_length,
+                        seed=seed_value,
+                    )
+                    random_walk_file = f"{graph_name}_random_walks.jsonl"
+                    with open(random_walk_file, "w", encoding="utf-8") as rw_f:
+                        for walk in random_walks:
+                            rw_f.write(json.dumps(walk, ensure_ascii=False) + "\n")
+                    
+                    # 更新下一个时间窗口的起始时间
                     start_time = batch_edges[-1][-2]
                     temp_list.clear()
 
-                    # For unit tests, we only edges from the first graph
+                    # 测试模式：只处理第一个图
                     if cfg._test_mode:
                         test_mode_set_done = True
                         break

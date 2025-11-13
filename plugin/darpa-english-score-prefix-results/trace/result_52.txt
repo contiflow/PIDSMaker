@@ -1,0 +1,40 @@
+===== 问题 52 =====
+You will be provided with a time-ordered sequence of system log entries. Each entry is denoted as a system event in the format: subject,event_type,object. Your task is to perform a comprehensive analysis based on three distinct dimensions: 1.Temporal Analysis: Investigate the chronological order of events to identify sequential patterns between different events. 2.Contextual Analysis: Model the context by constructing a neighborhood graph centered on a subject or object. 3.Propagation Analysis: Track the propagation of system events from a subject or object to understand its evolutionary path.After the analysis, please assign scores to each of the three dimensions (1-5). The output must be a json format: {"temporal_score": %.2f, "contextual_score": %.2f, "propagation_score": %.2f}.
+firefox,CLONE,firefox
+firefox,EXIT,firefox
+firefox,UNIT,firefox
+firefox,FORK,firefox
+firefox,OPEN,home admin  mozilla firefox wyd8o2f2 default sessionCheckpoints json
+firefox,READ,home admin  mozilla firefox wyd8o2f2 default sessionCheckpoints json
+firefox,CLOSE,home admin  mozilla firefox wyd8o2f2 default sessionCheckpoints json
+firefox,CREATE_OBJECT,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries 45FB79BEB99CB1F383992C9B5CBE4FDD8540CA1D
+firefox,WRITE,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries 45FB79BEB99CB1F383992C9B5CBE4FDD8540CA1D
+firefox,TRUNCATE,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries 45FB79BEB99CB1F383992C9B5CBE4FDD8540CA1D
+firefox,CLOSE,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries 45FB79BEB99CB1F383992C9B5CBE4FDD8540CA1D
+firefox,OPEN,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries 45FB79BEB99CB1F383992C9B5CBE4FDD8540CA1D
+firefox,CREATE_OBJECT,dev shm org chromium ca5rnl
+firefox,UNLINK,dev shm org chromium ca5rnl
+firefox,TRUNCATE,dev shm org chromium ca5rnl
+firefox,READ,dev shm org chromium ca5rnl
+firefox,CLOSE,dev shm org chromium ca5rnl
+firefox,READ,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries 45FB79BEB99CB1F383992C9B5CBE4FDD8540CA1D
+firefox,CREATE_OBJECT,dev shm org chromium EECazf
+firefox,UNLINK,dev shm org chromium EECazf
+firefox,TRUNCATE,dev shm org chromium EECazf
+firefox,READ,dev shm org chromium EECazf
+firefox,CLOSE,dev shm org chromium EECazf
+firefox,UNLINK,home admin  cache mozilla firefox wyd8o2f2 default cache2 doomed 413301215
+firefox,UNLINK,home admin  cache mozilla firefox wyd8o2f2 default cache2 doomed 1047631350
+firefox,UNLINK,home admin  cache mozilla firefox wyd8o2f2 default cache2 doomed 1366090306
+firefox,CREATE_OBJECT,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries B7E02880C924F67C80E1E91E7778A05ABC2BFE69
+firefox,WRITE,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries B7E02880C924F67C80E1E91E7778A05ABC2BFE69
+firefox,TRUNCATE,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries B7E02880C924F67C80E1E91E7778A05ABC2BFE69
+firefox,CLOSE,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries B7E02880C924F67C80E1E91E7778A05ABC2BFE69
+firefox,UNLINK,home admin  cache mozilla firefox wyd8o2f2 default cache2 doomed 1588009191
+
+--- 回答 ---
+{
+  "temporal_score": 4.80,
+  "contextual_score": 4.60,
+  "propagation_score": 4.70
+}

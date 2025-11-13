@@ -1,0 +1,45 @@
+===== 问题 9 =====
+You will be provided with a time-ordered sequence of system log entries. Each entry is denoted as a system event in the format: subject,event_type,object. Your task is to perform a comprehensive analysis based on three distinct dimensions: 1.Temporal Analysis: Investigate the chronological order of events to identify sequential patterns between different events. 2.Contextual Analysis: Model the context by constructing a neighborhood graph centered on a subject or object. 3.Propagation Analysis: Track the propagation of system events from a subject or object to understand its evolutionary path.After the analysis, please assign scores to each of the three dimensions (1-5). The output must be a json format: {"temporal_score": %.2f, "contextual_score": %.2f, "propagation_score": %.2f}.
+firefox,CREATE_OBJECT,dev shm org chromium ZviimS
+firefox,UNLINK,dev shm org chromium ZviimS
+firefox,TRUNCATE,dev shm org chromium ZviimS
+firefox,READ,dev shm org chromium ZviimS
+firefox,CLOSE,dev shm org chromium ZviimS
+firefox,CLONE,firefox
+firefox,EXIT,firefox
+firefox,UNIT,firefox
+firefox,FORK,firefox
+firefox,OPEN,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries 9A32E9E8B0B647B5FC2D4CE925AE0FAA7BE3C862
+firefox,READ,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries 9A32E9E8B0B647B5FC2D4CE925AE0FAA7BE3C862
+firefox,CLOSE,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries 9A32E9E8B0B647B5FC2D4CE925AE0FAA7BE3C862
+firefox,RENAME,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries 9A32E9E8B0B647B5FC2D4CE925AE0FAA7BE3C862
+firefox,CREATE_OBJECT,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries 9A32E9E8B0B647B5FC2D4CE925AE0FAA7BE3C862
+firefox,WRITE,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries 9A32E9E8B0B647B5FC2D4CE925AE0FAA7BE3C862
+firefox,TRUNCATE,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries 9A32E9E8B0B647B5FC2D4CE925AE0FAA7BE3C862
+firefox,UNLINK,home admin  cache mozilla firefox wyd8o2f2 default cache2 doomed 358709445
+firefox,OPEN,proc 19829 fd
+firefox,CLOSE,proc 19829 fd
+firefox,LINK,home admin 127 0 1 1 +20564
+firefox,UNLINK,home admin  cache mozilla firefox wyd8o2f2 default cache2 doomed 540606838
+firefox,CREATE_OBJECT,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries 3B15E8DDC7752087295DEE1C18142C40BEF621FA
+firefox,WRITE,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries 3B15E8DDC7752087295DEE1C18142C40BEF621FA
+firefox,TRUNCATE,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries 3B15E8DDC7752087295DEE1C18142C40BEF621FA
+firefox,CLOSE,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries 3B15E8DDC7752087295DEE1C18142C40BEF621FA
+firefox,CREATE_OBJECT,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries 0948678D88DF40FEB12C4E7B994C91492392E631
+firefox,WRITE,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries 0948678D88DF40FEB12C4E7B994C91492392E631
+firefox,TRUNCATE,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries 0948678D88DF40FEB12C4E7B994C91492392E631
+firefox,CLOSE,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries 0948678D88DF40FEB12C4E7B994C91492392E631
+firefox,OPEN,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries 0948678D88DF40FEB12C4E7B994C91492392E631
+firefox,READ,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries 0948678D88DF40FEB12C4E7B994C91492392E631
+firefox,RENAME,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries 0948678D88DF40FEB12C4E7B994C91492392E631
+firefox,UNLINK,home admin  cache mozilla firefox wyd8o2f2 default cache2 doomed 1201469832
+firefox,OPEN,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries 3B15E8DDC7752087295DEE1C18142C40BEF621FA
+firefox,READ,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries 3B15E8DDC7752087295DEE1C18142C40BEF621FA
+firefox,RENAME,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries 3B15E8DDC7752087295DEE1C18142C40BEF621FA
+
+--- 回答 ---
+{
+  "temporal_score": 4.80,
+  "contextual_score": 4.60,
+  "propagation_score": 4.70
+}
