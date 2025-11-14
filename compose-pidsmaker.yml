@@ -10,7 +10,7 @@ services:
     networks:
       - shared_network
     ports:
-      - "8000:8000"
+      - "8452:8000"
     environment:
       DB_HOST: postgres
       DOCKER_PORT: ${DOCKER_PORT:-5432}
