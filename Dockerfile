@@ -57,26 +57,7 @@ RUN conda create -n pids python=3.9 -y \
 # Switch shell to use conda environment
 SHELL ["conda", "run", "-n", "pids", "/bin/bash", "-c"]
 
-# Install Python packages via conda/pip
-RUN conda install -y psycopg2 tqdm \
-    && pip install --no-cache-dir \
-        scikit-learn==1.2.0 \
-        networkx==2.8.7 \
-        xxhash==3.2.0 \
-        graphviz==0.20.1 \
-        psutil \
-        scipy==1.10.1 \
-        matplotlib==3.8.4 \
-        wandb==0.16.6 \
-        chardet==5.2.0 \
-        nltk==3.8.1 \
-        igraph==0.11.5 \
-        cairocffi==1.7.0 \
-        wget==3.2 \
-        gensim==4.3.1 \
-        pytz==2024.1 \
-        pandas==2.2.2 \
-        yacs==0.1.8
+RUN pip install torch==1.13.1+cu117 torchvision==0.14.1+cu117 torchaudio==0.13.1 --extra-index-url https://download.pytorch.org/whl/cu117
 
 # Install PyTorch + CUDA
 RUN conda install -y pytorch==1.13.1 torchvision==0.14.1 torchaudio==0.13.1 pytorch-cuda=11.7 -c pytorch -c nvidia

@@ -398,11 +398,10 @@ def gen_edge_fused_tw(indexid2msg, cfg):
                     )
                     events_list.append(event_tuple)
 
-            # 按时间窗口分批处理事件，减少内存占用
-            start_time = events_list[0][-2]  # 当前时间窗口的起始时间
-            temp_list = []  # 当前时间窗口内的事件列表
-            BATCH = 1024  # 批处理大小
-            window_size_in_sec = cfg.preprocessing.build_graphs.time_window_size * 60_000_000_000  # 时间窗口大小（纳秒）
+            start_time = events_list[0][-2]
+            temp_list = []
+            BATCH = 1024
+            window_size_in_ns = cfg.preprocessing.build_graphs.time_window_size * 60_000_000_000
 
             last_batch = False
             # 分批处理事件，每批最多 BATCH 条
@@ -414,8 +413,7 @@ def gen_edge_fused_tw(indexid2msg, cfg):
                 if (len(batch_edges) < BATCH) or (temp_list[-1] == events_list[-1]):
                     last_batch = True
 
-                # 如果达到时间窗口大小或处理完所有事件，构建图
-                if (batch_edges[-1][-2] > start_time + window_size_in_sec) or last_batch:
+                if (batch_edges[-1][-2] > start_time + window_size_in_ns) or last_batch:
                     time_interval = (
                         ns_time_to_datetime_US(start_time)
                         + "~"
