@@ -188,6 +188,9 @@ nltk_data
 
 # compressed files 
 **/*.tar 
-**/*.zip 
+**/*.zip
+
+# Large JSONL files (exceed GitHub limits)
+plugin/random-seq/*.jsonl 
 
 
