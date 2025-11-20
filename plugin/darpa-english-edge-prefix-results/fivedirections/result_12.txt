@@ -1,0 +1,41 @@
+===== 问题 12 =====
+You will be provided with a time-ordered sequence of system log entries. Each entry is denoted as a system event in the format: subject,event_type,object. Your task is to perform a comprehensive analysis based on three distinct dimensions: 1.Temporal Analysis: Investigate the chronological order of events to identify sequential patterns between different events. 2.Contextual Analysis: Model the context by constructing a neighborhood graph centered on a subject or object. 3.Propagation Analysis: Track the propagation of system events from a subject or object to understand its evolutionary path. After the analysis, please provide potential causal relations between subjects or objects in descending order of confidence level (0-5). The output must be a json list: [{"subject": "", "object": "", "confidence level": %.2f}]
+CFCBB7F9-024B-4D09-AE06-2A11C56473DA,EVENT_READ,30F74B1F-A4FC-49EE-8621-9EC4C86E28E0
+CFCBB7F9-024B-4D09-AE06-2A11C56473DA,EVENT_READ,30F74B1F-A4FC-49EE-8621-9EC4C86E28E0
+CFCBB7F9-024B-4D09-AE06-2A11C56473DA,EVENT_READ,30F74B1F-A4FC-49EE-8621-9EC4C86E28E0
+6568E4AB-38D9-4E22-9A6C-681A11656253,EVENT_READ,B0F8EAE2-7028-425F-BD6A-4E031BBF5C70
+6568E4AB-38D9-4E22-9A6C-681A11656253,EVENT_READ,30F74B1F-A4FC-49EE-8621-9EC4C86E28E0
+6568E4AB-38D9-4E22-9A6C-681A11656253,EVENT_READ,30F74B1F-A4FC-49EE-8621-9EC4C86E28E0
+899FAC26-D1E4-4CF7-BB6F-1AD53EBF5321,EVENT_READ,B0F8EAE2-7028-425F-BD6A-4E031BBF5C70
+899FAC26-D1E4-4CF7-BB6F-1AD53EBF5321,EVENT_READ,30F74B1F-A4FC-49EE-8621-9EC4C86E28E0
+
+--- 回答 ---
+```json
+[
+  {
+    "subject": "6568E4AB-38D9-4E22-9A6C-681A11656253",
+    "object": "30F74B1F-A4FC-49EE-8621-9EC4C86E28E0",
+    "confidence level": 5.00
+  },
+  {
+    "subject": "CFCBB7F9-024B-4D09-AE06-2A11C56473DA",
+    "object": "30F74B1F-A4FC-49EE-8621-9EC4C86E28E0",
+    "confidence level": 5.00
+  },
+  {
+    "subject": "899FAC26-D1E4-4CF7-BB6F-1AD53EBF5321",
+    "object": "B0F8EAE2-7028-425F-BD6A-4E031BBF5C70",
+    "confidence level": 4.50
+  },
+  {
+    "subject": "899FAC26-D1E4-4CF7-BB6F-1AD53EBF5321",
+    "object": "30F74B1F-A4FC-49EE-8621-9EC4C86E28E0",
+    "confidence level": 4.25
+  },
+  {
+    "subject": "6568E4AB-38D9-4E22-9A6C-681A11656253",
+    "object": "B0F8EAE2-7028-425F-BD6A-4E031BBF5C70",
+    "confidence level": 4.00
+  }
+]
+```

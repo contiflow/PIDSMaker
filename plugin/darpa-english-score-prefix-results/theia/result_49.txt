@@ -1,0 +1,29 @@
+===== 问题 49 =====
+You will be provided with a time-ordered sequence of system log entries. Each entry is denoted as a system event in the format: subject,event_type,object. Your task is to perform a comprehensive analysis based on three distinct dimensions: 1.Temporal Analysis: Investigate the chronological order of events to identify sequential patterns between different events. 2.Contextual Analysis: Model the context by constructing a neighborhood graph centered on a subject or object. 3.Propagation Analysis: Track the propagation of system events from a subject or object to understand its evolutionary path.After the analysis, please assign scores to each of the three dimensions (1-5). The output must be a json format: {"temporal_score": %.2f, "contextual_score": %.2f, "propagation_score": %.2f}.
+bin bash,CLONE,bin bash
+bin bash,OPEN,proc 2 stat
+bin bash,READ,proc 2 stat
+usr sbin console-kit-daemon,CLONE,usr sbin console-kit-daemon
+usr sbin console-kit-daemon,OPEN,lib x86_64-linux-gnu libattr so 1 1 0
+usr sbin console-kit-daemon,READ,lib x86_64-linux-gnu libattr so 1 1 0
+usr bin fluxbox,CLONE,usr bin fluxbox
+usr bin fluxbox,EXECUTE,bin bash
+usr bin fluxbox,OPEN,var lib dbus machine-id
+usr bin fluxbox,READ,var lib dbus machine-id
+bin bash,OPEN,lib x86_64-linux-gnu libattr so 1 1 0
+bin bash,READ,lib x86_64-linux-gnu libattr so 1 1 0
+usr sbin console-kit-daemon,OPEN,var lib dbus machine-id
+usr sbin console-kit-daemon,READ,var lib dbus machine-id
+usr sbin console-kit-daemon,OPEN,proc 6368 sessionid
+usr sbin console-kit-daemon,READ,proc 6368 sessionid
+usr sbin console-kit-daemon,OPEN,proc 6789 fd
+usr sbin console-kit-daemon,OPEN,proc 6790 fd
+usr sbin console-kit-daemon,OPEN,proc 7628 stat
+usr sbin console-kit-daemon,READ,proc 7628 stat
+
+--- 回答 ---
+{
+  "temporal_score": 4.67,
+  "contextual_score": 4.33,
+  "propagation_score": 4.83
+}

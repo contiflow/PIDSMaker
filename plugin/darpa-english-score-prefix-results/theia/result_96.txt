@@ -1,0 +1,32 @@
+===== 问题 96 =====
+You will be provided with a time-ordered sequence of system log entries. Each entry is denoted as a system event in the format: subject,event_type,object. Your task is to perform a comprehensive analysis based on three distinct dimensions: 1.Temporal Analysis: Investigate the chronological order of events to identify sequential patterns between different events. 2.Contextual Analysis: Model the context by constructing a neighborhood graph centered on a subject or object. 3.Propagation Analysis: Track the propagation of system events from a subject or object to understand its evolutionary path.After the analysis, please assign scores to each of the three dimensions (1-5). The output must be a json format: {"temporal_score": %.2f, "contextual_score": %.2f, "propagation_score": %.2f}.
+bin bash,CLONE,bin bash
+bin bash,OPEN,lib x86_64-linux-gnu libc-2 15 so
+bin bash,READ,lib x86_64-linux-gnu libc-2 15 so
+bin bash,OPEN,proc 15 status
+bin bash,READ,proc 15 status
+bin bash,OPEN,proc 18 cmdline
+bin bash,READ,proc 18 cmdline
+bin bash,OPEN,etc pam d common-account
+bin bash,READ,etc pam d common-account
+usr sbin cron,CLONE,usr sbin cron
+usr sbin cron,OPEN,etc pam d common-account
+usr sbin cron,READ,etc pam d common-account
+usr sbin cron,OPEN,lib x86_64-linux-gnu libc-2 15 so
+usr sbin cron,READ,lib x86_64-linux-gnu libc-2 15 so
+usr bin python2 7,CLONE,usr bin python2 7
+usr sbin cron,OPEN,tmp tmpf9BxVXP
+usr sbin cron,UNLINK,tmp tmpf9BxVXP
+usr bin python2 7,OPEN,lib x86_64-linux-gnu libc-2 15 so
+usr bin python2 7,READ,lib x86_64-linux-gnu libc-2 15 so
+usr bin python2 7,OPEN,usr share pyshared ubuntuone-control-panel pth
+usr bin python2 7,READ,usr share pyshared ubuntuone-control-panel pth
+usr bin python2 7,OPEN,usr lib python2 7 inspect pyc
+usr bin python2 7,READ,usr lib python2 7 inspect pyc
+
+--- 回答 ---
+{
+  "temporal_score": 4.67,
+  "contextual_score": 4.33,
+  "propagation_score": 4.50
+}

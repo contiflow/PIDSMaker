@@ -1,0 +1,44 @@
+===== 问题 50 =====
+You will be provided with a time-ordered sequence of system log entries. Each entry is denoted as a system event in the format: subject,event_type,object. Your task is to perform a comprehensive analysis based on three distinct dimensions: 1.Temporal Analysis: Investigate the chronological order of events to identify sequential patterns between different events. 2.Contextual Analysis: Model the context by constructing a neighborhood graph centered on a subject or object. 3.Propagation Analysis: Track the propagation of system events from a subject or object to understand its evolutionary path.After the analysis, please assign scores to each of the three dimensions (1-5). The output must be a json format: {"temporal_score": %.2f, "contextual_score": %.2f, "propagation_score": %.2f}.
+firefox,CLONE,firefox
+firefox,EXIT,firefox
+firefox,UNIT,firefox
+firefox,FORK,firefox
+firefox,UNLINK,tmp firefox_admin lock
+firefox,OPEN,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries 211E3603012FC242DC8180BB19B28AFAF3944588
+firefox,READ,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries 211E3603012FC242DC8180BB19B28AFAF3944588
+firefox,CLOSE,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries 211E3603012FC242DC8180BB19B28AFAF3944588
+firefox,RENAME,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries 211E3603012FC242DC8180BB19B28AFAF3944588
+firefox,CREATE_OBJECT,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries 211E3603012FC242DC8180BB19B28AFAF3944588
+firefox,WRITE,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries 211E3603012FC242DC8180BB19B28AFAF3944588
+firefox,TRUNCATE,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries 211E3603012FC242DC8180BB19B28AFAF3944588
+firefox,UNLINK,home admin  cache mozilla firefox wyd8o2f2 default cache2 doomed 626485715
+firefox,OPEN,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries 45072ED8F0DAC7ACF21FC4197614004A5B64E7E1
+firefox,READ,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries 45072ED8F0DAC7ACF21FC4197614004A5B64E7E1
+firefox,CLOSE,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries 45072ED8F0DAC7ACF21FC4197614004A5B64E7E1
+firefox,RENAME,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries 45072ED8F0DAC7ACF21FC4197614004A5B64E7E1
+firefox,CREATE_OBJECT,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries 45072ED8F0DAC7ACF21FC4197614004A5B64E7E1
+firefox,WRITE,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries 45072ED8F0DAC7ACF21FC4197614004A5B64E7E1
+firefox,TRUNCATE,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries 45072ED8F0DAC7ACF21FC4197614004A5B64E7E1
+firefox,CREATE_OBJECT,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries F3A1770BC96807F704CF9D924E62F905F4F7DDF5
+firefox,WRITE,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries F3A1770BC96807F704CF9D924E62F905F4F7DDF5
+firefox,TRUNCATE,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries F3A1770BC96807F704CF9D924E62F905F4F7DDF5
+firefox,CLOSE,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries F3A1770BC96807F704CF9D924E62F905F4F7DDF5
+firefox,UNLINK,home admin  cache mozilla firefox wyd8o2f2 default cache2 doomed 1587644427
+firefox,UNLINK,home admin  cache mozilla firefox wyd8o2f2 default cache2 doomed 1704766719
+firefox,OPEN,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries F3A1770BC96807F704CF9D924E62F905F4F7DDF5
+firefox,READ,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries F3A1770BC96807F704CF9D924E62F905F4F7DDF5
+firefox,RENAME,home admin  cache mozilla firefox wyd8o2f2 default cache2 entries F3A1770BC96807F704CF9D924E62F905F4F7DDF5
+firefox,UNLINK,home admin  cache mozilla firefox wyd8o2f2 default cache2 doomed 83902052
+firefox,CREATE_OBJECT,dev shm org chromium CH0wcy
+firefox,CLOSE,dev shm org chromium CH0wcy
+firefox,UNLINK,dev shm org chromium CH0wcy
+
+--- 回答 ---
+```json
+{
+  "temporal_score": 4.80,
+  "contextual_score": 4.60,
+  "propagation_score": 4.70
+}
+```

@@ -1,0 +1,33 @@
+===== 问题 87 =====
+You will be provided with a time-ordered sequence of system log entries. Each entry is denoted as a system event in the format: subject,event_type,object. Your task is to perform a comprehensive analysis based on three distinct dimensions: 1.Temporal Analysis: Investigate the chronological order of events to identify sequential patterns between different events. 2.Contextual Analysis: Model the context by constructing a neighborhood graph centered on a subject or object. 3.Propagation Analysis: Track the propagation of system events from a subject or object to understand its evolutionary path. After the analysis, please provide potential causal relations between subjects or objects in descending order of confidence level (0-5). The output must be a json list: [{"subject": "", "object": "", "confidence level": %.2f}]
+B6E2D3A3-6E29-4A72-9810-EAD517DF0A82,EVENT_CREATE_OBJECT,21D05E64-0F7C-47F7-90C7-40691FEF2B0D
+B6E2D3A3-6E29-4A72-9810-EAD517DF0A82,EVENT_CREATE_OBJECT,D7778F01-39BE-4F83-BEDA-3127718DE794
+58A0C635-F7F5-4EDB-9C96-1C9F7404BBBD,EVENT_OTHER,21D05E64-0F7C-47F7-90C7-40691FEF2B0D
+58A0C635-F7F5-4EDB-9C96-1C9F7404BBBD,EVENT_OTHER,21D05E64-0F7C-47F7-90C7-40691FEF2B0D
+58A0C635-F7F5-4EDB-9C96-1C9F7404BBBD,EVENT_OTHER,137AB998-7284-46A2-B308-01E5C675047D
+
+--- 回答 ---
+```json
+[
+  {
+    "subject": "B6E2D3A3-6E29-4A72-9810-EAD517DF0A82",
+    "object": "21D05E64-0F7C-47F7-90C7-40691FEF2B0D",
+    "confidence level": 5.00
+  },
+  {
+    "subject": "B6E2D3A3-6E29-4A72-9810-EAD517DF0A82",
+    "object": "D7778F01-39BE-4F83-BEDA-3127718DE794",
+    "confidence level": 4.80
+  },
+  {
+    "subject": "58A0C635-F7F5-4EDB-9C96-1C9F7404BBBD",
+    "object": "21D05E64-0F7C-47F7-90C7-40691FEF2B0D",
+    "confidence level": 4.50
+  },
+  {
+    "subject": "58A0C635-F7F5-4EDB-9C96-1C9F7404BBBD",
+    "object": "137AB998-7284-46A2-B308-01E5C675047D",
+    "confidence level": 4.20
+  }
+]
+```

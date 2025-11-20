@@ -1,0 +1,36 @@
+===== 问题 98 =====
+You will be provided with a time-ordered sequence of system log entries. Each entry is denoted as a system event in the format: subject,event_type,object. Your task is to perform a comprehensive analysis based on three distinct dimensions: 1.Temporal Analysis: Investigate the chronological order of events to identify sequential patterns between different events. 2.Contextual Analysis: Model the context by constructing a neighborhood graph centered on a subject or object. 3.Propagation Analysis: Track the propagation of system events from a subject or object to understand its evolutionary path. After the analysis, please provide potential causal relations between subjects or objects in descending order of confidence level (0-5). The output must be a json list: [{"subject": "", "object": "", "confidence level": %.2f}]
+72FB0406-3678-11E8-BF66-D9AA8AFF4A69,EVENT_CREATE_OBJECT,76FA7237-37DD-11E8-BF66-D9AA8AFF4A69
+72FB0406-3678-11E8-BF66-D9AA8AFF4A69,EVENT_CLOSE,76FA7237-37DD-11E8-BF66-D9AA8AFF4A69
+72FB0406-3678-11E8-BF66-D9AA8AFF4A69,EVENT_CREATE_OBJECT,FBF9A50C-3805-11E8-BF66-D9AA8AFF4A69
+72FB0406-3678-11E8-BF66-D9AA8AFF4A69,EVENT_CLOSE,FBF9A50C-3805-11E8-BF66-D9AA8AFF4A69
+72FB0406-3678-11E8-BF66-D9AA8AFF4A69,EVENT_CREATE_OBJECT,30708EF7-38A9-11E8-BF66-D9AA8AFF4A69
+72FB0406-3678-11E8-BF66-D9AA8AFF4A69,EVENT_CLOSE,30708EF7-38A9-11E8-BF66-D9AA8AFF4A69
+72FB0406-3678-11E8-BF66-D9AA8AFF4A69,EVENT_CREATE_OBJECT,1644A76E-38C5-11E8-BF66-D9AA8AFF4A69
+72FB0406-3678-11E8-BF66-D9AA8AFF4A69,EVENT_CLOSE,1644A76E-38C5-11E8-BF66-D9AA8AFF4A69
+
+--- 回答 ---
+```json
+[
+  {
+    "subject": "72FB0406-3678-11E8-BF66-D9AA8AFF4A69",
+    "object": "76FA7237-37DD-11E8-BF66-D9AA8AFF4A69",
+    "confidence level": 5.00
+  },
+  {
+    "subject": "72FB0406-3678-11E8-BF66-D9AA8AFF4A69",
+    "object": "FBF9A50C-3805-11E8-BF66-D9AA8AFF4A69",
+    "confidence level": 5.00
+  },
+  {
+    "subject": "72FB0406-3678-11E8-BF66-D9AA8AFF4A69",
+    "object": "30708EF7-38A9-11E8-BF66-D9AA8AFF4A69",
+    "confidence level": 5.00
+  },
+  {
+    "subject": "72FB0406-3678-11E8-BF66-D9AA8AFF4A69",
+    "object": "1644A76E-38C5-11E8-BF66-D9AA8AFF4A69",
+    "confidence level": 5.00
+  }
+]
+```

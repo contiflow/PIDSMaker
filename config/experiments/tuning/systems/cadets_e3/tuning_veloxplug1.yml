@@ -1,0 +1,10 @@
+method: grid
+
+
+parameters:
+  detection.gnn_training.lr:
+    values: [0.0001, 0.0005, 0.001, 0.005]
+  detection.gnn_training.node_hid_dim:
+    values: [256, 320, 128, 192]
+  detection.gnn_training.encoder.dropout:
+    values: [0.25, 0.5, 0.75, 1.0]

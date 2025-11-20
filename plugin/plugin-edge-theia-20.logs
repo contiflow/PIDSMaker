@@ -1,0 +1,31 @@
+Fetching events from database...
+Using random sampling to fetch 9000 events...
+Fetched 9000 events.
+Building graph and performing random walks...
+Graph nodes: 717; start nodes processed: 343; samples: 343.
+Saved samples to: plugin/random-seq/theia_e3_10.jsonl
+Limiting LLM processing to first 20 samples (out of 343 total).
+LLM run: 20 samples, writing to plugin/darpa-english-results/theia_e3/relationships
+Wrote plugin/darpa-english-results/theia_e3/relationships/result_1.txt
+Wrote plugin/darpa-english-results/theia_e3/relationships/result_4.txt
+Wrote plugin/darpa-english-results/theia_e3/relationships/result_2.txt
+Wrote plugin/darpa-english-results/theia_e3/relationships/result_3.txt
+Wrote plugin/darpa-english-results/theia_e3/relationships/result_7.txt
+Wrote plugin/darpa-english-results/theia_e3/relationships/result_5.txt
+Wrote plugin/darpa-english-results/theia_e3/relationships/result_6.txt
+Wrote plugin/darpa-english-results/theia_e3/relationships/result_8.txt
+Wrote plugin/darpa-english-results/theia_e3/relationships/result_9.txt
+Wrote plugin/darpa-english-results/theia_e3/relationships/result_10.txt
+Wrote plugin/darpa-english-results/theia_e3/relationships/result_11.txt
+Wrote plugin/darpa-english-results/theia_e3/relationships/result_12.txt
+Wrote plugin/darpa-english-results/theia_e3/relationships/result_13.txt
+Wrote plugin/darpa-english-results/theia_e3/relationships/result_14.txt
+Wrote plugin/darpa-english-results/theia_e3/relationships/result_15.txt
+Wrote plugin/darpa-english-results/theia_e3/relationships/result_16.txt
+Wrote plugin/darpa-english-results/theia_e3/relationships/result_17.txt
+Wrote plugin/darpa-english-results/theia_e3/relationships/result_18.txt
+Wrote plugin/darpa-english-results/theia_e3/relationships/result_19.txt
+Wrote plugin/darpa-english-results/theia_e3/relationships/result_20.txt
+LLM finished in 2594.29s
+
+Aggregated edge results: 123 relationships saved to plugin/darpa-english-results/theia_e3/relationships/theia_e3-edge-results-aggregated.json

@@ -1,0 +1,10 @@
+# Simply the same config as orthrus_non_snooped + encoder set to none
+
+_include_yml: velox
+
+detection:
+  gnn_training:
+    decoder:
+      predict_edge_type:
+        naturalness_loss: True
+      

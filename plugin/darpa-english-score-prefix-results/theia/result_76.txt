@@ -1,0 +1,37 @@
+===== 问题 76 =====
+You will be provided with a time-ordered sequence of system log entries. Each entry is denoted as a system event in the format: subject,event_type,object. Your task is to perform a comprehensive analysis based on three distinct dimensions: 1.Temporal Analysis: Investigate the chronological order of events to identify sequential patterns between different events. 2.Contextual Analysis: Model the context by constructing a neighborhood graph centered on a subject or object. 3.Propagation Analysis: Track the propagation of system events from a subject or object to understand its evolutionary path.After the analysis, please assign scores to each of the three dimensions (1-5). The output must be a json format: {"temporal_score": %.2f, "contextual_score": %.2f, "propagation_score": %.2f}.
+home admin Downloads firefox firefox,CLONE,home admin Downloads firefox firefox
+home admin Downloads firefox firefox,OPEN,proc 3636 net arp
+home admin Downloads firefox firefox,READ,proc 3636 net arp
+home admin Downloads firefox firefox,EXECUTE,home admin Downloads firefox firefox
+home admin Downloads firefox firefox,OPEN,proc 3762 fd
+home admin Downloads firefox firefox,OPEN,home admin  cache mozilla firefox pe11scpa default cache2 entries D823FE0083711911454331F114CAC831558E5C39
+home admin Downloads firefox firefox,READ,home admin  cache mozilla firefox pe11scpa default cache2 entries D823FE0083711911454331F114CAC831558E5C39
+home admin Downloads firefox firefox,OPEN,home admin  cache mozilla firefox pe11scpa default cache2 entries 2D1ECE2F6C32AD6698AB7F939D0B384B847DD48C
+home admin Downloads firefox firefox,READ,home admin  cache mozilla firefox pe11scpa default cache2 entries 2D1ECE2F6C32AD6698AB7F939D0B384B847DD48C
+home admin Downloads firefox firefox,WRITE,home admin  cache mozilla firefox pe11scpa default cache2 entries D823FE0083711911454331F114CAC831558E5C39
+home admin Downloads firefox firefox,WRITE,home admin  cache mozilla firefox pe11scpa default cache2 entries 2D1ECE2F6C32AD6698AB7F939D0B384B847DD48C
+home admin Downloads firefox firefox,UNLINK,home admin  cache mozilla firefox pe11scpa default cache2 entries D823FE0083711911454331F114CAC831558E5C39
+home admin Downloads firefox firefox,UNLINK,home admin  cache mozilla firefox pe11scpa default cache2 entries 2D1ECE2F6C32AD6698AB7F939D0B384B847DD48C
+home admin Downloads firefox firefox,OPEN,home admin  cache mozilla firefox pe11scpa default cache2 entries DC4861CE0F7CA6DD40D106B6D180AE1FD089EDFB
+home admin Downloads firefox firefox,READ,home admin  cache mozilla firefox pe11scpa default cache2 entries DC4861CE0F7CA6DD40D106B6D180AE1FD089EDFB
+home admin Downloads firefox firefox,WRITE,home admin  cache mozilla firefox pe11scpa default cache2 entries DC4861CE0F7CA6DD40D106B6D180AE1FD089EDFB
+home admin Downloads firefox firefox,UNLINK,home admin  cache mozilla firefox pe11scpa default cache2 entries DC4861CE0F7CA6DD40D106B6D180AE1FD089EDFB
+home admin Downloads firefox firefox,OPEN,home admin Downloads firefox firefox
+home admin Downloads firefox firefox,OPEN,proc 5031 auxv
+home admin Downloads firefox firefox,READ,proc 5031 auxv
+home admin Downloads firefox firefox,OPEN,proc 12 stat
+home admin Downloads firefox firefox,READ,proc 12 stat
+home admin Downloads firefox firefox,OPEN,home admin  cache mozilla firefox pe11scpa default cache2 entries 8024364C4AEBCD3F115B8E4CCA9266CD5F67D46E
+home admin Downloads firefox firefox,WRITE,home admin  cache mozilla firefox pe11scpa default cache2 entries 8024364C4AEBCD3F115B8E4CCA9266CD5F67D46E
+home admin Downloads firefox firefox,READ,home admin  cache mozilla firefox pe11scpa default cache2 entries 8024364C4AEBCD3F115B8E4CCA9266CD5F67D46E
+home admin Downloads firefox firefox,UNLINK,home admin  cache mozilla firefox pe11scpa default cache2 entries 8024364C4AEBCD3F115B8E4CCA9266CD5F67D46E
+home admin Downloads firefox firefox,OPEN,home admin  cache mozilla firefox pe11scpa default cache2 entries 16EF8158FEAA0A9B7666B2FDCA99472FFFE6FBAB
+home admin Downloads firefox firefox,WRITE,home admin  cache mozilla firefox pe11scpa default cache2 entries 16EF8158FEAA0A9B7666B2FDCA99472FFFE6FBAB
+
+--- 回答 ---
+{
+  "temporal_score": 4.80,
+  "contextual_score": 4.60,
+  "propagation_score": 4.70
+}

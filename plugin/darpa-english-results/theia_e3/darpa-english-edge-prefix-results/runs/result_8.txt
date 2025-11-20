@@ -1,0 +1,55 @@
+===== 问题 8 =====
+You will be provided with a time-ordered sequence of system log entries. Each entry is denoted as a system event in the format: subject,event_type,object. Your task is to perform a comprehensive analysis based on three distinct dimensions:
+1. Temporal Analysis: Investigate the chronological order of events to identify sequential patterns between different events.
+2. Contextual Analysis: Model the context by constructing a neighborhood graph centered on a subject or object.
+3. Propagation Analysis: Track the propagation of system events from a subject or object to understand its evolutionary path. After the analysis, please provide potential causal relations between subjects or objects in descending order of confidence level (0-5). The output must be a json list: [{"subject": "", "object": "", "confidence level": %.2f}]
+eefd6436f9b502c77d531903e1cc1ee8d728146ff0bed1faafb24822606a2720,EVENT_READ,958430bc502ddd8630712ae7ed3db1f27e0a71fc8c210109eaee7aa7bdf370fb
+63fb78a39f5d7efd0413b97d026bc4ef070c6727f9c542ca6b978fc4cdb3aac2,EVENT_READ,ef5ea2a183c894bb5ff10a95137268d10fd7eba5fd018557c3180118673048e1
+eefd6436f9b502c77d531903e1cc1ee8d728146ff0bed1faafb24822606a2720,EVENT_READ,ef5ea2a183c894bb5ff10a95137268d10fd7eba5fd018557c3180118673048e1
+eefd6436f9b502c77d531903e1cc1ee8d728146ff0bed1faafb24822606a2720,EVENT_READ,7ce3d20048ff0b6654287d3b1716960bdbe775e539a5be7075d4cd461d165711
+ef5ea2a183c894bb5ff10a95137268d10fd7eba5fd018557c3180118673048e1,EVENT_WRITE,63fb78a39f5d7efd0413b97d026bc4ef070c6727f9c542ca6b978fc4cdb3aac2
+eefd6436f9b502c77d531903e1cc1ee8d728146ff0bed1faafb24822606a2720,EVENT_READ,6c06544adcaffa8711a02188d66b64cb932e13d7c70b4b1698be7ce769809183
+d6c547b23c71d3fddc6dd77218248eaa285f9200d9f9d569de0638f1ae18eba7,EVENT_OPEN,ef5ea2a183c894bb5ff10a95137268d10fd7eba5fd018557c3180118673048e1
+ef5ea2a183c894bb5ff10a95137268d10fd7eba5fd018557c3180118673048e1,EVENT_WRITE,eefd6436f9b502c77d531903e1cc1ee8d728146ff0bed1faafb24822606a2720
+eefd6436f9b502c77d531903e1cc1ee8d728146ff0bed1faafb24822606a2720,EVENT_READ,a002af5333c1d8b0cbdfb7901262e88d26d77d2313b0bddc8ec359baa58b64cf
+
+--- 回答 ---
+```json
+[
+  {
+    "subject": "eefd6436f9b502c77d531903e1cc1ee8d728146ff0bed1faafb24822606a2720",
+    "object": "ef5ea2a183c894bb5ff10a95137268d10fd7eba5fd018557c3180118673048e1",
+    "confidence level": 4.80
+  },
+  {
+    "subject": "ef5ea2a183c894bb5ff10a95137268d10fd7eba5fd018557c3180118673048e1",
+    "object": "63fb78a39f5d7efd0413b97d026bc4ef070c6727f9c542ca6b978fc4cdb3aac2",
+    "confidence level": 4.60
+  },
+  {
+    "subject": "ef5ea2a183c894bb5ff10a95137268d10fd7eba5fd018557c3180118673048e1",
+    "object": "eefd6436f9b502c77d531903e1cc1ee8d728146ff0bed1faafb24822606a2720",
+    "confidence level": 4.50
+  },
+  {
+    "subject": "d6c547b23c71d3fddc6dd77218248eaa285f9200d9f9d569de0638f1ae18eba7",
+    "object": "ef5ea2a183c894bb5ff10a95137268d10fd7eba5fd018557c3180118673048e1",
+    "confidence level": 4.20
+  },
+  {
+    "subject": "eefd6436f9b502c77d531903e1cc1ee8d728146ff0bed1faafb24822606a2720",
+    "object": "6c06544adcaffa8711a02188d66b64cb932e13d7c70b4b1698be7ce769809183",
+    "confidence level": 3.80
+  },
+  {
+    "subject": "eefd6436f9b502c77d531903e1cc1ee8d728146ff0bed1faafb24822606a2720",
+    "object": "a002af5333c1d8b0cbdfb7901262e88d26d77d2313b0bddc8ec359baa58b64cf",
+    "confidence level": 3.50
+  },
+  {
+    "subject": "eefd6436f9b502c77d531903e1cc1ee8d728146ff0bed1faafb24822606a2720",
+    "object": "7ce3d20048ff0b6654287d3b1716960bdbe775e539a5be7075d4cd461d165711",
+    "confidence level": 3.30
+  }
+]
+```

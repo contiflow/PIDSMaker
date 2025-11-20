@@ -1,0 +1,37 @@
+===== 问题 97 =====
+You will be provided with a time-ordered sequence of system log entries. Each entry is denoted as a system event in the format: subject,event_type,object. Your task is to perform a comprehensive analysis based on three distinct dimensions: 1.Temporal Analysis: Investigate the chronological order of events to identify sequential patterns between different events. 2.Contextual Analysis: Model the context by constructing a neighborhood graph centered on a subject or object. 3.Propagation Analysis: Track the propagation of system events from a subject or object to understand its evolutionary path. After the analysis, please provide potential causal relations between subjects or objects in descending order of confidence level (0-5). The output must be a json list: [{"subject": "", "object": "", "confidence level": %.2f}]
+C790FEB7-53A4-4968-8F80-BEBEC9E03AD1,EVENT_OPEN,1BE1E7FF-CA99-4530-9BDA-3076CC5CA8CA
+C790FEB7-53A4-4968-8F80-BEBEC9E03AD1,EVENT_CLOSE,1BE1E7FF-CA99-4530-9BDA-3076CC5CA8CA
+C790FEB7-53A4-4968-8F80-BEBEC9E03AD1,EVENT_OPEN,1BE1E7FF-CA99-4530-9BDA-3076CC5CA8CA
+C790FEB7-53A4-4968-8F80-BEBEC9E03AD1,EVENT_CLOSE,1BE1E7FF-CA99-4530-9BDA-3076CC5CA8CA
+C790FEB7-53A4-4968-8F80-BEBEC9E03AD1,EVENT_OPEN,1BE1E7FF-CA99-4530-9BDA-3076CC5CA8CA
+C790FEB7-53A4-4968-8F80-BEBEC9E03AD1,EVENT_CLOSE,1BE1E7FF-CA99-4530-9BDA-3076CC5CA8CA
+C790FEB7-53A4-4968-8F80-BEBEC9E03AD1,EVENT_OPEN,F14DDA76-D5D4-4E6A-ABAC-8779B2157513
+1BE1E7FF-CA99-4530-9BDA-3076CC5CA8CA,EVENT_READ,43CF2FF0-979B-46D4-B54E-2198DCE93436
+D83760E3-1829-465F-B2B6-58E691BFCC73,EVENT_READ,43CF2FF0-979B-46D4-B54E-2198DCE93436
+
+--- 回答 ---
+```json
+[
+  {
+    "subject": "C790FEB7-53A4-4968-8F80-BEBEC9E03AD1",
+    "object": "1BE1E7FF-CA99-4530-9BDA-3076CC5CA8CA",
+    "confidence level": 5.00
+  },
+  {
+    "subject": "1BE1E7FF-CA99-4530-9BDA-3076CC5CA8CA",
+    "object": "43CF2FF0-979B-46D4-B54E-2198DCE93436",
+    "confidence level": 4.75
+  },
+  {
+    "subject": "C790FEB7-53A4-4968-8F80-BEBEC9E03AD1",
+    "object": "F14DDA76-D5D4-4E6A-ABAC-8779B2157513",
+    "confidence level": 4.50
+  },
+  {
+    "subject": "D83760E3-1829-465F-B2B6-58E691BFCC73",
+    "object": "43CF2FF0-979B-46D4-B54E-2198DCE93436",
+    "confidence level": 3.50
+  }
+]
+```

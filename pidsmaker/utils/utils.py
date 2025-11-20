@@ -18,7 +18,12 @@ import torch
 from nltk.tokenize import word_tokenize
 from tqdm import tqdm
 
-nltk.download("punkt", quiet=True)
+# Download punkt tokenizer data only if not already present
+# This prevents hanging on network issues when data already exists
+try:
+    nltk.data.find("tokenizers/punkt")
+except LookupError:
+    nltk.download("punkt", quiet=True)
 
 from pidsmaker.config import update_cfg_for_multi_dataset
 
@@ -572,6 +577,20 @@ def compute_class_weights(labels, num_classes):
 
     return class_weights
 
+
+def get_naturalness_weights(dataset_name: str):
+    if dataset_name == "THEIA_E3":
+        return torch.tensor([3.596499, 2.921518, 3.341273, 3.350089, 3.508561, 1.000000, 4.000000, 2.107002, 2.576974, 1.73485])
+    elif dataset_name == "CADETS_E3":
+        return torch.tensor([1.846712, 1.046941, 1.151444, 1.438176, 2.199466, 1.863313, 4.000000, 1.830365, 1.000000, 1.863313])
+    elif dataset_name == "CLEARSCOPE_E3":
+        return torch.tensor([1.654728, 1.654728, 1.000000, 1.031525, 1.172271, 1.654728, 1.654728, 4.000000, 1.069807, 1.654728])
+    else:
+        raise ValueError(f"Invalid dataset name: {dataset_name}")
+
+
+def get_euqal_weights(num_classes: int = 10, weight: float = 1.0): 
+    return torch.tensor([weight] * num_classes)
 
 def calculate_average_from_file(filename):
     numbers = []

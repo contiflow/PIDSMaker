@@ -441,6 +441,7 @@ OBJECTIVES_CFG = {
         ),
         **DECODERS_CFG,
         "balanced_loss": Arg(bool),
+        "naturalness_loss": Arg(bool),
         "use_triplet_types": Arg(bool),
     },
     "predict_node_type": {
@@ -555,6 +556,44 @@ TASK_ARGS = {
                 vals=OR(list(DATASET_DEFAULT_CONFIG.keys()) + ["none"]),
                 desc="A comma-separated list of datasets on which training is performed. Evaluation is done only the primary dataset run in CLI.",
             ),
+            "use_edge_augmentation": Arg(
+                bool,
+                desc="Enable LLM-based edge augmentation for graphs.",
+            ),
+            "edge_augmentation": {
+                "llm_api_url": Arg(
+                    str,
+                    desc="LLM API endpoint URL for edge augmentation.",
+                ),
+                "llm_model": Arg(
+                    str,
+                    desc="Model name for LLM edge augmentation.",
+                ),
+                "llm_api_key": Arg(
+                    str,
+                    desc="Optional API key for LLM authentication.",
+                ),
+                "llm_workers": Arg(
+                    int,
+                    desc="Number of concurrent workers for LLM requests.",
+                ),
+                "llm_timeout": Arg(
+                    int,
+                    desc="Request timeout in seconds for LLM API calls.",
+                ),
+                "max_walk_len": Arg(
+                    int,
+                    desc="Maximum number of nodes in a random walk for sampling.",
+                ),
+                "max_samples": Arg(
+                    int,
+                    desc="Maximum number of samples to process per graph.",
+                ),
+                "confidence_threshold": Arg(
+                    float,
+                    desc="Minimum confidence level (0-5) for adding edges from LLM predictions.",
+                ),
+            },
         },
         "transformation": {
             "used_methods": Arg(
@@ -768,6 +807,23 @@ TASK_ARGS = {
                                         selects the model that does the best separation between top-score TPs and top-score FPs.",
             ),
             "used_method": Arg(str),
+            "wandb": {
+                "upload_images": Arg(
+                    bool,
+                    default=True,
+                    desc="Whether to upload evaluation images (scores, ADP, discrimination curves) to wandb. Disable to speed up runs.",
+                ),
+                "upload_images_only_best": Arg(
+                    bool,
+                    default=False,
+                    desc="If True, only upload images for the best epoch. Requires upload_images=True.",
+                ),
+                "upload_key_metrics_only": Arg(
+                    bool,
+                    default=False,
+                    desc="If True, only upload key metrics (adp_score, discrimination, precision, recall, fscore) instead of all stats. Speeds up wandb sync.",
+                ),
+            },
             "node_evaluation": {
                 "threshold_method": Arg(
                     str,

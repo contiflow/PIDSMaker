@@ -93,38 +93,25 @@ def get_runtime_required_args(return_unknown_args=False, args=None):
     parser = argparse.ArgumentParser()
     parser.add_argument("model", type=str, help="Name of the model")
     parser.add_argument("dataset", type=str, help="Name of the dataset")
-    parser.add_argument(
-        "--force_restart",
-        type=str,
-        default="",
+    parser.add_argument("--force_restart",type=str, default="",
         help="The subtask or subtasks from which to restart",
     )
-    parser.add_argument(
-        "--restart_from_scratch",
-        action="store_true",
+    parser.add_argument("--restart_from_scratch", action="store_true",
         help="Starts pipeline in a fresh new task path",
     )
     parser.add_argument("--wandb", action="store_true", help="Whether to submit logs to wandb")
-    parser.add_argument(
-        "--project", type=str, default="PIDSMaker", help="Name of the wandb project"
+    parser.add_argument("--project", type=str, default="PIDSMaker", help="Name of the wandb project"
     )
     parser.add_argument("--exp", type=str, default="", help="Name of the experiment")
-    parser.add_argument(
-        "--tags",
-        type=str,
-        default="",
+    parser.add_argument("--tags", type=str, default="",
         help="Name of the tag to use. Tags are used to group runs together",
     )
-    parser.add_argument(
-        "--cpu", action="store_true", help="Whether to run the framework on CPU rather than GPU"
+    parser.add_argument("--cpu", action="store_true", 
+    help="Whether to run the framework on CPU rather than GPU"
     )
-    parser.add_argument(
-        "--experiment", type=str, default="none", help="The experiment yml config file"
+    parser.add_argument("--experiment", type=str, default="none", help="The experiment yml config file"
     )
-    parser.add_argument(
-        "--tuning_mode",
-        type=str,
-        default="none",
+    parser.add_argument("--tuning_mode", type=str, default="none",
         help="Name of the tuning mode to run the pipeline with wandb sweeps",
     )
     parser.add_argument(
@@ -793,6 +780,31 @@ def get_days_from_cfg(cfg):
             map(
                 lambda x: int(x.split("_")[1]),
                 [*cfg.dataset.train_files, *cfg.dataset.val_files, *cfg.dataset.test_files],
+            )
+        )
+
+    return days
+
+
+def get_train_days_from_cfg(cfg):
+    """
+    Get only the training days from configuration.
+    Similar to get_days_from_cfg() but only returns days from train_files.
+    
+    Args:
+        cfg: Configuration object
+        
+    Returns:
+        List of day numbers from train_files
+    """
+    if cfg._test_mode:
+        # Get the day number of the first day in train set
+        days = [int(cfg.dataset.train_files[0].split("_")[-1])]
+    else:
+        days = list(
+            map(
+                lambda x: int(x.split("_")[1]),
+                cfg.dataset.train_files,
             )
         )
 

@@ -1,0 +1,39 @@
+===== 问题 75 =====
+You will be provided with a time-ordered sequence of system log entries. Each entry is denoted as a system event in the format: subject,event_type,object. Your task is to perform a comprehensive analysis based on three distinct dimensions: 1.Temporal Analysis: Investigate the chronological order of events to identify sequential patterns between different events. 2.Contextual Analysis: Model the context by constructing a neighborhood graph centered on a subject or object. 3.Propagation Analysis: Track the propagation of system events from a subject or object to understand its evolutionary path.After the analysis, please assign scores to each of the three dimensions (1-5). The output must be a json format: {"temporal_score": %.2f, "contextual_score": %.2f, "propagation_score": %.2f}.
+Socket Thread,CONNECT,128 55 12 10 53
+Socket Thread,RECVMSG,128 55 12 10 53
+Socket Thread,CLOSE,128 55 12 10 53
+sshd,EXECUTE,sshd
+sshd,CONNECT,0 0 0 0 22
+sshd,CLOSE,0 0 0 0 22
+sshd,FORK,sshd
+sshd,CHANGE_PRINCIPAL,sshd
+sshd,CONNECT,128 55 12 10 53
+sshd,SENDMSG,128 55 12 10 53
+sshd,RECVMSG,128 55 12 10 53
+sshd,CLOSE,128 55 12 10 53
+sshd,EXIT,sshd
+sshd,OPEN,proc 18087 fd
+sshd,CLOSE,proc 18087 fd
+sshd,OPEN,proc 18109 oom_score_adj
+sshd,WRITE,proc 18109 oom_score_adj
+sshd,CLOSE,proc 18109 oom_score_adj
+sshd,OPEN,proc 18109 fd
+sshd,CLOSE,proc 18109 fd
+sshd,OPEN,run motd dynamic
+sshd,READ,run motd dynamic
+sshd,CLOSE,run motd dynamic
+Socket Thread,EXIT,Socket Thread
+sshd,OPEN,proc 19150 fd
+sshd,CLOSE,proc 19150 fd
+sshd,OPEN,proc 19150 uid_map
+sshd,READ,proc 19150 uid_map
+sshd,CLOSE,proc 19150 uid_map
+Socket Thread,SENDMSG,128 55 12 10 53
+
+--- 回答 ---
+{
+  "temporal_score": 4.80,
+  "contextual_score": 4.60,
+  "propagation_score": 4.70
+}

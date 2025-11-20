@@ -1,0 +1,154 @@
+===== 问题 15 =====
+You will be provided with a time-ordered sequence of system log entries. Each entry is denoted as a system event in the format: subject,event_type,object. Your task is to perform a comprehensive analysis based on three distinct dimensions:
+1. Temporal Analysis: Investigate the chronological order of events to identify sequential patterns between different events.
+2. Contextual Analysis: Model the context by constructing a neighborhood graph centered on a subject or object.
+3. Propagation Analysis: Track the propagation of system events from a subject or object to understand its evolutionary path. After the analysis, please provide potential causal relations between subjects or objects in descending order of confidence level (0-5). The output must be a json list: [{"subject": "", "object": "", "confidence level": %.2f}]
+1bfb1437e76a18fb7322602da779fbe5d4d344f2d07750ef5de276bf17d9653f,EVENT_READ,be4f286aa19d95da1dbae5d7727f0f7cc8bf9bda7bc4b0a1b2c5924ffaff147a
+be4f286aa19d95da1dbae5d7727f0f7cc8bf9bda7bc4b0a1b2c5924ffaff147a,EVENT_READ,be4f286aa19d95da1dbae5d7727f0f7cc8bf9bda7bc4b0a1b2c5924ffaff147a
+b45fc5a7523d40cb4bc420136335ebbe11e09ce62f97ac4c17727922c74b701b,EVENT_OPEN,be4f286aa19d95da1dbae5d7727f0f7cc8bf9bda7bc4b0a1b2c5924ffaff147a
+b45fc5a7523d40cb4bc420136335ebbe11e09ce62f97ac4c17727922c74b701b,EVENT_READ,be4f286aa19d95da1dbae5d7727f0f7cc8bf9bda7bc4b0a1b2c5924ffaff147a
+be4f286aa19d95da1dbae5d7727f0f7cc8bf9bda7bc4b0a1b2c5924ffaff147a,EVENT_WRITE,7f6a21373ca35c76591ac9d67e6a55eb23bea1b4279897f2931ef7cf923fd495
+be4f286aa19d95da1dbae5d7727f0f7cc8bf9bda7bc4b0a1b2c5924ffaff147a,EVENT_WRITE,3857ad2d7925d4b8a32a145feff35036f414353e6a4eb6f11dc3347ba07063f2
+9ebf362bb7b47db0a159867d7bdcce31d6c21a83b239c50338f95bb29a695ef3,EVENT_READ,be4f286aa19d95da1dbae5d7727f0f7cc8bf9bda7bc4b0a1b2c5924ffaff147a
+be4f286aa19d95da1dbae5d7727f0f7cc8bf9bda7bc4b0a1b2c5924ffaff147a,EVENT_WRITE,9ebf362bb7b47db0a159867d7bdcce31d6c21a83b239c50338f95bb29a695ef3
+9ebf362bb7b47db0a159867d7bdcce31d6c21a83b239c50338f95bb29a695ef3,EVENT_OPEN,be4f286aa19d95da1dbae5d7727f0f7cc8bf9bda7bc4b0a1b2c5924ffaff147a
+f789532c418da87ab153f273c37d46be35dc21729fe7f0b020620c61ca3ccd20,EVENT_OPEN,be4f286aa19d95da1dbae5d7727f0f7cc8bf9bda7bc4b0a1b2c5924ffaff147a
+be4f286aa19d95da1dbae5d7727f0f7cc8bf9bda7bc4b0a1b2c5924ffaff147a,EVENT_CONNECT,2f72c02390709deb6c949fe39a365f55a0e8538bacc3a82ae2227c1a566b923f
+be4f286aa19d95da1dbae5d7727f0f7cc8bf9bda7bc4b0a1b2c5924ffaff147a,EVENT_SENDTO,cb93ba941434fdb73aa0df7d7ad505cfc6cba44c780b31a04ac7b4250e00f2cf
+cb93ba941434fdb73aa0df7d7ad505cfc6cba44c780b31a04ac7b4250e00f2cf,EVENT_RECVFROM,be4f286aa19d95da1dbae5d7727f0f7cc8bf9bda7bc4b0a1b2c5924ffaff147a
+455bdca93b3cf35e558abffa226586b3456706e756996f8851a9684091ec4f1e,EVENT_OPEN,be4f286aa19d95da1dbae5d7727f0f7cc8bf9bda7bc4b0a1b2c5924ffaff147a
+455bdca93b3cf35e558abffa226586b3456706e756996f8851a9684091ec4f1e,EVENT_READ,be4f286aa19d95da1dbae5d7727f0f7cc8bf9bda7bc4b0a1b2c5924ffaff147a
+6445ed839632d6f8c94b70dfddfe9d31141cee76ff2eaae277011fada59c3e6c,EVENT_OPEN,be4f286aa19d95da1dbae5d7727f0f7cc8bf9bda7bc4b0a1b2c5924ffaff147a
+2a6a0c239df826ad7c31aef0f995391ebb5e7056081269129f04064a50eda96a,EVENT_OPEN,be4f286aa19d95da1dbae5d7727f0f7cc8bf9bda7bc4b0a1b2c5924ffaff147a
+284974946f8ee13e1eae1beb95996c1210677f815cd628530a9e80aec1cb54e3,EVENT_OPEN,be4f286aa19d95da1dbae5d7727f0f7cc8bf9bda7bc4b0a1b2c5924ffaff147a
+c471cd3f4d3f745033a9c7ab10eb9c8ee47ee18b7c037b5713c0413d3c0ca20e,EVENT_OPEN,be4f286aa19d95da1dbae5d7727f0f7cc8bf9bda7bc4b0a1b2c5924ffaff147a
+c471cd3f4d3f745033a9c7ab10eb9c8ee47ee18b7c037b5713c0413d3c0ca20e,EVENT_READ,be4f286aa19d95da1dbae5d7727f0f7cc8bf9bda7bc4b0a1b2c5924ffaff147a
+be4f286aa19d95da1dbae5d7727f0f7cc8bf9bda7bc4b0a1b2c5924ffaff147a,EVENT_SENDTO,78c63cb57c32e5a7dc439b49fe8c6a9e6c16392d84a901fad2d281c9c50f5d06
+78c63cb57c32e5a7dc439b49fe8c6a9e6c16392d84a901fad2d281c9c50f5d06,EVENT_RECVFROM,be4f286aa19d95da1dbae5d7727f0f7cc8bf9bda7bc4b0a1b2c5924ffaff147a
+838edd9307ff856a53bd002432f16f8f832677b10925187ec3736c6328b3bf33,EVENT_OPEN,be4f286aa19d95da1dbae5d7727f0f7cc8bf9bda7bc4b0a1b2c5924ffaff147a
+e98016a4f78b78198ffd2da1b2c13307d5f5e60bbde4601508098b04ab8c733b,EVENT_OPEN,be4f286aa19d95da1dbae5d7727f0f7cc8bf9bda7bc4b0a1b2c5924ffaff147a
+be4f286aa19d95da1dbae5d7727f0f7cc8bf9bda7bc4b0a1b2c5924ffaff147a,EVENT_SENDTO,57737b4af0a89c5f19780d369333b327e94f23fcf96c48850cfc8a7c392ee1dc
+7eafb3f2983993ce80b796d3a9c62c2c6ad6f677f9edf868201be794c2171374,EVENT_OPEN,be4f286aa19d95da1dbae5d7727f0f7cc8bf9bda7bc4b0a1b2c5924ffaff147a
+be4f286aa19d95da1dbae5d7727f0f7cc8bf9bda7bc4b0a1b2c5924ffaff147a,EVENT_CONNECT,f48014519020932eda3cf319a4178afc05017adb632f37e3dc22d649bac0b2f5
+be4f286aa19d95da1dbae5d7727f0f7cc8bf9bda7bc4b0a1b2c5924ffaff147a,EVENT_SENDTO,f48014519020932eda3cf319a4178afc05017adb632f37e3dc22d649bac0b2f5
+f48014519020932eda3cf319a4178afc05017adb632f37e3dc22d649bac0b2f5,EVENT_RECVFROM,be4f286aa19d95da1dbae5d7727f0f7cc8bf9bda7bc4b0a1b2c5924ffaff147a
+34d9b5a6749106757d987de052d284616c466a8188b55658f17779699121a98b,EVENT_OPEN,be4f286aa19d95da1dbae5d7727f0f7cc8bf9bda7bc4b0a1b2c5924ffaff147a
+be4f286aa19d95da1dbae5d7727f0f7cc8bf9bda7bc4b0a1b2c5924ffaff147a,EVENT_CONNECT,25e2999e80d2e9d240cc85ba633674f05b52fc211b3cf7b08d45bea4782c4c3f
+be4f286aa19d95da1dbae5d7727f0f7cc8bf9bda7bc4b0a1b2c5924ffaff147a,EVENT_SENDTO,25e2999e80d2e9d240cc85ba633674f05b52fc211b3cf7b08d45bea4782c4c3f
+25e2999e80d2e9d240cc85ba633674f05b52fc211b3cf7b08d45bea4782c4c3f,EVENT_RECVFROM,be4f286aa19d95da1dbae5d7727f0f7cc8bf9bda7bc4b0a1b2c5924ffaff147a
+
+--- 回答 ---
+```json
+[
+  {
+    "subject": "be4f286aa19d95da1dbae5d7727f0f7cc8bf9bda7bc4b0a1b2c5924ffaff147a",
+    "object": "9ebf362bb7b47db0a159867d7bdcce31d6c21a83b239c50338f95bb29a695ef3",
+    "confidence level": 5.00
+  },
+  {
+    "subject": "be4f286aa19d95da1dbae5d7727f0f7cc8bf9bda7bc4b0a1b2c5924ffaff147a",
+    "object": "cb93ba941434fdb73aa0df7d7ad505cfc6cba44c780b31a04ac7b4250e00f2cf",
+    "confidence level": 4.90
+  },
+  {
+    "subject": "cb93ba941434fdb73aa0df7d7ad505cfc6cba44c780b31a04ac7b4250e00f2cf",
+    "object": "be4f286aa19d95da1dbae5d7727f0f7cc8bf9bda7bc4b0a1b2c5924ffaff147a",
+    "confidence level": 4.85
+  },
+  {
+    "subject": "be4f286aa19d95da1dbae5d7727f0f7cc8bf9bda7bc4b0a1b2c5924ffaff147a",
+    "object": "78c63cb57c32e5a7dc439b49fe8c6a9e6c16392d84a901fad2d281c9c50f5d06",
+    "confidence level": 4.80
+  },
+  {
+    "subject": "78c63cb57c32e5a7dc439b49fe8c6a9e6c16392d84a901fad2d281c9c50f5d06",
+    "object": "be4f286aa19d95da1dbae5d7727f0f7cc8bf9bda7bc4b0a1b2c5924ffaff147a",
+    "confidence level": 4.75
+  },
+  {
+    "subject": "be4f286aa19d95da1dbae5d7727f0f7cc8bf9bda7bc4b0a1b2c5924ffaff147a",
+    "object": "f48014519020932eda3cf319a4178afc05017adb632f37e3dc22d649bac0b2f5",
+    "confidence level": 4.70
+  },
+  {
+    "subject": "f48014519020932eda3cf319a4178afc05017adb632f37e3dc22d649bac0b2f5",
+    "object": "be4f286aa19d95da1dbae5d7727f0f7cc8bf9bda7bc4b0a1b2c5924ffaff147a",
+    "confidence level": 4.65
+  },
+  {
+    "subject": "be4f286aa19d95da1dbae5d7727f0f7cc8bf9bda7bc4b0a1b2c5924ffaff147a",
+    "object": "25e2999e80d2e9d240cc85ba633674f05b52fc211b3cf7b08d45bea4782c4c3f",
+    "confidence level": 4.60
+  },
+  {
+    "subject": "25e2999e80d2e9d240cc85ba633674f05b52fc211b3cf7b08d45bea4782c4c3f",
+    "object": "be4f286aa19d95da1dbae5d7727f0f7cc8bf9bda7bc4b0a1b2c5924ffaff147a",
+    "confidence level": 4.55
+  },
+  {
+    "subject": "be4f286aa19d95da1dbae5d7727f0f7cc8bf9bda7bc4b0a1b2c5924ffaff147a",
+    "object": "be4f286aa19d95da1dbae5d7727f0f7cc8bf9bda7bc4b0a1b2c5924ffaff147a",
+    "confidence level": 4.50
+  },
+  {
+    "subject": "b45fc5a7523d40cb4bc420136335ebbe11e09ce62f97ac4c17727922c74b701b",
+    "object": "be4f286aa19d95da1dbae5d7727f0f7cc8bf9bda7bc4b0a1b2c5924ffaff147a",
+    "confidence level": 4.40
+  },
+  {
+    "subject": "9ebf362bb7b47db0a159867d7bdcce31d6c21a83b239c50338f95bb29a695ef3",
+    "object": "be4f286aa19d95da1dbae5d7727f0f7cc8bf9bda7bc4b0a1b2c5924ffaff147a",
+    "confidence level": 4.35
+  },
+  {
+    "subject": "f789532c418da87ab153f273c37d46be35dc21729fe7f0b020620c61ca3ccd20",
+    "object": "be4f286aa19d95da1dbae5d7727f0f7cc8bf9bda7bc4b0a1b2c5924ffaff147a",
+    "confidence level": 4.30
+  },
+  {
+    "subject": "455bdca93b3cf35e558abffa226586b3456706e756996f8851a9684091ec4f1e",
+    "object": "be4f286aa19d95da1dbae5d7727f0f7cc8bf9bda7bc4b0a1b2c5924ffaff147a",
+    "confidence level": 4.25
+  },
+  {
+    "subject": "6445ed839632d6f8c94b70dfddfe9d31141cee76ff2eaae277011fada59c3e6c",
+    "object": "be4f286aa19d95da1dbae5d7727f0f7cc8bf9bda7bc4b0a1b2c5924ffaff147a",
+    "confidence level": 4.20
+  },
+  {
+    "subject": "2a6a0c239df826ad7c31aef0f995391ebb5e7056081269129f04064a50eda96a",
+    "object": "be4f286aa19d95da1dbae5d7727f0f7cc8bf9bda7bc4b0a1b2c5924ffaff147a",
+    "confidence level": 4.15
+  },
+  {
+    "subject": "284974946f8ee13e1eae1beb95996c1210677f815cd628530a9e80aec1cb54e3",
+    "object": "be4f286aa19d95da1dbae5d7727f0f7cc8bf9bda7bc4b0a1b2c5924ffaff147a",
+    "confidence level": 4.10
+  },
+  {
+    "subject": "c471cd3f4d3f745033a9c7ab10eb9c8ee47ee18b7c037b5713c0413d3c0ca20e",
+    "object": "be4f286aa19d95da1dbae5d7727f0f7cc8bf9bda7bc4b0a1b2c5924ffaff147a",
+    "confidence level": 4.05
+  },
+  {
+    "subject": "838edd9307ff856a53bd002432f16f8f832677b10925187ec3736c6328b3bf33",
+    "object": "be4f286aa19d95da1dbae5d7727f0f7cc8bf9bda7bc4b0a1b2c5924ffaff147a",
+    "confidence level": 4.00
+  },
+  {
+    "subject": "e98016a4f78b78198ffd2da1b2c13307d5f5e60bbde4601508098b04ab8c733b",
+    "object": "be4f286aa19d95da1dbae5d7727f0f7cc8bf9bda7bc4b0a1b2c5924ffaff147a",
+    "confidence level": 3.95
+  },
+  {
+    "subject": "7eafb3f2983993ce80b796d3a9c62c2c6ad6f677f9edf868201be794c2171374",
+    "object": "be4f286aa19d95da1dbae5d7727f0f7cc8bf9bda7bc4b0a1b2c5924ffaff147a",
+    "confidence level": 3.90
+  },
+  {
+    "subject": "34d9b5a6749106757d987de052d284616c466a8188b55658f17779699121a98b",
+    "object": "be4f286aa19d95da1dbae5d7727f0f7cc8bf9bda7bc4b0a1b2c5924ffaff147a",
+    "confidence level": 3.85
+  }
+]
+```

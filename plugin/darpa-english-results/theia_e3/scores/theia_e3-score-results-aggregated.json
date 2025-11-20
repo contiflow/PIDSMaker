@@ -1,0 +1,254 @@
+{
+  "summary": {
+    "datasets_processed": 1,
+    "files_processed": 12,
+    "unique_event_types": 10
+  },
+  "weighted_averages_by_event_type": {
+    "EVENT_RECVMSG": {
+      "weighted_average_score": 4.739130434782608,
+      "total_occurrences": 23,
+      "files_containing": 7
+    },
+    "EVENT_CLONE": {
+      "weighted_average_score": 4.7295454545454545,
+      "total_occurrences": 22,
+      "files_containing": 3
+    },
+    "EVENT_SENDTO": {
+      "weighted_average_score": 4.724691358024691,
+      "total_occurrences": 81,
+      "files_containing": 10
+    },
+    "EVENT_WRITE": {
+      "weighted_average_score": 4.718560606060605,
+      "total_occurrences": 44,
+      "files_containing": 3
+    },
+    "EVENT_OPEN": {
+      "weighted_average_score": 4.708592132505176,
+      "total_occurrences": 322,
+      "files_containing": 11
+    },
+    "EVENT_READ": {
+      "weighted_average_score": 4.708477011494254,
+      "total_occurrences": 232,
+      "files_containing": 11
+    },
+    "EVENT_RECVFROM": {
+      "weighted_average_score": 4.706410256410256,
+      "total_occurrences": 26,
+      "files_containing": 8
+    },
+    "EVENT_CONNECT": {
+      "weighted_average_score": 4.705263157894737,
+      "total_occurrences": 19,
+      "files_containing": 5
+    },
+    "EVENT_READ_SOCKET_PARAMS": {
+      "weighted_average_score": 4.699999999999999,
+      "total_occurrences": 2,
+      "files_containing": 2
+    },
+    "EVENT_SENDMSG": {
+      "weighted_average_score": 4.699999999999999,
+      "total_occurrences": 2,
+      "files_containing": 1
+    }
+  },
+  "file_details": [
+    {
+      "dataset": "theia_e3",
+      "file": "result_9.txt",
+      "temporal_score": 4.8,
+      "contextual_score": 4.6,
+      "propagation_score": 4.75,
+      "average_score": 4.716666666666666,
+      "event_types": {
+        "EVENT_SENDTO": 19,
+        "EVENT_RECVFROM": 1,
+        "EVENT_OPEN": 61,
+        "EVENT_READ": 49,
+        "EVENT_CLONE": 3,
+        "EVENT_WRITE": 3
+      },
+      "total_events": 136
+    },
+    {
+      "dataset": "theia_e3",
+      "file": "result_10.txt",
+      "temporal_score": 4.8,
+      "contextual_score": 4.6,
+      "propagation_score": 4.75,
+      "average_score": 4.716666666666666,
+      "event_types": {
+        "EVENT_OPEN": 107,
+        "EVENT_READ": 65,
+        "EVENT_SENDTO": 3,
+        "EVENT_RECVFROM": 1,
+        "EVENT_WRITE": 36,
+        "EVENT_CLONE": 2
+      },
+      "total_events": 214
+    },
+    {
+      "dataset": "theia_e3",
+      "file": "result_12.txt",
+      "temporal_score": 4.8,
+      "contextual_score": 4.6,
+      "propagation_score": 4.7,
+      "average_score": 4.699999999999999,
+      "event_types": {
+        "EVENT_READ_SOCKET_PARAMS": 1,
+        "EVENT_OPEN": 1,
+        "EVENT_READ": 1,
+        "EVENT_SENDTO": 1,
+        "EVENT_RECVMSG": 1
+      },
+      "total_events": 5
+    },
+    {
+      "dataset": "theia_e3",
+      "file": "result_11.txt",
+      "temporal_score": 4.8,
+      "contextual_score": 4.65,
+      "propagation_score": 4.75,
+      "average_score": 4.733333333333333,
+      "event_types": {
+        "EVENT_OPEN": 106,
+        "EVENT_READ": 76,
+        "EVENT_SENDTO": 19,
+        "EVENT_RECVFROM": 1,
+        "EVENT_CLONE": 17,
+        "EVENT_WRITE": 5
+      },
+      "total_events": 224
+    },
+    {
+      "dataset": "theia_e3",
+      "file": "result_13.txt",
+      "temporal_score": 4.8,
+      "contextual_score": 4.6,
+      "propagation_score": 4.7,
+      "average_score": 4.699999999999999,
+      "event_types": {
+        "EVENT_READ_SOCKET_PARAMS": 1,
+        "EVENT_OPEN": 1,
+        "EVENT_READ": 1,
+        "EVENT_SENDTO": 1,
+        "EVENT_RECVMSG": 1
+      },
+      "total_events": 5
+    },
+    {
+      "dataset": "theia_e3",
+      "file": "result_14.txt",
+      "temporal_score": 4.8,
+      "contextual_score": 4.6,
+      "propagation_score": 4.9,
+      "average_score": 4.766666666666667,
+      "event_types": {
+        "EVENT_SENDTO": 21,
+        "EVENT_RECVMSG": 15,
+        "EVENT_OPEN": 4,
+        "EVENT_READ": 4,
+        "EVENT_CONNECT": 6,
+        "EVENT_RECVFROM": 6
+      },
+      "total_events": 56
+    },
+    {
+      "dataset": "theia_e3",
+      "file": "result_16.txt",
+      "temporal_score": 4.8,
+      "contextual_score": 4.6,
+      "propagation_score": 4.9,
+      "average_score": 4.766666666666667,
+      "event_types": {
+        "EVENT_SENDTO": 4,
+        "EVENT_RECVMSG": 1,
+        "EVENT_OPEN": 2,
+        "EVENT_READ": 2,
+        "EVENT_CONNECT": 3,
+        "EVENT_RECVFROM": 3
+      },
+      "total_events": 15
+    },
+    {
+      "dataset": "theia_e3",
+      "file": "result_15.txt",
+      "temporal_score": 4.75,
+      "contextual_score": 4.5,
+      "propagation_score": 4.6,
+      "average_score": 4.616666666666666,
+      "event_types": {
+        "EVENT_OPEN": 30,
+        "EVENT_READ": 30,
+        "EVENT_SENDTO": 8,
+        "EVENT_RECVMSG": 2,
+        "EVENT_CONNECT": 6,
+        "EVENT_RECVFROM": 6
+      },
+      "total_events": 82
+    },
+    {
+      "dataset": "theia_e3",
+      "file": "result_17.txt",
+      "temporal_score": 4.8,
+      "contextual_score": 4.6,
+      "propagation_score": 4.7,
+      "average_score": 4.699999999999999,
+      "event_types": {
+        "EVENT_SENDTO": 4,
+        "EVENT_RECVMSG": 1,
+        "EVENT_OPEN": 2,
+        "EVENT_READ": 2,
+        "EVENT_CONNECT": 3,
+        "EVENT_RECVFROM": 3
+      },
+      "total_events": 15
+    },
+    {
+      "dataset": "theia_e3",
+      "file": "result_19.txt",
+      "temporal_score": 4.8,
+      "contextual_score": 4.2,
+      "propagation_score": 4.5,
+      "average_score": 4.5,
+      "event_types": {
+        "EVENT_OPEN": 4,
+        "EVENT_READ": 1
+      },
+      "total_events": 5
+    },
+    {
+      "dataset": "theia_e3",
+      "file": "result_20.txt",
+      "temporal_score": 4.8,
+      "contextual_score": 4.6,
+      "propagation_score": 4.7,
+      "average_score": 4.699999999999999,
+      "event_types": {
+        "EVENT_RECVFROM": 5,
+        "EVENT_SENDMSG": 2,
+        "EVENT_RECVMSG": 2,
+        "EVENT_CONNECT": 1,
+        "EVENT_SENDTO": 1
+      },
+      "total_events": 11
+    },
+    {
+      "dataset": "theia_e3",
+      "file": "result_18.txt",
+      "temporal_score": 4.8,
+      "contextual_score": 4.2,
+      "propagation_score": 4.6,
+      "average_score": 4.533333333333333,
+      "event_types": {
+        "EVENT_OPEN": 4,
+        "EVENT_READ": 1
+      },
+      "total_events": 5
+    }
+  ]
+}

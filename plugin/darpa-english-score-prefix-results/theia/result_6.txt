@@ -1,0 +1,48 @@
+===== 问题 6 =====
+You will be provided with a time-ordered sequence of system log entries. Each entry is denoted as a system event in the format: subject,event_type,object. Your task is to perform a comprehensive analysis based on three distinct dimensions: 1.Temporal Analysis: Investigate the chronological order of events to identify sequential patterns between different events. 2.Contextual Analysis: Model the context by constructing a neighborhood graph centered on a subject or object. 3.Propagation Analysis: Track the propagation of system events from a subject or object to understand its evolutionary path.After the analysis, please assign scores to each of the three dimensions (1-5). The output must be a json format: {"temporal_score": %.2f, "contextual_score": %.2f, "propagation_score": %.2f}.
+sbin init,BOOT,sbin init
+sbin init,OPEN,var log upstart relay-read-file log
+sbin init,WRITE,var log upstart relay-read-file log
+sbin init,SENDMSG,NA 0
+usr lib thunderbird thunderbird,CONNECT,NA 0
+usr lib thunderbird thunderbird,RECVFROM,NA 0
+usr lib thunderbird thunderbird,CLONE,usr lib thunderbird thunderbird
+usr lib thunderbird thunderbird,SENDMSG,NA 0
+usr lib thunderbird thunderbird,SENDTO,NA 0
+usr lib thunderbird thunderbird,RECVMSG,NA 0
+home admin Downloads firefox firefox,CONNECT,NA 0
+home admin Downloads firefox firefox,RECVFROM,NA 0
+home admin Downloads firefox firefox,CLONE,home admin Downloads firefox firefox
+home admin Downloads firefox firefox,SENDMSG,NA 0
+home admin Downloads firefox firefox,SENDTO,NA 0
+home admin Downloads firefox firefox,RECVMSG,NA 0
+home admin Downloads firefox firefox,OPEN,usr lib python2 7 traceback pyc
+home admin Downloads firefox firefox,READ,usr lib python2 7 traceback pyc
+home admin Downloads firefox firefox,EXECUTE,home admin Downloads firefox firefox
+home admin Downloads firefox firefox,OPEN,home admin Downloads firefox libnspr4 so
+home admin Downloads firefox firefox,READ,home admin Downloads firefox libnspr4 so
+home admin Downloads firefox firefox,READ_SOCKET_PARAMS,NA 0
+home admin Downloads firefox firefox,OPEN,home admin  cache mozilla firefox pe11scpa default cache2 entries 3B15E8DDC7752087295DEE1C18142C40BEF621FA
+home admin Downloads firefox firefox,READ,home admin  cache mozilla firefox pe11scpa default cache2 entries 3B15E8DDC7752087295DEE1C18142C40BEF621FA
+home admin Downloads firefox firefox,WRITE,home admin  cache mozilla firefox pe11scpa default cache2 entries 3B15E8DDC7752087295DEE1C18142C40BEF621FA
+home admin Downloads firefox firefox,UNLINK,home admin  cache mozilla firefox pe11scpa default cache2 entries 3B15E8DDC7752087295DEE1C18142C40BEF621FA
+home admin Downloads firefox firefox,OPEN,home admin  cache mozilla firefox pe11scpa default cache2 entries C61CE9153C189EDD3F375E18ECC0F8BEE55019FC
+home admin Downloads firefox firefox,READ,home admin  cache mozilla firefox pe11scpa default cache2 entries C61CE9153C189EDD3F375E18ECC0F8BEE55019FC
+home admin Downloads firefox firefox,WRITE,home admin  cache mozilla firefox pe11scpa default cache2 entries C61CE9153C189EDD3F375E18ECC0F8BEE55019FC
+home admin Downloads firefox firefox,UNLINK,home admin  cache mozilla firefox pe11scpa default cache2 entries C61CE9153C189EDD3F375E18ECC0F8BEE55019FC
+home admin Downloads firefox firefox,OPEN,home admin  cache mozilla firefox pe11scpa default cache2 entries 21E0C2BDA25CA38A3082F00841033E00A5881ECC
+home admin Downloads firefox firefox,WRITE,home admin  cache mozilla firefox pe11scpa default cache2 entries 21E0C2BDA25CA38A3082F00841033E00A5881ECC
+home admin Downloads firefox firefox,UNLINK,home admin  cache mozilla firefox pe11scpa default cache2 entries 21E0C2BDA25CA38A3082F00841033E00A5881ECC
+home admin Downloads firefox firefox,OPEN,home admin Downloads firefox firefox
+usr lib thunderbird thunderbird,EXECUTE,home admin Downloads firefox firefox
+usr lib thunderbird thunderbird,OPEN,home admin Downloads firefox libnspr4 so
+usr lib thunderbird thunderbird,READ,home admin Downloads firefox libnspr4 so
+usr lib thunderbird thunderbird,CLONE,home admin Downloads firefox firefox
+usr lib thunderbird thunderbird,READ_SOCKET_PARAMS,NA 0
+
+--- 回答 ---
+{
+  "temporal_score": 4.67,
+  "contextual_score": 4.33,
+  "propagation_score": 4.83
+}

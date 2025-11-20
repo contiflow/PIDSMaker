@@ -1,0 +1,346 @@
+{
+  "summary": {
+    "datasets_processed": 1,
+    "files_processed": 20,
+    "unique_event_types": 5
+  },
+  "weighted_averages_by_event_type": {
+    "EVENT_OPEN": {
+      "weighted_average_score": 4.7062300319488815,
+      "total_occurrences": 313,
+      "files_containing": 17
+    },
+    "EVENT_READ": {
+      "weighted_average_score": 4.705394990366087,
+      "total_occurrences": 173,
+      "files_containing": 17
+    },
+    "EVENT_WRITE": {
+      "weighted_average_score": 4.704381443298969,
+      "total_occurrences": 388,
+      "files_containing": 19
+    },
+    "EVENT_RECVFROM": {
+      "weighted_average_score": 4.701666666666667,
+      "total_occurrences": 20,
+      "files_containing": 18
+    },
+    "EVENT_SENDTO": {
+      "weighted_average_score": 4.626767676767676,
+      "total_occurrences": 33,
+      "files_containing": 19
+    }
+  },
+  "file_details": [
+    {
+      "dataset": "clearscope_e3",
+      "file": "result_1.txt",
+      "temporal_score": 4.8,
+      "contextual_score": 4.6,
+      "propagation_score": 4.7,
+      "average_score": 4.699999999999999,
+      "event_types": {
+        "EVENT_RECVFROM": 1,
+        "EVENT_WRITE": 23,
+        "EVENT_READ": 12,
+        "EVENT_SENDTO": 1,
+        "EVENT_OPEN": 24
+      },
+      "total_events": 61
+    },
+    {
+      "dataset": "clearscope_e3",
+      "file": "result_2.txt",
+      "temporal_score": 4.8,
+      "contextual_score": 4.6,
+      "propagation_score": 4.7,
+      "average_score": 4.699999999999999,
+      "event_types": {
+        "EVENT_WRITE": 6,
+        "EVENT_SENDTO": 4,
+        "EVENT_RECVFROM": 1
+      },
+      "total_events": 11
+    },
+    {
+      "dataset": "clearscope_e3",
+      "file": "result_3.txt",
+      "temporal_score": 4.75,
+      "contextual_score": 4.5,
+      "propagation_score": 4.6,
+      "average_score": 4.616666666666666,
+      "event_types": {
+        "EVENT_WRITE": 10,
+        "EVENT_SENDTO": 4,
+        "EVENT_RECVFROM": 1
+      },
+      "total_events": 15
+    },
+    {
+      "dataset": "clearscope_e3",
+      "file": "result_4.txt",
+      "temporal_score": 4.8,
+      "contextual_score": 4.6,
+      "propagation_score": 4.7,
+      "average_score": 4.699999999999999,
+      "event_types": {
+        "EVENT_RECVFROM": 1,
+        "EVENT_WRITE": 22,
+        "EVENT_READ": 10,
+        "EVENT_SENDTO": 1,
+        "EVENT_OPEN": 18
+      },
+      "total_events": 52
+    },
+    {
+      "dataset": "clearscope_e3",
+      "file": "result_5.txt",
+      "temporal_score": 4.67,
+      "contextual_score": 4.83,
+      "propagation_score": 4.5,
+      "average_score": 4.666666666666667,
+      "event_types": {
+        "EVENT_READ": 7,
+        "EVENT_WRITE": 1,
+        "EVENT_OPEN": 5
+      },
+      "total_events": 13
+    },
+    {
+      "dataset": "clearscope_e3",
+      "file": "result_6.txt",
+      "temporal_score": 4.8,
+      "contextual_score": 4.6,
+      "propagation_score": 4.75,
+      "average_score": 4.716666666666666,
+      "event_types": {
+        "EVENT_RECVFROM": 1,
+        "EVENT_WRITE": 22,
+        "EVENT_READ": 10,
+        "EVENT_SENDTO": 1,
+        "EVENT_OPEN": 18
+      },
+      "total_events": 52
+    },
+    {
+      "dataset": "clearscope_e3",
+      "file": "result_7.txt",
+      "temporal_score": 3.0,
+      "contextual_score": 2.5,
+      "propagation_score": 2.0,
+      "average_score": 2.5,
+      "event_types": {
+        "EVENT_SENDTO": 1
+      },
+      "total_events": 1
+    },
+    {
+      "dataset": "clearscope_e3",
+      "file": "result_8.txt",
+      "temporal_score": 4.8,
+      "contextual_score": 4.6,
+      "propagation_score": 4.75,
+      "average_score": 4.716666666666666,
+      "event_types": {
+        "EVENT_RECVFROM": 1,
+        "EVENT_WRITE": 22,
+        "EVENT_READ": 10,
+        "EVENT_SENDTO": 1,
+        "EVENT_OPEN": 18
+      },
+      "total_events": 52
+    },
+    {
+      "dataset": "clearscope_e3",
+      "file": "result_9.txt",
+      "temporal_score": 4.8,
+      "contextual_score": 4.6,
+      "propagation_score": 4.75,
+      "average_score": 4.716666666666666,
+      "event_types": {
+        "EVENT_RECVFROM": 1,
+        "EVENT_WRITE": 22,
+        "EVENT_READ": 10,
+        "EVENT_SENDTO": 1,
+        "EVENT_OPEN": 18
+      },
+      "total_events": 52
+    },
+    {
+      "dataset": "clearscope_e3",
+      "file": "result_12.txt",
+      "temporal_score": 4.8,
+      "contextual_score": 4.6,
+      "propagation_score": 4.75,
+      "average_score": 4.716666666666666,
+      "event_types": {
+        "EVENT_RECVFROM": 1,
+        "EVENT_WRITE": 22,
+        "EVENT_READ": 10,
+        "EVENT_SENDTO": 1,
+        "EVENT_OPEN": 19
+      },
+      "total_events": 53
+    },
+    {
+      "dataset": "clearscope_e3",
+      "file": "result_11.txt",
+      "temporal_score": 4.8,
+      "contextual_score": 4.6,
+      "propagation_score": 4.7,
+      "average_score": 4.699999999999999,
+      "event_types": {
+        "EVENT_RECVFROM": 1,
+        "EVENT_WRITE": 23,
+        "EVENT_READ": 12,
+        "EVENT_SENDTO": 1,
+        "EVENT_OPEN": 24
+      },
+      "total_events": 61
+    },
+    {
+      "dataset": "clearscope_e3",
+      "file": "result_10.txt",
+      "temporal_score": 4.8,
+      "contextual_score": 4.6,
+      "propagation_score": 4.7,
+      "average_score": 4.699999999999999,
+      "event_types": {
+        "EVENT_RECVFROM": 2,
+        "EVENT_WRITE": 30,
+        "EVENT_READ": 10,
+        "EVENT_SENDTO": 5,
+        "EVENT_OPEN": 18
+      },
+      "total_events": 65
+    },
+    {
+      "dataset": "clearscope_e3",
+      "file": "result_16.txt",
+      "temporal_score": 4.8,
+      "contextual_score": 4.6,
+      "propagation_score": 4.7,
+      "average_score": 4.699999999999999,
+      "event_types": {
+        "EVENT_RECVFROM": 2,
+        "EVENT_WRITE": 30,
+        "EVENT_READ": 10,
+        "EVENT_SENDTO": 5,
+        "EVENT_OPEN": 18
+      },
+      "total_events": 65
+    },
+    {
+      "dataset": "clearscope_e3",
+      "file": "result_13.txt",
+      "temporal_score": 4.8,
+      "contextual_score": 4.6,
+      "propagation_score": 4.75,
+      "average_score": 4.716666666666666,
+      "event_types": {
+        "EVENT_RECVFROM": 1,
+        "EVENT_WRITE": 22,
+        "EVENT_READ": 10,
+        "EVENT_SENDTO": 1,
+        "EVENT_OPEN": 18
+      },
+      "total_events": 52
+    },
+    {
+      "dataset": "clearscope_e3",
+      "file": "result_15.txt",
+      "temporal_score": 4.8,
+      "contextual_score": 4.6,
+      "propagation_score": 4.7,
+      "average_score": 4.699999999999999,
+      "event_types": {
+        "EVENT_RECVFROM": 1,
+        "EVENT_WRITE": 22,
+        "EVENT_READ": 10,
+        "EVENT_SENDTO": 1,
+        "EVENT_OPEN": 18
+      },
+      "total_events": 52
+    },
+    {
+      "dataset": "clearscope_e3",
+      "file": "result_14.txt",
+      "temporal_score": 4.8,
+      "contextual_score": 4.6,
+      "propagation_score": 4.75,
+      "average_score": 4.716666666666666,
+      "event_types": {
+        "EVENT_RECVFROM": 1,
+        "EVENT_WRITE": 22,
+        "EVENT_READ": 10,
+        "EVENT_SENDTO": 1,
+        "EVENT_OPEN": 18
+      },
+      "total_events": 52
+    },
+    {
+      "dataset": "clearscope_e3",
+      "file": "result_17.txt",
+      "temporal_score": 4.8,
+      "contextual_score": 4.6,
+      "propagation_score": 4.75,
+      "average_score": 4.716666666666666,
+      "event_types": {
+        "EVENT_RECVFROM": 1,
+        "EVENT_WRITE": 22,
+        "EVENT_READ": 10,
+        "EVENT_SENDTO": 1,
+        "EVENT_OPEN": 18
+      },
+      "total_events": 52
+    },
+    {
+      "dataset": "clearscope_e3",
+      "file": "result_18.txt",
+      "temporal_score": 4.8,
+      "contextual_score": 4.6,
+      "propagation_score": 4.7,
+      "average_score": 4.699999999999999,
+      "event_types": {
+        "EVENT_RECVFROM": 1,
+        "EVENT_WRITE": 22,
+        "EVENT_READ": 10,
+        "EVENT_SENDTO": 1,
+        "EVENT_OPEN": 18
+      },
+      "total_events": 52
+    },
+    {
+      "dataset": "clearscope_e3",
+      "file": "result_20.txt",
+      "temporal_score": 4.8,
+      "contextual_score": 4.6,
+      "propagation_score": 4.7,
+      "average_score": 4.699999999999999,
+      "event_types": {
+        "EVENT_RECVFROM": 1,
+        "EVENT_WRITE": 23,
+        "EVENT_READ": 12,
+        "EVENT_SENDTO": 1,
+        "EVENT_OPEN": 24
+      },
+      "total_events": 61
+    },
+    {
+      "dataset": "clearscope_e3",
+      "file": "result_19.txt",
+      "temporal_score": 4.8,
+      "contextual_score": 4.6,
+      "propagation_score": 4.7,
+      "average_score": 4.699999999999999,
+      "event_types": {
+        "EVENT_RECVFROM": 1,
+        "EVENT_WRITE": 22,
+        "EVENT_READ": 10,
+        "EVENT_SENDTO": 1,
+        "EVENT_OPEN": 19
+      },
+      "total_events": 53
+    }
+  ]
+}

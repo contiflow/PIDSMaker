@@ -1,0 +1,138 @@
+{
+  "summary": {
+    "datasets_processed": 1,
+    "files_processed": 3,
+    "unique_event_types": 14
+  },
+  "weighted_averages_by_event_type": {
+    "EVENT_MODIFY_PROCESS": {
+      "weighted_average_score": 4.716666666666666,
+      "total_occurrences": 2,
+      "files_containing": 1
+    },
+    "EVENT_LSEEK": {
+      "weighted_average_score": 4.716666666666666,
+      "total_occurrences": 5,
+      "files_containing": 1
+    },
+    "EVENT_CHANGE_PRINCIPAL": {
+      "weighted_average_score": 4.716666666666666,
+      "total_occurrences": 2,
+      "files_containing": 1
+    },
+    "EVENT_SENDTO": {
+      "weighted_average_score": 4.716666666666666,
+      "total_occurrences": 2,
+      "files_containing": 1
+    },
+    "EVENT_CONNECT": {
+      "weighted_average_score": 4.716666666666666,
+      "total_occurrences": 2,
+      "files_containing": 1
+    },
+    "EVENT_RECVFROM": {
+      "weighted_average_score": 4.716666666666666,
+      "total_occurrences": 2,
+      "files_containing": 1
+    },
+    "EVENT_MMAP": {
+      "weighted_average_score": 4.709217171717171,
+      "total_occurrences": 132,
+      "files_containing": 2
+    },
+    "EVENT_FORK": {
+      "weighted_average_score": 4.708333333333333,
+      "total_occurrences": 10,
+      "files_containing": 2
+    },
+    "EVENT_EXECUTE": {
+      "weighted_average_score": 4.708333333333333,
+      "total_occurrences": 14,
+      "files_containing": 2
+    },
+    "EVENT_EXIT": {
+      "weighted_average_score": 4.708333333333333,
+      "total_occurrences": 10,
+      "files_containing": 2
+    },
+    "EVENT_OPEN": {
+      "weighted_average_score": 4.708198924731183,
+      "total_occurrences": 248,
+      "files_containing": 2
+    },
+    "EVENT_CLOSE": {
+      "weighted_average_score": 4.708093716719914,
+      "total_occurrences": 313,
+      "files_containing": 2
+    },
+    "EVENT_READ": {
+      "weighted_average_score": 4.705952380952381,
+      "total_occurrences": 98,
+      "files_containing": 3
+    },
+    "EVENT_WRITE": {
+      "weighted_average_score": 4.705555555555555,
+      "total_occurrences": 9,
+      "files_containing": 3
+    }
+  },
+  "file_details": [
+    {
+      "dataset": "cadets_e3",
+      "file": "result_13.txt",
+      "temporal_score": 4.6,
+      "contextual_score": 4.8,
+      "propagation_score": 4.7,
+      "average_score": 4.699999999999999,
+      "event_types": {
+        "EVENT_MMAP": 59,
+        "EVENT_CLOSE": 161,
+        "EVENT_OPEN": 126,
+        "EVENT_FORK": 5,
+        "EVENT_READ": 62,
+        "EVENT_EXECUTE": 7,
+        "EVENT_WRITE": 5,
+        "EVENT_EXIT": 5
+      },
+      "total_events": 430
+    },
+    {
+      "dataset": "cadets_e3",
+      "file": "result_18.txt",
+      "temporal_score": 4.8,
+      "contextual_score": 4.6,
+      "propagation_score": 4.7,
+      "average_score": 4.699999999999999,
+      "event_types": {
+        "EVENT_WRITE": 1,
+        "EVENT_READ": 1
+      },
+      "total_events": 2
+    },
+    {
+      "dataset": "cadets_e3",
+      "file": "result_9.txt",
+      "temporal_score": 4.8,
+      "contextual_score": 4.6,
+      "propagation_score": 4.75,
+      "average_score": 4.716666666666666,
+      "event_types": {
+        "EVENT_EXECUTE": 7,
+        "EVENT_CLOSE": 152,
+        "EVENT_MMAP": 73,
+        "EVENT_OPEN": 122,
+        "EVENT_READ": 35,
+        "EVENT_FORK": 5,
+        "EVENT_MODIFY_PROCESS": 2,
+        "EVENT_LSEEK": 5,
+        "EVENT_CHANGE_PRINCIPAL": 2,
+        "EVENT_SENDTO": 2,
+        "EVENT_CONNECT": 2,
+        "EVENT_RECVFROM": 2,
+        "EVENT_EXIT": 5,
+        "EVENT_WRITE": 3
+      },
+      "total_events": 417
+    }
+  ]
+}

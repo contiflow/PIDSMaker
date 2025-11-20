@@ -265,11 +265,22 @@ if __name__ == "__main__":
     )
     tags = args.tags.split(",") if args.tags != "" else [args.model]
 
+    # Configure wandb settings to reduce upload overhead
+    wandb_settings = None
+    if args.wandb and args.tuning_mode == "none":
+        wandb_settings = wandb.Settings(
+            # Reduce sync frequency to speed up runs
+            _disable_stats=True,  # Disable system stats collection
+            _disable_meta=True,  # Disable metadata collection
+            sync_tensorboard=False,
+        )
+    
     wandb.init(
         mode=("online" if (args.wandb and args.tuning_mode == "none") else "disabled"),
         project=args.project,
         name=exp_name,
         tags=tags,
+        settings=wandb_settings,
     )
 
     if len(unknown_args) > 0:

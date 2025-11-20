@@ -1,0 +1,23 @@
+===== 问题 2 =====
+You will be provided with a time-ordered sequence of system log entries. Each entry is denoted as a system event in the format: subject,event_type,object. Your task is to perform a comprehensive analysis based on three distinct dimensions:
+1. Temporal Analysis: Investigate the chronological order of events to identify sequential patterns between different events.
+2. Contextual Analysis: Model the context by constructing a neighborhood graph centered on a subject or object.
+3. Propagation Analysis: Track the propagation of system events from a subject or object to understand its evolutionary path. After the analysis, please assign scores to each of the three dimensions (1-5). The output must be a json format: {"temporal_score": %.2f, "contextual_score": %.2f, "propagation_score": %.2f}.
+e57a61533645b01257d0d37757054fd93dbe39ba357df184c77c0eb30576ee2a,EVENT_WRITE,7f6a21373ca35c76591ac9d67e6a55eb23bea1b4279897f2931ef7cf923fd495
+ce0ab24eaf2beb30c55b527d3127d2630d81eed7bcccb1b85bc4b1d34b870a88,EVENT_SENDTO,7873cdf9b0fddf0a35ad0d5b5366c5e21a9cb7e9df930652a08cb453731641e5
+ce0ab24eaf2beb30c55b527d3127d2630d81eed7bcccb1b85bc4b1d34b870a88,EVENT_SENDTO,9cf21ab2e3b0648015df88e3309685869a0babb4db5b186d6f9891be80f52cfa
+9cf21ab2e3b0648015df88e3309685869a0babb4db5b186d6f9891be80f52cfa,EVENT_RECVFROM,ce0ab24eaf2beb30c55b527d3127d2630d81eed7bcccb1b85bc4b1d34b870a88
+ce0ab24eaf2beb30c55b527d3127d2630d81eed7bcccb1b85bc4b1d34b870a88,EVENT_SENDTO,c542f582747d931988e7ce4e95cb35decf652db9f47ae78cccaf50efcf01a4ef
+ce0ab24eaf2beb30c55b527d3127d2630d81eed7bcccb1b85bc4b1d34b870a88,EVENT_SENDTO,2011381b937c806c295648ff06959623ff5f40550220dbe64a3aac8ceea78f3a
+a9a252eed0b4372543bd1d6222b8426a0efa5e9f81fb507142d7f174c6b1b8a2,EVENT_WRITE,7f6a21373ca35c76591ac9d67e6a55eb23bea1b4279897f2931ef7cf923fd495
+88c7c8be3b580e6ba1695e65a89b3da0f1e2c43346154f5f44002a29bdd6c98b,EVENT_WRITE,7f6a21373ca35c76591ac9d67e6a55eb23bea1b4279897f2931ef7cf923fd495
+ce0ab24eaf2beb30c55b527d3127d2630d81eed7bcccb1b85bc4b1d34b870a88,EVENT_WRITE,7f6a21373ca35c76591ac9d67e6a55eb23bea1b4279897f2931ef7cf923fd495
+ce0ab24eaf2beb30c55b527d3127d2630d81eed7bcccb1b85bc4b1d34b870a88,EVENT_WRITE,3857ad2d7925d4b8a32a145feff35036f414353e6a4eb6f11dc3347ba07063f2
+9b148c61ce2155d901715f5bc805a0711dd0aa116c6b7587c07f7d0d853f4dc2,EVENT_WRITE,7f6a21373ca35c76591ac9d67e6a55eb23bea1b4279897f2931ef7cf923fd495
+
+--- 回答 ---
+{
+  "temporal_score": 4.80,
+  "contextual_score": 4.60,
+  "propagation_score": 4.70
+}

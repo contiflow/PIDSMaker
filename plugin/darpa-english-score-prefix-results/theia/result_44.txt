@@ -1,0 +1,32 @@
+===== 问题 44 =====
+You will be provided with a time-ordered sequence of system log entries. Each entry is denoted as a system event in the format: subject,event_type,object. Your task is to perform a comprehensive analysis based on three distinct dimensions: 1.Temporal Analysis: Investigate the chronological order of events to identify sequential patterns between different events. 2.Contextual Analysis: Model the context by constructing a neighborhood graph centered on a subject or object. 3.Propagation Analysis: Track the propagation of system events from a subject or object to understand its evolutionary path.After the analysis, please assign scores to each of the three dimensions (1-5). The output must be a json format: {"temporal_score": %.2f, "contextual_score": %.2f, "propagation_score": %.2f}.
+home admin Downloads firefox firefox,CLONE,home admin Downloads firefox firefox
+home admin Downloads firefox firefox,OPEN,lib x86_64-linux-gnu libnss_files-2 15 so
+home admin Downloads firefox firefox,READ,lib x86_64-linux-gnu libnss_files-2 15 so
+home admin Downloads firefox firefox,EXECUTE,home admin Downloads firefox firefox
+home admin Downloads firefox firefox,OPEN,etc locale alias
+home admin Downloads firefox firefox,READ,etc locale alias
+usr bin gnome-terminal,CLONE,usr bin gnome-terminal
+usr bin gnome-terminal,OPEN,proc 4821 fd
+usr bin gnome-terminal,OPEN,lib x86_64-linux-gnu libnss_files-2 15 so
+usr bin gnome-terminal,READ,lib x86_64-linux-gnu libnss_files-2 15 so
+usr bin gnome-terminal,OPEN,etc locale alias
+usr bin gnome-terminal,READ,etc locale alias
+usr bin gnome-terminal,OPEN,etc bash_completion d gnatmake
+usr bin gnome-terminal,READ,etc bash_completion d gnatmake
+usr bin gnome-terminal,OPEN,etc bash_completion d mcrypt
+usr bin gnome-terminal,READ,etc bash_completion d mcrypt
+usr bin gnome-terminal,OPEN,etc bash_completion d mdadm
+usr bin gnome-terminal,READ,etc bash_completion d mdadm
+usr bin gnome-terminal,OPEN,etc bash_completion d medusa
+usr bin gnome-terminal,READ,etc bash_completion d medusa
+usr bin gnome-terminal,OPEN,etc bash_completion d sysv-rc
+usr bin gnome-terminal,READ,etc bash_completion d sysv-rc
+home admin Downloads firefox firefox,OPEN,home admin Downloads firefox firefox
+
+--- 回答 ---
+{
+  "temporal_score": 4.80,
+  "contextual_score": 4.60,
+  "propagation_score": 4.70
+}

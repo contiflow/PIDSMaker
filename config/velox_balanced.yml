@@ -1,0 +1,8 @@
+_include_yml: velox
+
+detection:
+  gnn_training:
+    decoder:
+      predict_edge_type:
+        balanced_loss: True
+      

@@ -185,3 +185,9 @@ postgres_data
 
 # tokenizer data
 nltk_data
+
+# compressed files 
+**/*.tar 
+**/*.zip 
+
+

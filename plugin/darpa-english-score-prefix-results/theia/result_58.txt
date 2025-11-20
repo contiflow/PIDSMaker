@@ -1,0 +1,36 @@
+===== 问题 58 =====
+You will be provided with a time-ordered sequence of system log entries. Each entry is denoted as a system event in the format: subject,event_type,object. Your task is to perform a comprehensive analysis based on three distinct dimensions: 1.Temporal Analysis: Investigate the chronological order of events to identify sequential patterns between different events. 2.Contextual Analysis: Model the context by constructing a neighborhood graph centered on a subject or object. 3.Propagation Analysis: Track the propagation of system events from a subject or object to understand its evolutionary path.After the analysis, please assign scores to each of the three dimensions (1-5). The output must be a json format: {"temporal_score": %.2f, "contextual_score": %.2f, "propagation_score": %.2f}.
+home admin Downloads firefox firefox,CLONE,home admin Downloads firefox firefox
+home admin Downloads firefox firefox,EXECUTE,home admin Downloads firefox firefox
+home admin Downloads firefox firefox,OPEN,var cache fontconfig 3047814df9a2f067bd2d96a2b9c36e5a-le64 cache-3
+home admin Downloads firefox firefox,OPEN,home admin  cache mozilla firefox pe11scpa default cache2 entries C907AE86A9129312402107F7ED0D191BF73894A5
+home admin Downloads firefox firefox,READ,home admin  cache mozilla firefox pe11scpa default cache2 entries C907AE86A9129312402107F7ED0D191BF73894A5
+home admin Downloads firefox firefox,WRITE,home admin  cache mozilla firefox pe11scpa default cache2 entries C907AE86A9129312402107F7ED0D191BF73894A5
+home admin Downloads firefox firefox,UNLINK,home admin  cache mozilla firefox pe11scpa default cache2 entries C907AE86A9129312402107F7ED0D191BF73894A5
+home admin Downloads firefox firefox,OPEN,home admin  cache mozilla firefox pe11scpa default cache2 entries BF938BFBD16AFAE7BEE26CA975E2F1A469A2CEE9
+home admin Downloads firefox firefox,READ,home admin  cache mozilla firefox pe11scpa default cache2 entries BF938BFBD16AFAE7BEE26CA975E2F1A469A2CEE9
+home admin Downloads firefox firefox,UNLINK,home admin  cache mozilla firefox pe11scpa default cache2 entries BF938BFBD16AFAE7BEE26CA975E2F1A469A2CEE9
+home admin Downloads firefox firefox,WRITE,home admin  cache mozilla firefox pe11scpa default cache2 entries BF938BFBD16AFAE7BEE26CA975E2F1A469A2CEE9
+home admin Downloads firefox firefox,OPEN,home admin  cache mozilla firefox pe11scpa default cache2 entries 7BC512F31252DD2DAA2838E274E2681F607B05F0
+home admin Downloads firefox firefox,READ,home admin  cache mozilla firefox pe11scpa default cache2 entries 7BC512F31252DD2DAA2838E274E2681F607B05F0
+home admin Downloads firefox firefox,WRITE,home admin  cache mozilla firefox pe11scpa default cache2 entries 7BC512F31252DD2DAA2838E274E2681F607B05F0
+home admin Downloads firefox firefox,UNLINK,home admin  cache mozilla firefox pe11scpa default cache2 entries 7BC512F31252DD2DAA2838E274E2681F607B05F0
+home admin Downloads firefox firefox,OPEN,home admin Downloads firefox firefox
+home admin Downloads firefox firefox,OPEN,proc 5172 mountinfo
+home admin Downloads firefox firefox,READ,proc 5172 mountinfo
+home admin Downloads firefox firefox,OPEN,proc 6150 mountinfo
+home admin Downloads firefox firefox,READ,proc 6150 mountinfo
+home admin Downloads firefox firefox,OPEN,proc 6 stat
+home admin Downloads firefox firefox,READ,proc 6 stat
+home admin Downloads firefox firefox,OPEN,proc 8067 fd
+home admin Downloads firefox firefox,OPEN,home admin  cache mozilla firefox pe11scpa default cache2 entries 34FEEBC27A23193531174A1D779CD56F52BDB468
+home admin Downloads firefox firefox,READ,home admin  cache mozilla firefox pe11scpa default cache2 entries 34FEEBC27A23193531174A1D779CD56F52BDB468
+home admin Downloads firefox firefox,WRITE,home admin  cache mozilla firefox pe11scpa default cache2 entries 34FEEBC27A23193531174A1D779CD56F52BDB468
+home admin Downloads firefox firefox,UNLINK,home admin  cache mozilla firefox pe11scpa default cache2 entries 34FEEBC27A23193531174A1D779CD56F52BDB468
+
+--- 回答 ---
+{
+  "temporal_score": 4.80,
+  "contextual_score": 4.60,
+  "propagation_score": 4.70
+}

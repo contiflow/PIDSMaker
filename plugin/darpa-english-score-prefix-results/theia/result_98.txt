@@ -1,0 +1,37 @@
+===== 问题 98 =====
+You will be provided with a time-ordered sequence of system log entries. Each entry is denoted as a system event in the format: subject,event_type,object. Your task is to perform a comprehensive analysis based on three distinct dimensions: 1.Temporal Analysis: Investigate the chronological order of events to identify sequential patterns between different events. 2.Contextual Analysis: Model the context by constructing a neighborhood graph centered on a subject or object. 3.Propagation Analysis: Track the propagation of system events from a subject or object to understand its evolutionary path.After the analysis, please assign scores to each of the three dimensions (1-5). The output must be a json format: {"temporal_score": %.2f, "contextual_score": %.2f, "propagation_score": %.2f}.
+bin bash,CLONE,bin bash
+bin bash,OPEN,proc 19 status
+bin bash,READ,proc 19 status
+bin bash,OPEN,proc 1840 stat
+bin bash,READ,proc 1840 stat
+home admin Downloads firefox firefox,CLONE,home admin Downloads firefox firefox
+home admin Downloads firefox firefox,EXECUTE,home admin Downloads firefox firefox
+home admin Downloads firefox firefox,OPEN,home admin  cache mozilla firefox pe11scpa default cache2 entries 176F16A5B56D2ADD8BDC8ADD1BB7F27620AA6C84
+home admin Downloads firefox firefox,READ,home admin  cache mozilla firefox pe11scpa default cache2 entries 176F16A5B56D2ADD8BDC8ADD1BB7F27620AA6C84
+home admin Downloads firefox firefox,WRITE,home admin  cache mozilla firefox pe11scpa default cache2 entries 176F16A5B56D2ADD8BDC8ADD1BB7F27620AA6C84
+home admin Downloads firefox firefox,UNLINK,home admin  cache mozilla firefox pe11scpa default cache2 entries 176F16A5B56D2ADD8BDC8ADD1BB7F27620AA6C84
+home admin Downloads firefox firefox,OPEN,home admin  cache mozilla firefox pe11scpa default cache2 entries EEF351E3B38B29786C883C6884D9EFF625B8B43E
+home admin Downloads firefox firefox,READ,home admin  cache mozilla firefox pe11scpa default cache2 entries EEF351E3B38B29786C883C6884D9EFF625B8B43E
+home admin Downloads firefox firefox,WRITE,home admin  cache mozilla firefox pe11scpa default cache2 entries EEF351E3B38B29786C883C6884D9EFF625B8B43E
+home admin Downloads firefox firefox,UNLINK,home admin  cache mozilla firefox pe11scpa default cache2 entries EEF351E3B38B29786C883C6884D9EFF625B8B43E
+home admin Downloads firefox firefox,OPEN,home admin  cache mozilla firefox pe11scpa default cache2 entries D05CB9AD1D7CCAAB42FB437C658D6355CAECDEC8
+home admin Downloads firefox firefox,READ,home admin  cache mozilla firefox pe11scpa default cache2 entries D05CB9AD1D7CCAAB42FB437C658D6355CAECDEC8
+home admin Downloads firefox firefox,WRITE,home admin  cache mozilla firefox pe11scpa default cache2 entries D05CB9AD1D7CCAAB42FB437C658D6355CAECDEC8
+home admin Downloads firefox firefox,UNLINK,home admin  cache mozilla firefox pe11scpa default cache2 entries D05CB9AD1D7CCAAB42FB437C658D6355CAECDEC8
+home admin Downloads firefox firefox,OPEN,home admin Downloads firefox firefox
+home admin Downloads firefox firefox,OPEN,proc 5158 status
+home admin Downloads firefox firefox,READ,proc 5158 status
+bin bash,OPEN,proc 26 statm
+bin bash,READ,proc 26 statm
+home admin Downloads firefox firefox,OPEN,proc 1840 stat
+home admin Downloads firefox firefox,READ,proc 1840 stat
+bin bash,OPEN,etc wgetrc
+bin bash,READ,etc wgetrc
+
+--- 回答 ---
+{
+  "temporal_score": 4.67,
+  "contextual_score": 4.83,
+  "propagation_score": 4.50
+}

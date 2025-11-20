@@ -1,0 +1,32 @@
+===== 问题 83 =====
+You will be provided with a time-ordered sequence of system log entries. Each entry is denoted as a system event in the format: subject,event_type,object. Your task is to perform a comprehensive analysis based on three distinct dimensions: 1.Temporal Analysis: Investigate the chronological order of events to identify sequential patterns between different events. 2.Contextual Analysis: Model the context by constructing a neighborhood graph centered on a subject or object. 3.Propagation Analysis: Track the propagation of system events from a subject or object to understand its evolutionary path.After the analysis, please assign scores to each of the three dimensions (1-5). The output must be a json format: {"temporal_score": %.2f, "contextual_score": %.2f, "propagation_score": %.2f}.
+bin bash,CLONE,bin bash
+bin bash,OPEN,proc 14 status
+bin bash,READ,proc 14 status
+bin bash,OPEN,proc 27 stat
+bin bash,READ,proc 27 stat
+bin bash,OPEN,proc 878 stat
+bin bash,READ,proc 878 stat
+bin bash,OPEN,proc 1393 status
+bin bash,READ,proc 1393 status
+home admin Downloads firefox firefox,CLONE,home admin Downloads firefox firefox
+home admin Downloads firefox firefox,EXECUTE,home admin Downloads firefox firefox
+bin bash,EXECUTE,usr bin dircolors
+home admin Downloads firefox firefox,OPEN,home admin Downloads firefox firefox
+bin bash,OPEN,proc 19 statm
+bin bash,READ,proc 19 statm
+bin bash,OPEN,proc 1571 statm
+bin bash,READ,proc 1571 statm
+bin bash,OPEN,proc 1946 statm
+bin bash,READ,proc 1946 statm
+home admin Downloads firefox firefox,OPEN,proc 27 stat
+home admin Downloads firefox firefox,READ,proc 27 stat
+home admin Downloads firefox firefox,OPEN,proc 878 stat
+home admin Downloads firefox firefox,READ,proc 878 stat
+
+--- 回答 ---
+{
+  "temporal_score": 4.80,
+  "contextual_score": 4.60,
+  "propagation_score": 4.40
+}

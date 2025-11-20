@@ -1,0 +1,32 @@
+Fetching events from database...
+Using random sampling to fetch 9000 events...
+Fetched 9000 events.
+Building graph and performing random walks...
+Graph nodes: 555; start nodes processed: 335; samples: 335.
+Saved samples to: plugin/random-seq/cadets_e3_10.jsonl
+Limiting LLM processing to first 20 samples (out of 335 total).
+LLM run: 20 samples, writing to plugin/darpa-english-results/cadets_e3/scores
+Wrote plugin/darpa-english-results/cadets_e3/scores/result_1.txt
+Wrote plugin/darpa-english-results/cadets_e3/scores/result_4.txt
+Wrote plugin/darpa-english-results/cadets_e3/scores/result_3.txt
+Wrote plugin/darpa-english-results/cadets_e3/scores/result_2.txt
+Wrote plugin/darpa-english-results/cadets_e3/scores/result_5.txt
+Wrote plugin/darpa-english-results/cadets_e3/scores/result_7.txt
+Wrote plugin/darpa-english-results/cadets_e3/scores/result_6.txt
+Wrote plugin/darpa-english-results/cadets_e3/scores/result_8.txt
+Wrote plugin/darpa-english-results/cadets_e3/scores/result_9.txt
+Wrote plugin/darpa-english-results/cadets_e3/scores/result_11.txt
+Wrote plugin/darpa-english-results/cadets_e3/scores/result_10.txt
+Wrote plugin/darpa-english-results/cadets_e3/scores/result_12.txt
+Wrote plugin/darpa-english-results/cadets_e3/scores/result_13.txt
+Wrote plugin/darpa-english-results/cadets_e3/scores/result_14.txt
+Wrote plugin/darpa-english-results/cadets_e3/scores/result_15.txt
+Wrote plugin/darpa-english-results/cadets_e3/scores/result_16.txt
+Wrote plugin/darpa-english-results/cadets_e3/scores/result_18.txt
+Wrote plugin/darpa-english-results/cadets_e3/scores/result_17.txt
+Wrote plugin/darpa-english-results/cadets_e3/scores/result_19.txt
+Wrote plugin/darpa-english-results/cadets_e3/scores/result_20.txt
+LLM finished in 2210.38s
+
+Aggregated score results: 11 files processed, saved to plugin/darpa-english-results/cadets_e3/scores/cadets_e3-score-results-aggregated.json
+Weights output saved to: plugin/darpa-english-results/cadets_e3/scores/cadets_e3-score-results-aggregated.weights.txt

@@ -1,0 +1,1689 @@
+[
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_10.txt",
+    "subject": "e3801c27d7ee82c307b9bc31c124e128f06318c7c8cdc0650be86c5c80975792",
+    "object": "f3c3b9baba0220b56388d272e4329fd131a13360744625382b45e01626e613aa",
+    "confidence_level": 5.0
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_10.txt",
+    "subject": "f3c3b9baba0220b56388d272e4329fd131a13360744625382b45e01626e613aa",
+    "object": "e3801c27d7ee82c307b9bc31c124e128f06318c7c8cdc0650be86c5c80975792",
+    "confidence_level": 4.9
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_10.txt",
+    "subject": "f3c3b9baba0220b56388d272e4329fd131a13360744625382b45e01626e613aa",
+    "object": "8efa716648f75149668f0b12e38c1d05a4966efbf052d178cbc077269b31c5b5",
+    "confidence_level": 4.8
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_10.txt",
+    "subject": "8efa716648f75149668f0b12e38c1d05a4966efbf052d178cbc077269b31c5b5",
+    "object": "f3c3b9baba0220b56388d272e4329fd131a13360744625382b45e01626e613aa",
+    "confidence_level": 4.75
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_10.txt",
+    "subject": "f3c3b9baba0220b56388d272e4329fd131a13360744625382b45e01626e613aa",
+    "object": "1f8b58154efa490ff6220ae70211928bc56b8753c7e26ff0387ca45dc9da6c3d",
+    "confidence_level": 4.7
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_10.txt",
+    "subject": "1f8b58154efa490ff6220ae70211928bc56b8753c7e26ff0387ca45dc9da6c3d",
+    "object": "f3c3b9baba0220b56388d272e4329fd131a13360744625382b45e01626e613aa",
+    "confidence_level": 4.65
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_10.txt",
+    "subject": "f3c3b9baba0220b56388d272e4329fd131a13360744625382b45e01626e613aa",
+    "object": "a175028def6fe382386dec6c97136c2d9f4725ea408424a1aeac0484e4938460",
+    "confidence_level": 4.6
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_10.txt",
+    "subject": "a175028def6fe382386dec6c97136c2d9f4725ea408424a1aeac0484e4938460",
+    "object": "f3c3b9baba0220b56388d272e4329fd131a13360744625382b45e01626e613aa",
+    "confidence_level": 4.55
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_10.txt",
+    "subject": "f3c3b9baba0220b56388d272e4329fd131a13360744625382b45e01626e613aa",
+    "object": "bed304ac8ccce51840981b67628252b81a45f97891eb5a217e0eb959d15c1634",
+    "confidence_level": 4.5
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_10.txt",
+    "subject": "bed304ac8ccce51840981b67628252b81a45f97891eb5a217e0eb959d15c1634",
+    "object": "f3c3b9baba0220b56388d272e4329fd131a13360744625382b45e01626e613aa",
+    "confidence_level": 4.45
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_10.txt",
+    "subject": "f3c3b9baba0220b56388d272e4329fd131a13360744625382b45e01626e613aa",
+    "object": "9db1c40a73dd4cf09038eaf5bf1323b7071d0b8885170cca312bfa7b931ffd4b",
+    "confidence_level": 4.4
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_10.txt",
+    "subject": "9db1c40a73dd4cf09038eaf5bf1323b7071d0b8885170cca312bfa7b931ffd4b",
+    "object": "f3c3b9baba0220b56388d272e4329fd131a13360744625382b45e01626e613aa",
+    "confidence_level": 4.35
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_10.txt",
+    "subject": "f3c3b9baba0220b56388d272e4329fd131a13360744625382b45e01626e613aa",
+    "object": "352e627b78eaea3d03140af61716a23474928b99c47304df84722b90a60d26f3",
+    "confidence_level": 4.3
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_10.txt",
+    "subject": "352e627b78eaea3d03140af61716a23474928b99c47304df84722b90a60d26f3",
+    "object": "f3c3b9baba0220b56388d272e4329fd131a13360744625382b45e01626e613aa",
+    "confidence_level": 4.25
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_10.txt",
+    "subject": "f3c3b9baba0220b56388d272e4329fd131a13360744625382b45e01626e613aa",
+    "object": "fe0758f930ad1a48718e5f3c5fa618e060aed6409a6ff130b755c481a4c768b7",
+    "confidence_level": 4.2
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_10.txt",
+    "subject": "fe0758f930ad1a48718e5f3c5fa618e060aed6409a6ff130b755c481a4c768b7",
+    "object": "f3c3b9baba0220b56388d272e4329fd131a13360744625382b45e01626e613aa",
+    "confidence_level": 4.15
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_10.txt",
+    "subject": "f3c3b9baba0220b56388d272e4329fd131a13360744625382b45e01626e613aa",
+    "object": "67bbb32b2cc6dcdb3dad1abdf6ff83118b8ed4d0394cd13467c949b6294dd347",
+    "confidence_level": 4.1
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_10.txt",
+    "subject": "67bbb32b2cc6dcdb3dad1abdf6ff83118b8ed4d0394cd13467c949b6294dd347",
+    "object": "f3c3b9baba0220b56388d272e4329fd131a13360744625382b45e01626e613aa",
+    "confidence_level": 4.05
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_10.txt",
+    "subject": "f3c3b9baba0220b56388d272e4329fd131a13360744625382b45e01626e613aa",
+    "object": "90c9a1347b0a42ea35aa8ff13a0442097c76058b4f4ffd634d4c9a3a267011d0",
+    "confidence_level": 4.0
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_10.txt",
+    "subject": "90c9a1347b0a42ea35aa8ff13a0442097c76058b4f4ffd634d4c9a3a267011d0",
+    "object": "f3c3b9baba0220b56388d272e4329fd131a13360744625382b45e01626e613aa",
+    "confidence_level": 3.95
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_10.txt",
+    "subject": "f3c3b9baba0220b56388d272e4329fd131a13360744625382b45e01626e613aa",
+    "object": "d482c2c7b67797f6fcf3945046e6be891cdd0a1b7c1f3c947952362cfd7290cd",
+    "confidence_level": 3.9
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_10.txt",
+    "subject": "d482c2c7b67797f6fcf3945046e6be891cdd0a1b7c1f3c947952362cfd7290cd",
+    "object": "f3c3b9baba0220b56388d272e4329fd131a13360744625382b45e01626e613aa",
+    "confidence_level": 3.85
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_10.txt",
+    "subject": "f3c3b9baba0220b56388d272e4329fd131a13360744625382b45e01626e613aa",
+    "object": "a175028def6fe382386dec6c97136c2d9f4725ea408424a1aeac0484e4938460",
+    "confidence_level": 3.8
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_10.txt",
+    "subject": "a175028def6fe382386dec6c97136c2d9f4725ea408424a1aeac0484e4938460",
+    "object": "f3c3b9baba0220b56388d272e4329fd131a13360744625382b45e01626e613aa",
+    "confidence_level": 3.75
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_10.txt",
+    "subject": "f3c3b9baba0220b56388d272e4329fd131a13360744625382b45e01626e613aa",
+    "object": "8efa716648f75149668f0b12e38c1d05a4966efbf052d178cbc077269b31c5b5",
+    "confidence_level": 3.7
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_10.txt",
+    "subject": "8efa716648f75149668f0b12e38c1d05a4966efbf052d178cbc077269b31c5b5",
+    "object": "f3c3b9baba0220b56388d272e4329fd131a13360744625382b45e01626e613aa",
+    "confidence_level": 3.65
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_9.txt",
+    "subject": "1f8b58154efa490ff6220ae70211928bc56b8753c7e26ff0387ca45dc9da6c3d",
+    "object": "60f1cf30ba7451ca4d513b1a427018522bd6c46522edbe089891e7eb4cb7b8c8",
+    "confidence_level": 5.0
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_9.txt",
+    "subject": "60f1cf30ba7451ca4d513b1a427018522bd6c46522edbe089891e7eb4cb7b8c8",
+    "object": "fde3f6c1a5e1df5f82264f9dd1b65142cb1ba51fe3f8db7b17292059b2d877bd",
+    "confidence_level": 4.8
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_9.txt",
+    "subject": "60f1cf30ba7451ca4d513b1a427018522bd6c46522edbe089891e7eb4cb7b8c8",
+    "object": "bed304ac8ccce51840981b67628252b81a45f97891eb5a217e0eb959d15c1634",
+    "confidence_level": 4.7
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_9.txt",
+    "subject": "1f8b58154efa490ff6220ae70211928bc56b8753c7e26ff0387ca45dc9da6c3d",
+    "object": "e3801c27d7ee82c307b9bc31c124e128f06318c7c8cdc0650be86c5c80975792",
+    "confidence_level": 4.6
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_9.txt",
+    "subject": "1f8b58154efa490ff6220ae70211928bc56b8753c7e26ff0387ca45dc9da6c3d",
+    "object": "f3c3b9baba0220b56388d272e4329fd131a13360744625382b45e01626e613aa",
+    "confidence_level": 4.6
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_9.txt",
+    "subject": "1f8b58154efa490ff6220ae70211928bc56b8753c7e26ff0387ca45dc9da6c3d",
+    "object": "a54726ed14def71dccd185f51e29008e94b6ba618d1179dc4e84d962b0624b1b",
+    "confidence_level": 4.6
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_9.txt",
+    "subject": "1f8b58154efa490ff6220ae70211928bc56b8753c7e26ff0387ca45dc9da6c3d",
+    "object": "2296a26b87a88604401971a867e8119b3659c734eb0fe24198974f3891deda48",
+    "confidence_level": 4.6
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_9.txt",
+    "subject": "1f8b58154efa490ff6220ae70211928bc56b8753c7e26ff0387ca45dc9da6c3d",
+    "object": "b920ba939c03cdb10cbcd4324092f104abe816aeb8e58647f2e7dca5d64bf126",
+    "confidence_level": 4.6
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_9.txt",
+    "subject": "1f8b58154efa490ff6220ae70211928bc56b8753c7e26ff0387ca45dc9da6c3d",
+    "object": "803ce05f797558fd44844844a04db1693476ae92e35f301658d3f3ef69b6e729",
+    "confidence_level": 4.6
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_9.txt",
+    "subject": "1f8b58154efa490ff6220ae70211928bc56b8753c7e26ff0387ca45dc9da6c3d",
+    "object": "1d6d990aa073b4a7aacd1172caea1824d96f29b0ef91dcb0a2c665c18bea7cd2",
+    "confidence_level": 4.6
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_9.txt",
+    "subject": "1f8b58154efa490ff6220ae70211928bc56b8753c7e26ff0387ca45dc9da6c3d",
+    "object": "4198e833a3995a77de8842a5022acba6bf3f6abbc9ddf8a087e3246ea177ce18",
+    "confidence_level": 4.6
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_9.txt",
+    "subject": "1f8b58154efa490ff6220ae70211928bc56b8753c7e26ff0387ca45dc9da6c3d",
+    "object": "7e4391f68eca074e91684d627801c3cfb4211fab92137b697d531833110250b5",
+    "confidence_level": 4.6
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_9.txt",
+    "subject": "1f8b58154efa490ff6220ae70211928bc56b8753c7e26ff0387ca45dc9da6c3d",
+    "object": "45e84c3ac00e0b374d421000051a38eafca44dce3e409576a89c81d8e28326cb",
+    "confidence_level": 4.6
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_9.txt",
+    "subject": "1f8b58154efa490ff6220ae70211928bc56b8753c7e26ff0387ca45dc9da6c3d",
+    "object": "3ab3b82b06b6c8f5ab712fe34bfa3d5f9cdb647284e2d5712ceeacb2775f5d57",
+    "confidence_level": 4.6
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_9.txt",
+    "subject": "1f8b58154efa490ff6220ae70211928bc56b8753c7e26ff0387ca45dc9da6c3d",
+    "object": "ea9cdb2580e0f997e76c2fa21f299dbd0972d0303931010462b40407ed853ac5",
+    "confidence_level": 4.6
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_9.txt",
+    "subject": "1f8b58154efa490ff6220ae70211928bc56b8753c7e26ff0387ca45dc9da6c3d",
+    "object": "88562c9c3051d9e2a0177851cffebed0e281bf82a9dbcc77990018cb5fbeae31",
+    "confidence_level": 4.6
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_9.txt",
+    "subject": "1f8b58154efa490ff6220ae70211928bc56b8753c7e26ff0387ca45dc9da6c3d",
+    "object": "13ce8a930857a044b051346d05b10e82901c5782397792dfdd2332a278b65d51",
+    "confidence_level": 4.6
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_9.txt",
+    "subject": "1f8b58154efa490ff6220ae70211928bc56b8753c7e26ff0387ca45dc9da6c3d",
+    "object": "fd5fa39faf6e0fd1139e2aefe7413f7490b0fb87c294eec135f2c60e6ccecf2e",
+    "confidence_level": 4.6
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_9.txt",
+    "subject": "1f8b58154efa490ff6220ae70211928bc56b8753c7e26ff0387ca45dc9da6c3d",
+    "object": "ea2548b6de23e24fa3b42976c4a7fc4152eb51cbc4b9736393ef9bcd8cace1c7",
+    "confidence_level": 4.6
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_9.txt",
+    "subject": "1f8b58154efa490ff6220ae70211928bc56b8753c7e26ff0387ca45dc9da6c3d",
+    "object": "16e0df7e9aa8c5d7ea144ebc2f75e50895c21a387eeb85253c925e7f491853d3",
+    "confidence_level": 4.6
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_9.txt",
+    "subject": "1f8b58154efa490ff6220ae70211928bc56b8753c7e26ff0387ca45dc9da6c3d",
+    "object": "19da2530f728fd9dc8217023d070baa4c899928e8a64f71b425d6faf89fad8eb",
+    "confidence_level": 4.6
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_9.txt",
+    "subject": "1f8b58154efa490ff6220ae70211928bc56b8753c7e26ff0387ca45dc9da6c3d",
+    "object": "538d618e7f548fbc1a9d71c4e1a5de83cd17a8efdcc91831335dcf82401222bd",
+    "confidence_level": 4.6
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_9.txt",
+    "subject": "10a1f2bedd86661fae55837f6068de5b6b41f65e44ac3b4cd71eafd1fc5aea5d",
+    "object": "60f1cf30ba7451ca4d513b1a427018522bd6c46522edbe089891e7eb4cb7b8c8",
+    "confidence_level": 4.5
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_9.txt",
+    "subject": "d482c2c7b67797f6fcf3945046e6be891cdd0a1b7c1f3c947952362cfd7290cd",
+    "object": "60f1cf30ba7451ca4d513b1a427018522bd6c46522edbe089891e7eb4cb7b8c8",
+    "confidence_level": 4.4
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_9.txt",
+    "subject": "a175028def6fe382386dec6c97136c2d9f4725ea408424a1aeac0484e4938460",
+    "object": "60f1cf30ba7451ca4d513b1a427018522bd6c46522edbe089891e7eb4cb7b8c8",
+    "confidence_level": 4.3
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_9.txt",
+    "subject": "a59769ea09e3cad4851711ab37a5637132a15f3a69930dfa20cdbf297fa96d85",
+    "object": "60f1cf30ba7451ca4d513b1a427018522bd6c46522edbe089891e7eb4cb7b8c8",
+    "confidence_level": 4.3
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_9.txt",
+    "subject": "ff5ff487c62696a8f87480260780895655bfb86fb1b4653b30d35d96cc0cc951",
+    "object": "60f1cf30ba7451ca4d513b1a427018522bd6c46522edbe089891e7eb4cb7b8c8",
+    "confidence_level": 4.2
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_9.txt",
+    "subject": "bed304ac8ccce51840981b67628252b81a45f97891eb5a217e0eb959d15c1634",
+    "object": "60f1cf30ba7451ca4d513b1a427018522bd6c46522edbe089891e7eb4cb7b8c8",
+    "confidence_level": 4.1
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_9.txt",
+    "subject": "fde3f6c1a5e1df5f82264f9dd1b65142cb1ba51fe3f8db7b17292059b2d877bd",
+    "object": "60f1cf30ba7451ca4d513b1a427018522bd6c46522edbe089891e7eb4cb7b8c8",
+    "confidence_level": 4.0
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_12.txt",
+    "subject": "e3801c27d7ee82c307b9bc31c124e128f06318c7c8cdc0650be86c5c80975792",
+    "object": "fef6f1296c804b99d861ba67f7429a70bc456e9920fabe10990eb503ad572a43",
+    "confidence_level": 5.0
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_12.txt",
+    "subject": "e3801c27d7ee82c307b9bc31c124e128f06318c7c8cdc0650be86c5c80975792",
+    "object": "223cc387ed2872508ef372cf4da376957eb4745713f472c400adcfa6081c399e",
+    "confidence_level": 5.0
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_12.txt",
+    "subject": "e3801c27d7ee82c307b9bc31c124e128f06318c7c8cdc0650be86c5c80975792",
+    "object": "7d233eea15607f0777140dcf08be02294c302ca8702e80c9b4d154047376a992",
+    "confidence_level": 5.0
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_12.txt",
+    "subject": "e3801c27d7ee82c307b9bc31c124e128f06318c7c8cdc0650be86c5c80975792",
+    "object": "a175028def6fe382386dec6c97136c2d9f4725ea408424a1aeac0484e4938460",
+    "confidence_level": 5.0
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_12.txt",
+    "subject": "e3801c27d7ee82c307b9bc31c124e128f06318c7c8cdc0650be86c5c80975792",
+    "object": "86e30eb5554b884dfbdbeeae526321ac7049d2781580fd2eb00a4ebfa9b10730",
+    "confidence_level": 5.0
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_12.txt",
+    "subject": "e3801c27d7ee82c307b9bc31c124e128f06318c7c8cdc0650be86c5c80975792",
+    "object": "6da9c714592e56f974a73daadbc95fdff689f721f0a1e3278d9018b264876398",
+    "confidence_level": 5.0
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_12.txt",
+    "subject": "e3801c27d7ee82c307b9bc31c124e128f06318c7c8cdc0650be86c5c80975792",
+    "object": "5aa36eee0dda30820c6a1813e36bb2fef036259b5b85e9efecde93e1d4746620",
+    "confidence_level": 5.0
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_12.txt",
+    "subject": "e3801c27d7ee82c307b9bc31c124e128f06318c7c8cdc0650be86c5c80975792",
+    "object": "9aafd568176635d90cee3469752394b672f6c54d81a8f178f8676227eec73f20",
+    "confidence_level": 5.0
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_12.txt",
+    "subject": "e3801c27d7ee82c307b9bc31c124e128f06318c7c8cdc0650be86c5c80975792",
+    "object": "1f8b58154efa490ff6220ae70211928bc56b8753c7e26ff0387ca45dc9da6c3d",
+    "confidence_level": 5.0
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_12.txt",
+    "subject": "e3801c27d7ee82c307b9bc31c124e128f06318c7c8cdc0650be86c5c80975792",
+    "object": "352e627b78eaea3d03140af61716a23474928b99c47304df84722b90a60d26f3",
+    "confidence_level": 5.0
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_12.txt",
+    "subject": "e3801c27d7ee82c307b9bc31c124e128f06318c7c8cdc0650be86c5c80975792",
+    "object": "bed304ac8ccce51840981b67628252b81a45f97891eb5a217e0eb959d15c1634",
+    "confidence_level": 5.0
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_12.txt",
+    "subject": "e3801c27d7ee82c307b9bc31c124e128f06318c7c8cdc0650be86c5c80975792",
+    "object": "f3c3b9baba0220b56388d272e4329fd131a13360744625382b45e01626e613aa",
+    "confidence_level": 5.0
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_12.txt",
+    "subject": "e3801c27d7ee82c307b9bc31c124e128f06318c7c8cdc0650be86c5c80975792",
+    "object": "b920ba939c03cdb10cbcd4324092f104abe816aeb8e58647f2e7dca5d64bf126",
+    "confidence_level": 5.0
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_12.txt",
+    "subject": "e3801c27d7ee82c307b9bc31c124e128f06318c7c8cdc0650be86c5c80975792",
+    "object": "803ce05f797558fd44844844a04db1693476ae92e35f301658d3f3ef69b6e729",
+    "confidence_level": 5.0
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_12.txt",
+    "subject": "e3801c27d7ee82c307b9bc31c124e128f06318c7c8cdc0650be86c5c80975792",
+    "object": "e3d4da6c8b4fa366a109100460e8694be8a590ddc6496f285eba2abe21a63a39",
+    "confidence_level": 5.0
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_12.txt",
+    "subject": "e3801c27d7ee82c307b9bc31c124e128f06318c7c8cdc0650be86c5c80975792",
+    "object": "5aa36eee0dda30820c6a1813e36bb2fef036259b5b85e9efecde93e1d4746620",
+    "confidence_level": 5.0
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_12.txt",
+    "subject": "b920ba939c03cdb10cbcd4324092f104abe816aeb8e58647f2e7dca5d64bf126",
+    "object": "e3801c27d7ee82c307b9bc31c124e128f06318c7c8cdc0650be86c5c80975792",
+    "confidence_level": 5.0
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_12.txt",
+    "subject": "b920ba939c03cdb10cbcd4324092f104abe816aeb8e58647f2e7dca5d64bf126",
+    "object": "803ce05f797558fd44844844a04db1693476ae92e35f301658d3f3ef69b6e729",
+    "confidence_level": 5.0
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_12.txt",
+    "subject": "b920ba939c03cdb10cbcd4324092f104abe816aeb8e58647f2e7dca5d64bf126",
+    "object": "e3d4da6c8b4fa366a109100460e8694be8a590ddc6496f285eba2abe21a63a39",
+    "confidence_level": 5.0
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_12.txt",
+    "subject": "e3801c27d7ee82c307b9bc31c124e128f06318c7c8cdc0650be86c5c80975792",
+    "object": "30da516b5b9bfc1a17cd6db6af59c8ae9bd947db37b0893d65efadf00a356999",
+    "confidence_level": 5.0
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_12.txt",
+    "subject": "30da516b5b9bfc1a17cd6db6af59c8ae9bd947db37b0893d65efadf00a356999",
+    "object": "e3d4da6c8b4fa366a109100460e8694be8a590ddc6496f285eba2abe21a63a39",
+    "confidence_level": 5.0
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_12.txt",
+    "subject": "e3801c27d7ee82c307b9bc31c124e128f06318c7c8cdc0650be86c5c80975792",
+    "object": "15baaafe580544bdb4eb0a87877fb0c801b43d128b057ab53c1d71d4020191a1",
+    "confidence_level": 4.9
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_12.txt",
+    "subject": "e3801c27d7ee82c307b9bc31c124e128f06318c7c8cdc0650be86c5c80975792",
+    "object": "146d0003c52c593bf5e96e53bff4392c96a1401d94d810001ec89611fd16a48e",
+    "confidence_level": 4.85
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_12.txt",
+    "subject": "e3801c27d7ee82c307b9bc31c124e128f06318c7c8cdc0650be86c5c80975792",
+    "object": "e5808a24ba232890b121220a0cbae23bf2cf0a5d96dbc0561e634876fee118cb",
+    "confidence_level": 4.8
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_12.txt",
+    "subject": "e3801c27d7ee82c307b9bc31c124e128f06318c7c8cdc0650be86c5c80975792",
+    "object": "d541d8b0efc5e4c6e870cb60a201fa2984519eb317a2e9850a67bdac5f6ddf4b",
+    "confidence_level": 4.75
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_12.txt",
+    "subject": "e3801c27d7ee82c307b9bc31c124e128f06318c7c8cdc0650be86c5c80975792",
+    "object": "793c85a10869fdbf2a76dc2295ec85689acb85e664e904fc0c9412b137ab4f60",
+    "confidence_level": 4.7
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_12.txt",
+    "subject": "e3801c27d7ee82c307b9bc31c124e128f06318c7c8cdc0650be86c5c80975792",
+    "object": "92acc50f4ba83ebb3e1f92ad6ffb9584855d7bd842ad88230763b809f63cc8a8",
+    "confidence_level": 4.65
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_12.txt",
+    "subject": "b920ba939c03cdb10cbcd4324092f104abe816aeb8e58647f2e7dca5d64bf126",
+    "object": "92acc50f4ba83ebb3e1f92ad6ffb9584855d7bd842ad88230763b809f63cc8a8",
+    "confidence_level": 4.6
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_12.txt",
+    "subject": "b920ba939c03cdb10cbcd4324092f104abe816aeb8e58647f2e7dca5d64bf126",
+    "object": "b31add30ab90ea6c13aa1591dde1f3acb50a5f50d2a0e59c0722df611d86c662",
+    "confidence_level": 4.55
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_12.txt",
+    "subject": "b920ba939c03cdb10cbcd4324092f104abe816aeb8e58647f2e7dca5d64bf126",
+    "object": "fce61ff39ff0805fe9af46dad29b1ba0ff83207f9c8534d419552d5f3e5e72f9",
+    "confidence_level": 4.5
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_12.txt",
+    "subject": "b920ba939c03cdb10cbcd4324092f104abe816aeb8e58647f2e7dca5d64bf126",
+    "object": "a9aaee78ee3fc7a299f4d74ecbe45fc4bc074de04559ba3ce73af11b8ee7705b",
+    "confidence_level": 4.45
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_11.txt",
+    "subject": "f3c3b9baba0220b56388d272e4329fd131a13360744625382b45e01626e613aa",
+    "object": "a54726ed14def71dccd185f51e29008e94b6ba618d1179dc4e84d962b0624b1b",
+    "confidence_level": 5.0
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_11.txt",
+    "subject": "a54726ed14def71dccd185f51e29008e94b6ba618d1179dc4e84d962b0624b1b",
+    "object": "88562c9c3051d9e2a0177851cffebed0e281bf82a9dbcc77990018cb5fbeae31",
+    "confidence_level": 5.0
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_11.txt",
+    "subject": "88562c9c3051d9e2a0177851cffebed0e281bf82a9dbcc77990018cb5fbeae31",
+    "object": "803ce05f797558fd44844844a04db1693476ae92e35f301658d3f3ef69b6e729",
+    "confidence_level": 4.8
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_11.txt",
+    "subject": "803ce05f797558fd44844844a04db1693476ae92e35f301658d3f3ef69b6e729",
+    "object": "f3c3b9baba0220b56388d272e4329fd131a13360744625382b45e01626e613aa",
+    "confidence_level": 4.6
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_11.txt",
+    "subject": "f3c3b9baba0220b56388d272e4329fd131a13360744625382b45e01626e613aa",
+    "object": "e3801c27d7ee82c307b9bc31c124e128f06318c7c8cdc0650be86c5c80975792",
+    "confidence_level": 4.5
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_11.txt",
+    "subject": "a54726ed14def71dccd185f51e29008e94b6ba618d1179dc4e84d962b0624b1b",
+    "object": "f3c3b9baba0220b56388d272e4329fd131a13360744625382b45e01626e613aa",
+    "confidence_level": 4.4
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_11.txt",
+    "subject": "88562c9c3051d9e2a0177851cffebed0e281bf82a9dbcc77990018cb5fbeae31",
+    "object": "f3c3b9baba0220b56388d272e4329fd131a13360744625382b45e01626e613aa",
+    "confidence_level": 4.3
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_11.txt",
+    "subject": "a54726ed14def71dccd185f51e29008e94b6ba618d1179dc4e84d962b0624b1b",
+    "object": "79c19b7a3fae76bc1c535be83c51682e0e122ff4fe14bbf976c2682ead501c60",
+    "confidence_level": 4.2
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_11.txt",
+    "subject": "1f8b58154efa490ff6220ae70211928bc56b8753c7e26ff0387ca45dc9da6c3d",
+    "object": "f3c3b9baba0220b56388d272e4329fd131a13360744625382b45e01626e613aa",
+    "confidence_level": 4.1
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_11.txt",
+    "subject": "f3c3b9baba0220b56388d272e4329fd131a13360744625382b45e01626e613aa",
+    "object": "8faa150ca78114860cd0062856acbe0c1612d494fa2ca5c26157059655d1b3b1",
+    "confidence_level": 4.0
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_11.txt",
+    "subject": "f3c3b9baba0220b56388d272e4329fd131a13360744625382b45e01626e613aa",
+    "object": "bed304ac8ccce51840981b67628252b81a45f97891eb5a217e0eb959d15c1634",
+    "confidence_level": 3.9
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_11.txt",
+    "subject": "803ce05f797558fd44844844a04db1693476ae92e35f301658d3f3ef69b6e729",
+    "object": "88562c9c3051d9e2a0177851cffebed0e281bf82a9dbcc77990018cb5fbeae31",
+    "confidence_level": 3.8
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_11.txt",
+    "subject": "f3c3b9baba0220b56388d272e4329fd131a13360744625382b45e01626e613aa",
+    "object": "3e96fe4a13528ab1aa21cde796a81dc0ca68cae9e0ee3e570a6c23155f0772c4",
+    "confidence_level": 3.7
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_11.txt",
+    "subject": "f3c3b9baba0220b56388d272e4329fd131a13360744625382b45e01626e613aa",
+    "object": "223cc387ed2872508ef372cf4da376957eb4745713f472c400adcfa6081c399e",
+    "confidence_level": 3.6
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_11.txt",
+    "subject": "a54726ed14def71dccd185f51e29008e94b6ba618d1179dc4e84d962b0624b1b",
+    "object": "e393a497fd9ec17f4969aa28f1fc873c8f3c4da64079ea66da0a8b85b9f4a068",
+    "confidence_level": 3.5
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_11.txt",
+    "subject": "f3c3b9baba0220b56388d272e4329fd131a13360744625382b45e01626e613aa",
+    "object": "91231c413ebd44fd53e878769d690994410f46239200455f49cb723438b08965",
+    "confidence_level": 3.4
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_11.txt",
+    "subject": "f3c3b9baba0220b56388d272e4329fd131a13360744625382b45e01626e613aa",
+    "object": "9db1c40a73dd4cf09038eaf5bf1323b7071d0b8885170cca312bfa7b931ffd4b",
+    "confidence_level": 3.3
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_11.txt",
+    "subject": "a54726ed14def71dccd185f51e29008e94b6ba618d1179dc4e84d962b0624b1b",
+    "object": "1f8b58154efa490ff6220ae70211928bc56b8753c7e26ff0387ca45dc9da6c3d",
+    "confidence_level": 3.2
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_11.txt",
+    "subject": "f3c3b9baba0220b56388d272e4329fd131a13360744625382b45e01626e613aa",
+    "object": "0c322f65338943728287d1e4a22cc27f1b40cb2912cd53e99976d65c7a4c7d1f",
+    "confidence_level": 3.1
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_11.txt",
+    "subject": "f3c3b9baba0220b56388d272e4329fd131a13360744625382b45e01626e613aa",
+    "object": "c779bf36b3be8f6c2311082f80c0b89575f10a2a6f6b84bafabaa4cca345db96",
+    "confidence_level": 3.0
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_11.txt",
+    "subject": "f3c3b9baba0220b56388d272e4329fd131a13360744625382b45e01626e613aa",
+    "object": "a667afb0479b317301bb208b28fc15fe592e65e352feeec3708fca6059362bf1",
+    "confidence_level": 2.9
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_11.txt",
+    "subject": "f3c3b9baba0220b56388d272e4329fd131a13360744625382b45e01626e613aa",
+    "object": "d482c2c7b67797f6fcf3945046e6be891cdd0a1b7c1f3c947952362cfd7290cd",
+    "confidence_level": 2.8
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_11.txt",
+    "subject": "f3c3b9baba0220b56388d272e4329fd131a13360744625382b45e01626e613aa",
+    "object": "914aee147dd31d9a3c49d6816e525a3b869a206d11f88ba4f0511c12b23c3cc7",
+    "confidence_level": 2.7
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_11.txt",
+    "subject": "f3c3b9baba0220b56388d272e4329fd131a13360744625382b45e01626e613aa",
+    "object": "7d233eea15607f0777140dcf08be02294c302ca8702e80c9b4d154047376a992",
+    "confidence_level": 2.6
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_11.txt",
+    "subject": "f3c3b9baba0220b56388d272e4329fd131a13360744625382b45e01626e613aa",
+    "object": "e393a497fd9ec17f4969aa28f1fc873c8f3c4da64079ea66da0a8b85b9f4a068",
+    "confidence_level": 2.5
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_11.txt",
+    "subject": "f3c3b9baba0220b56388d272e4329fd131a13360744625382b45e01626e613aa",
+    "object": "79ed27fb769054483813eb8c9e3447decb7326d6b3825b5d8d12b94fe03eae57",
+    "confidence_level": 2.4
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_11.txt",
+    "subject": "f3c3b9baba0220b56388d272e4329fd131a13360744625382b45e01626e613aa",
+    "object": "fef6f1296c804b99d861ba67f7429a70bc456e9920fabe10990eb503ad572a43",
+    "confidence_level": 2.3
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_11.txt",
+    "subject": "a54726ed14def71dccd185f51e29008e94b6ba618d1179dc4e84d962b0624b1b",
+    "object": "3e96fe4a13528ab1aa21cde796a81dc0ca68cae9e0ee3e570a6c23155f0772c4",
+    "confidence_level": 2.2
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_11.txt",
+    "subject": "a54726ed14def71dccd185f51e29008e94b6ba618d1179dc4e84d962b0624b1b",
+    "object": "227c8069965b00b0e5b04474656d6c96ad356c7ce84eb9d6c87ebc0a412c34a0",
+    "confidence_level": 2.1
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_11.txt",
+    "subject": "a54726ed14def71dccd185f51e29008e94b6ba618d1179dc4e84d962b0624b1b",
+    "object": "0c322f65338943728287d1e4a22cc27f1b40cb2912cd53e99976d65c7a4c7d1f",
+    "confidence_level": 2.0
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_11.txt",
+    "subject": "a54726ed14def71dccd185f51e29008e94b6ba618d1179dc4e84d962b0624b1b",
+    "object": "91231c413ebd44fd53e878769d690994410f46239200455f49cb723438b08965",
+    "confidence_level": 1.9
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_11.txt",
+    "subject": "a54726ed14def71dccd185f51e29008e94b6ba618d1179dc4e84d962b0624b1b",
+    "object": "79ed27fb769054483813eb8c9e3447decb7326d6b3825b5d8d12b94fe03eae57",
+    "confidence_level": 1.8
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_11.txt",
+    "subject": "a54726ed14def71dccd185f51e29008e94b6ba618d1179dc4e84d962b0624b1b",
+    "object": "d482c2c7b67797f6fcf3945046e6be891cdd0a1b7c1f3c947952362cfd7290cd",
+    "confidence_level": 1.7
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_11.txt",
+    "subject": "a54726ed14def71dccd185f51e29008e94b6ba618d1179dc4e84d962b0624b1b",
+    "object": "914aee147dd31d9a3c49d6816e525a3b869a206d11f88ba4f0511c12b23c3cc7",
+    "confidence_level": 1.6
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_11.txt",
+    "subject": "a54726ed14def71dccd185f51e29008e94b6ba618d1179dc4e84d962b0624b1b",
+    "object": "c779bf36b3be8f6c2311082f80c0b89575f10a2a6f6b84bafabaa4cca345db96",
+    "confidence_level": 1.5
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_11.txt",
+    "subject": "a54726ed14def71dccd185f51e29008e94b6ba618d1179dc4e84d962b0624b1b",
+    "object": "a667afb0479b317301bb208b28fc15fe592e65e352feeec3708fca6059362bf1",
+    "confidence_level": 1.4
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_11.txt",
+    "subject": "a54726ed14def71dccd185f51e29008e94b6ba618d1179dc4e84d962b0624b1b",
+    "object": "e393a497fd9ec17f4969aa28f1fc873c8f3c4da64079ea66da0a8b85b9f4a068",
+    "confidence_level": 1.3
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_11.txt",
+    "subject": "a54726ed14def71dccd185f51e29008e94b6ba618d1179dc4e84d962b0624b1b",
+    "object": "7d233eea15607f0777140dcf08be02294c302ca8702e80c9b4d154047376a992",
+    "confidence_level": 1.2
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_11.txt",
+    "subject": "a54726ed14def71dccd185f51e29008e94b6ba618d1179dc4e84d962b0624b1b",
+    "object": "fef6f1296c804b99d861ba67f7429a70bc456e9920fabe10990eb503ad572a43",
+    "confidence_level": 1.1
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_11.txt",
+    "subject": "a54726ed14def71dccd185f51e29008e94b6ba618d1179dc4e84d962b0624b1b",
+    "object": "352e627b78eaea3d03140af61716a23474928b99c47304df84722b90a60d26f3",
+    "confidence_level": 1.0
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_18.txt",
+    "subject": "227c8069965b00b0e5b04474656d6c96ad356c7ce84eb9d6c87ebc0a412c34a0",
+    "object": "f3c3b9baba0220b56388d272e4329fd131a13360744625382b45e01626e613aa",
+    "confidence_level": 5.0
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_18.txt",
+    "subject": "227c8069965b00b0e5b04474656d6c96ad356c7ce84eb9d6c87ebc0a412c34a0",
+    "object": "a54726ed14def71dccd185f51e29008e94b6ba618d1179dc4e84d962b0624b1b",
+    "confidence_level": 4.8
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_18.txt",
+    "subject": "227c8069965b00b0e5b04474656d6c96ad356c7ce84eb9d6c87ebc0a412c34a0",
+    "object": "2296a26b87a88604401971a867e8119b3659c734eb0fe24198974f3891deda48",
+    "confidence_level": 4.7
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_18.txt",
+    "subject": "b920ba939c03cdb10cbcd4324092f104abe816aeb8e58647f2e7dca5d64bf126",
+    "object": "227c8069965b00b0e5b04474656d6c96ad356c7ce84eb9d6c87ebc0a412c34a0",
+    "confidence_level": 4.6
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_18.txt",
+    "subject": "b920ba939c03cdb10cbcd4324092f104abe816aeb8e58647f2e7dca5d64bf126",
+    "object": "8efa716648f75149668f0b12e38c1d05a4966efbf052d178cbc077269b31c5b5",
+    "confidence_level": 4.5
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_18.txt",
+    "subject": "b920ba939c03cdb10cbcd4324092f104abe816aeb8e58647f2e7dca5d64bf126",
+    "object": "1441029e00d31ee5a5cc2b5b9a671397cd7876c09ea88bdab89983e8a5059f62",
+    "confidence_level": 4.4
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_18.txt",
+    "subject": "b920ba939c03cdb10cbcd4324092f104abe816aeb8e58647f2e7dca5d64bf126",
+    "object": "3e96fe4a13528ab1aa21cde796a81dc0ca68cae9e0ee3e570a6c23155f0772c4",
+    "confidence_level": 4.3
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_18.txt",
+    "subject": "b920ba939c03cdb10cbcd4324092f104abe816aeb8e58647f2e7dca5d64bf126",
+    "object": "0c322f65338943728287d1e4a22cc27f1b40cb2912cd53e99976d65c7a4c7d1f",
+    "confidence_level": 4.2
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_18.txt",
+    "subject": "b920ba939c03cdb10cbcd4324092f104abe816aeb8e58647f2e7dca5d64bf126",
+    "object": "c779bf36b3be8f6c2311082f80c0b89575f10a2a6f6b84bafabaa4cca345db96",
+    "confidence_level": 4.1
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_18.txt",
+    "subject": "b920ba939c03cdb10cbcd4324092f104abe816aeb8e58647f2e7dca5d64bf126",
+    "object": "91231c413ebd44fd53e878769d690994410f46239200455f49cb723438b08965",
+    "confidence_level": 4.0
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_18.txt",
+    "subject": "b920ba939c03cdb10cbcd4324092f104abe816aeb8e58647f2e7dca5d64bf126",
+    "object": "a667afb0479b317301bb208b28fc15fe592e65e352feeec3708fca6059362bf1",
+    "confidence_level": 3.9
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_18.txt",
+    "subject": "b920ba939c03cdb10cbcd4324092f104abe816aeb8e58647f2e7dca5d64bf126",
+    "object": "d482c2c7b67797f6fcf3945046e6be891cdd0a1b7c1f3c947952362cfd7290cd",
+    "confidence_level": 3.8
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_18.txt",
+    "subject": "b920ba939c03cdb10cbcd4324092f104abe816aeb8e58647f2e7dca5d64bf126",
+    "object": "79ed27fb769054483813eb8c9e3447decb7326d6b3825b5d8d12b94fe03eae57",
+    "confidence_level": 3.7
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_18.txt",
+    "subject": "b920ba939c03cdb10cbcd4324092f104abe816aeb8e58647f2e7dca5d64bf126",
+    "object": "7d233eea15607f0777140dcf08be02294c302ca8702e80c9b4d154047376a992",
+    "confidence_level": 3.6
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_18.txt",
+    "subject": "b920ba939c03cdb10cbcd4324092f104abe816aeb8e58647f2e7dca5d64bf126",
+    "object": "914aee147dd31d9a3c49d6816e525a3b869a206d11f88ba4f0511c12b23c3cc7",
+    "confidence_level": 3.5
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_18.txt",
+    "subject": "b920ba939c03cdb10cbcd4324092f104abe816aeb8e58647f2e7dca5d64bf126",
+    "object": "a175028def6fe382386dec6c97136c2d9f4725ea408424a1aeac0484e4938460",
+    "confidence_level": 3.4
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_18.txt",
+    "subject": "b920ba939c03cdb10cbcd4324092f104abe816aeb8e58647f2e7dca5d64bf126",
+    "object": "86e30eb5554b884dfbdbeeae526321ac7049d2781580fd2eb00a4ebfa9b10730",
+    "confidence_level": 3.3
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_18.txt",
+    "subject": "b920ba939c03cdb10cbcd4324092f104abe816aeb8e58647f2e7dca5d64bf126",
+    "object": "6da9c714592e56f974a73daadbc95fdff689f721f0a1e3278d9018b264876398",
+    "confidence_level": 3.2
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_18.txt",
+    "subject": "b920ba939c03cdb10cbcd4324092f104abe816aeb8e58647f2e7dca5d64bf126",
+    "object": "1f8b58154efa490ff6220ae70211928bc56b8753c7e26ff0387ca45dc9da6c3d",
+    "confidence_level": 3.1
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_18.txt",
+    "subject": "b920ba939c03cdb10cbcd4324092f104abe816aeb8e58647f2e7dca5d64bf126",
+    "object": "5aa36eee0dda30820c6a1813e36bb2fef036259b5b85e9efecde93e1d4746620",
+    "confidence_level": 3.0
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_18.txt",
+    "subject": "b920ba939c03cdb10cbcd4324092f104abe816aeb8e58647f2e7dca5d64bf126",
+    "object": "d541d8b0efc5e4c6e870cb60a201fa2984519eb317a2e9850a67bdac5f6ddf4b",
+    "confidence_level": 2.9
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_18.txt",
+    "subject": "b920ba939c03cdb10cbcd4324092f104abe816aeb8e58647f2e7dca5d64bf126",
+    "object": "9aafd568176635d90cee3469752394b672f6c54d81a8f178f8676227eec73f20",
+    "confidence_level": 2.8
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_18.txt",
+    "subject": "b920ba939c03cdb10cbcd4324092f104abe816aeb8e58647f2e7dca5d64bf126",
+    "object": "fe0758f930ad1a48718e5f3c5fa618e060aed6409a6ff130b755c481a4c768b7",
+    "confidence_level": 2.7
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_18.txt",
+    "subject": "b920ba939c03cdb10cbcd4324092f104abe816aeb8e58647f2e7dca5d64bf126",
+    "object": "bed304ac8ccce51840981b67628252b81a45f97891eb5a217e0eb959d15c1634",
+    "confidence_level": 2.6
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_18.txt",
+    "subject": "b920ba939c03cdb10cbcd4324092f104abe816aeb8e58647f2e7dca5d64bf126",
+    "object": "352e627b78eaea3d03140af61716a23474928b99c47304df84722b90a60d26f3",
+    "confidence_level": 2.5
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_18.txt",
+    "subject": "b920ba939c03cdb10cbcd4324092f104abe816aeb8e58647f2e7dca5d64bf126",
+    "object": "5b60b687d8c0eafc843251bcddcddf82b34b7821b3260fcd8c5073203a8ad670",
+    "confidence_level": 2.4
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_18.txt",
+    "subject": "b920ba939c03cdb10cbcd4324092f104abe816aeb8e58647f2e7dca5d64bf126",
+    "object": "9db1c40a73dd4cf09038eaf5bf1323b7071d0b8885170cca312bfa7b931ffd4b",
+    "confidence_level": 2.3
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_18.txt",
+    "subject": "b920ba939c03cdb10cbcd4324092f104abe816aeb8e58647f2e7dca5d64bf126",
+    "object": "a180f86e9957d4a68ff5e9af86aab8b1f9dad9e4dea6e2363b2feb90986397b6",
+    "confidence_level": 2.2
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_18.txt",
+    "subject": "b920ba939c03cdb10cbcd4324092f104abe816aeb8e58647f2e7dca5d64bf126",
+    "object": "fce61ff39ff0805fe9af46dad29b1ba0ff83207f9c8534d419552d5f3e5e72f9",
+    "confidence_level": 2.1
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_18.txt",
+    "subject": "b920ba939c03cdb10cbcd4324092f104abe816aeb8e58647f2e7dca5d64bf126",
+    "object": "f89ac0d2078b8f89358a234ba3d12b847eae4ec99f43ba8f5798ae0b7d6e4821",
+    "confidence_level": 2.0
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_18.txt",
+    "subject": "b920ba939c03cdb10cbcd4324092f104abe816aeb8e58647f2e7dca5d64bf126",
+    "object": "5ad64013eefdd55dc2d8270ab3947237c6df28e9ed358c9981cc41c4867b5f63",
+    "confidence_level": 1.9
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_18.txt",
+    "subject": "b920ba939c03cdb10cbcd4324092f104abe816aeb8e58647f2e7dca5d64bf126",
+    "object": "b31add30ab90ea6c13aa1591dde1f3acb50a5f50d2a0e59c0722df611d86c662",
+    "confidence_level": 1.8
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_18.txt",
+    "subject": "b920ba939c03cdb10cbcd4324092f104abe816aeb8e58647f2e7dca5d64bf126",
+    "object": "dfbe1b51698931c3b9818e510c14a470563265b2d42a5a664934157811b8c4a1",
+    "confidence_level": 1.7
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_18.txt",
+    "subject": "b920ba939c03cdb10cbcd4324092f104abe816aeb8e58647f2e7dca5d64bf126",
+    "object": "92acc50f4ba83ebb3e1f92ad6ffb9584855d7bd842ad88230763b809f63cc8a8",
+    "confidence_level": 1.6
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_18.txt",
+    "subject": "b920ba939c03cdb10cbcd4324092f104abe816aeb8e58647f2e7dca5d64bf126",
+    "object": "a9aaee78ee3fc7a299f4d74ecbe45fc4bc074de04559ba3ce73af11b8ee7705b",
+    "confidence_level": 1.5
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_18.txt",
+    "subject": "b920ba939c03cdb10cbcd4324092f104abe816aeb8e58647f2e7dca5d64bf126",
+    "object": "92acc50f4ba83ebb3e1f92ad6ffb9584855d7bd842ad88230763b809f63cc8a8",
+    "confidence_level": 1.4
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_18.txt",
+    "subject": "b920ba939c03cdb10cbcd4324092f104abe816aeb8e58647f2e7dca5d64bf126",
+    "object": "92acc50f4ba83ebb3e1f92ad6ffb9584855d7bd842ad88230763b809f63cc8a8",
+    "confidence_level": 1.3
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_18.txt",
+    "subject": "b920ba939c03cdb10cbcd4324092f104abe816aeb8e58647f2e7dca5d64bf126",
+    "object": "d541d8b0efc5e4c6e870cb60a201fa2984519eb317a2e9850a67bdac5f6ddf4b",
+    "confidence_level": 1.2
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_18.txt",
+    "subject": "b920ba939c03cdb10cbcd4324092f104abe816aeb8e58647f2e7dca5d64bf126",
+    "object": "a9aaee78ee3fc7a299f4d74ecbe45fc4bc074de04559ba3ce73af11b8ee7705b",
+    "confidence_level": 1.1
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_18.txt",
+    "subject": "b920ba939c03cdb10cbcd4324092f104abe816aeb8e58647f2e7dca5d64bf126",
+    "object": "b31add30ab90ea6c13aa1591dde1f3acb50a5f50d2a0e59c0722df611d86c662",
+    "confidence_level": 1.0
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_17.txt",
+    "subject": "f3c3b9baba0220b56388d272e4329fd131a13360744625382b45e01626e613aa",
+    "object": "b920ba939c03cdb10cbcd4324092f104abe816aeb8e58647f2e7dca5d64bf126",
+    "confidence_level": 5.0
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_17.txt",
+    "subject": "803ce05f797558fd44844844a04db1693476ae92e35f301658d3f3ef69b6e729",
+    "object": "803ce05f797558fd44844844a04db1693476ae92e35f301658d3f3ef69b6e729",
+    "confidence_level": 4.8
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_17.txt",
+    "subject": "f3c3b9baba0220b56388d272e4329fd131a13360744625382b45e01626e613aa",
+    "object": "1441029e00d31ee5a5cc2b5b9a671397cd7876c09ea88bdab89983e8a5059f62",
+    "confidence_level": 4.6
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_17.txt",
+    "subject": "f3c3b9baba0220b56388d272e4329fd131a13360744625382b45e01626e613aa",
+    "object": "3e96fe4a13528ab1aa21cde796a81dc0ca68cae9e0ee3e570a6c23155f0772c4",
+    "confidence_level": 4.5
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_17.txt",
+    "subject": "f3c3b9baba0220b56388d272e4329fd131a13360744625382b45e01626e613aa",
+    "object": "a667afb0479b317301bb208b28fc15fe592e65e352feeec3708fca6059362bf1",
+    "confidence_level": 4.4
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_17.txt",
+    "subject": "f3c3b9baba0220b56388d272e4329fd131a13360744625382b45e01626e613aa",
+    "object": "d482c2c7b67797f6fcf3945046e6be891cdd0a1b7c1f3c947952362cfd7290cd",
+    "confidence_level": 4.3
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_17.txt",
+    "subject": "f3c3b9baba0220b56388d272e4329fd131a13360744625382b45e01626e613aa",
+    "object": "91231c413ebd44fd53e878769d690994410f46239200455f49cb723438b08965",
+    "confidence_level": 4.2
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_17.txt",
+    "subject": "f3c3b9baba0220b56388d272e4329fd131a13360744625382b45e01626e613aa",
+    "object": "914aee147dd31d9a3c49d6816e525a3b869a206d11f88ba4f0511c12b23c3cc7",
+    "confidence_level": 4.1
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_17.txt",
+    "subject": "f3c3b9baba0220b56388d272e4329fd131a13360744625382b45e01626e613aa",
+    "object": "223cc387ed2872508ef372cf4da376957eb4745713f472c400adcfa6081c399e",
+    "confidence_level": 4.0
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_17.txt",
+    "subject": "f3c3b9baba0220b56388d272e4329fd131a13360744625382b45e01626e613aa",
+    "object": "79ed27fb769054483813eb8c9e3447decb7326d6b3825b5d8d12b94fe03eae57",
+    "confidence_level": 3.9
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_17.txt",
+    "subject": "f3c3b9baba0220b56388d272e4329fd131a13360744625382b45e01626e613aa",
+    "object": "5aa36eee0dda30820c6a1813e36bb2fef036259b5b85e9efecde93e1d4746620",
+    "confidence_level": 3.8
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_17.txt",
+    "subject": "f3c3b9baba0220b56388d272e4329fd131a13360744625382b45e01626e613aa",
+    "object": "6da9c714592e56f974a73daadbc95fdff689f721f0a1e3278d9018b264876398",
+    "confidence_level": 3.7
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_17.txt",
+    "subject": "f3c3b9baba0220b56388d272e4329fd131a13360744625382b45e01626e613aa",
+    "object": "86e30eb5554b884dfbdbeeae526321ac7049d2781580fd2eb00a4ebfa9b10730",
+    "confidence_level": 3.6
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_17.txt",
+    "subject": "f3c3b9baba0220b56388d272e4329fd131a13360744625382b45e01626e613aa",
+    "object": "bed304ac8ccce51840981b67628252b81a45f97891eb5a217e0eb959d15c1634",
+    "confidence_level": 3.5
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_17.txt",
+    "subject": "f3c3b9baba0220b56388d272e4329fd131a13360744625382b45e01626e613aa",
+    "object": "a175028def6fe382386dec6c97136c2d9f4725ea408424a1aeac0484e4938460",
+    "confidence_level": 3.4
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_17.txt",
+    "subject": "f3c3b9baba0220b56388d272e4329fd131a13360744625382b45e01626e613aa",
+    "object": "9db1c40a73dd4cf09038eaf5bf1323b7071d0b8885170cca312bfa7b931ffd4b",
+    "confidence_level": 3.3
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_17.txt",
+    "subject": "f3c3b9baba0220b56388d272e4329fd131a13360744625382b45e01626e613aa",
+    "object": "352e627b78eaea3d03140af61716a23474928b99c47304df84722b90a60d26f3",
+    "confidence_level": 3.2
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_17.txt",
+    "subject": "f3c3b9baba0220b56388d272e4329fd131a13360744625382b45e01626e613aa",
+    "object": "fe0758f930ad1a48718e5f3c5fa618e060aed6409a6ff130b755c481a4c768b7",
+    "confidence_level": 3.1
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_17.txt",
+    "subject": "f3c3b9baba0220b56388d272e4329fd131a13360744625382b45e01626e613aa",
+    "object": "9aafd568176635d90cee3469752394b672f6c54d81a8f178f8676227eec73f20",
+    "confidence_level": 3.0
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_17.txt",
+    "subject": "f3c3b9baba0220b56388d272e4329fd131a13360744625382b45e01626e613aa",
+    "object": "1f8b58154efa490ff6220ae70211928bc56b8753c7e26ff0387ca45dc9da6c3d",
+    "confidence_level": 2.9
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_17.txt",
+    "subject": "b920ba939c03cdb10cbcd4324092f104abe816aeb8e58647f2e7dca5d64bf126",
+    "object": "803ce05f797558fd44844844a04db1693476ae92e35f301658d3f3ef69b6e729",
+    "confidence_level": 2.8
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_17.txt",
+    "subject": "803ce05f797558fd44844844a04db1693476ae92e35f301658d3f3ef69b6e729",
+    "object": "803ce05f797558fd44844844a04db1693476ae92e35f301658d3f3ef69b6e729",
+    "confidence_level": 2.7
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_17.txt",
+    "subject": "f3c3b9baba0220b56388d272e4329fd131a13360744625382b45e01626e613aa",
+    "object": "f3c3b9baba0220b56388d272e4329fd131a13360744625382b45e01626e613aa",
+    "confidence_level": 2.6
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_17.txt",
+    "subject": "b920ba939c03cdb10cbcd4324092f104abe816aeb8e58647f2e7dca5d64bf126",
+    "object": "b920ba939c03cdb10cbcd4324092f104abe816aeb8e58647f2e7dca5d64bf126",
+    "confidence_level": 2.5
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_17.txt",
+    "subject": "b920ba939c03cdb10cbcd4324092f104abe816aeb8e58647f2e7dca5d64bf126",
+    "object": "b920ba939c03cdb10cbcd4324092f104abe816aeb8e58647f2e7dca5d64bf126",
+    "confidence_level": 2.4
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_17.txt",
+    "subject": "803ce05f797558fd44844844a04db1693476ae92e35f301658d3f3ef69b6e729",
+    "object": "f3c3b9baba0220b56388d272e4329fd131a13360744625382b45e01626e613aa",
+    "confidence_level": 2.3
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_17.txt",
+    "subject": "f3c3b9baba0220b56388d272e4329fd131a13360744625382b45e01626e613aa",
+    "object": "d539a83af282ef9123431af45c37829d0ea63a67e7c0212c5adbeaa5679542ea",
+    "confidence_level": 2.2
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_17.txt",
+    "subject": "f3c3b9baba0220b56388d272e4329fd131a13360744625382b45e01626e613aa",
+    "object": "92acc50f4ba83ebb3e1f92ad6ffb9584855d7bd842ad88230763b809f63cc8a8",
+    "confidence_level": 2.1
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_17.txt",
+    "subject": "f3c3b9baba0220b56388d272e4329fd131a13360744625382b45e01626e613aa",
+    "object": "a180f86e9957d4a68ff5e9af86aab8b1f9dad9e4dea6e2363b2feb90986397b6",
+    "confidence_level": 2.0
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_17.txt",
+    "subject": "f3c3b9baba0220b56388d272e4329fd131a13360744625382b45e01626e613aa",
+    "object": "e393a497fd9ec17f4969aa28f1fc873c8f3c4da64079ea66da0a8b85b9f4a068",
+    "confidence_level": 1.9
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_17.txt",
+    "subject": "f3c3b9baba0220b56388d272e4329fd131a13360744625382b45e01626e613aa",
+    "object": "5b60b687d8c0eafc843251bcddcddf82b34b7821b3260fcd8c5073203a8ad670",
+    "confidence_level": 1.8
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_17.txt",
+    "subject": "f3c3b9baba0220b56388d272e4329fd131a13360744625382b45e01626e613aa",
+    "object": "37eb8a2b3f514c61050f4a6940e69bbf38286a53bebea78eb41d56ddb34f182d",
+    "confidence_level": 1.7
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_17.txt",
+    "subject": "f3c3b9baba0220b56388d272e4329fd131a13360744625382b45e01626e613aa",
+    "object": "8efa716648f75149668f0b12e38c1d05a4966efbf052d178cbc077269b31c5b5",
+    "confidence_level": 1.6
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_17.txt",
+    "subject": "f3c3b9baba0220b56388d272e4329fd131a13360744625382b45e01626e613aa",
+    "object": "1441029e00d31ee5a5cc2b5b9a671397cd7876c09ea88bdab89983e8a5059f62",
+    "confidence_level": 1.5
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_17.txt",
+    "subject": "f3c3b9baba0220b56388d272e4329fd131a13360744625382b45e01626e613aa",
+    "object": "803ce05f797558fd44844844a04db1693476ae92e35f301658d3f3ef69b6e729",
+    "confidence_level": 1.4
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_17.txt",
+    "subject": "f3c3b9baba0220b56388d272e4329fd131a13360744625382b45e01626e613aa",
+    "object": "86e30eb5554b884dfbdbeeae526321ac7049d2781580fd2eb00a4ebfa9b10730",
+    "confidence_level": 1.3
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_17.txt",
+    "subject": "f3c3b9baba0220b56388d272e4329fd131a13360744625382b45e01626e613aa",
+    "object": "6da9c714592e56f974a73daadbc95fdff689f721f0a1e3278d9018b264876398",
+    "confidence_level": 1.2
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_17.txt",
+    "subject": "f3c3b9baba0220b56388d272e4329fd131a13360744625382b45e01626e613aa",
+    "object": "5aa36eee0dda30820c6a1813e36bb2fef036259b5b85e9efecde93e1d4746620",
+    "confidence_level": 1.1
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_17.txt",
+    "subject": "f3c3b9baba0220b56388d272e4329fd131a13360744625382b45e01626e613aa",
+    "object": "9aafd568176635d90cee3469752394b672f6c54d81a8f178f8676227eec73f20",
+    "confidence_level": 1.0
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_20.txt",
+    "subject": "2296a26b87a88604401971a867e8119b3659c734eb0fe24198974f3891deda48",
+    "object": "a667afb0479b317301bb208b28fc15fe592e65e352feeec3708fca6059362bf1",
+    "confidence_level": 5.0
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_20.txt",
+    "subject": "2296a26b87a88604401971a867e8119b3659c734eb0fe24198974f3891deda48",
+    "object": "a54726ed14def71dccd185f51e29008e94b6ba618d1179dc4e84d962b0624b1b",
+    "confidence_level": 4.8
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_20.txt",
+    "subject": "2296a26b87a88604401971a867e8119b3659c734eb0fe24198974f3891deda48",
+    "object": "1441029e00d31ee5a5cc2b5b9a671397cd7876c09ea88bdab89983e8a5059f62",
+    "confidence_level": 4.7
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_20.txt",
+    "subject": "2296a26b87a88604401971a867e8119b3659c734eb0fe24198974f3891deda48",
+    "object": "8efa716648f75149668f0b12e38c1d05a4966efbf052d178cbc077269b31c5b5",
+    "confidence_level": 4.6
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_20.txt",
+    "subject": "2296a26b87a88604401971a867e8119b3659c734eb0fe24198974f3891deda48",
+    "object": "227c8069965b00b0e5b04474656d6c96ad356c7ce84eb9d6c87ebc0a412c34a0",
+    "confidence_level": 4.5
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_20.txt",
+    "subject": "2296a26b87a88604401971a867e8119b3659c734eb0fe24198974f3891deda48",
+    "object": "3e96fe4a13528ab1aa21cde796a81dc0ca68cae9e0ee3e570a6c23155f0772c4",
+    "confidence_level": 4.4
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_20.txt",
+    "subject": "2296a26b87a88604401971a867e8119b3659c734eb0fe24198974f3891deda48",
+    "object": "0c322f65338943728287d1e4a22cc27f1b40cb2912cd53e99976d65c7a4c7d1f",
+    "confidence_level": 4.3
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_20.txt",
+    "subject": "2296a26b87a88604401971a867e8119b3659c734eb0fe24198974f3891deda48",
+    "object": "c779bf36b3be8f6c2311082f80c0b89575f10a2a6f6b84bafabaa4cca345db96",
+    "confidence_level": 4.2
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_20.txt",
+    "subject": "2296a26b87a88604401971a867e8119b3659c734eb0fe24198974f3891deda48",
+    "object": "d482c2c7b67797f6fcf3945046e6be891cdd0a1b7c1f3c947952362cfd7290cd",
+    "confidence_level": 4.1
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_20.txt",
+    "subject": "2296a26b87a88604401971a867e8119b3659c734eb0fe24198974f3891deda48",
+    "object": "7d233eea15607f0777140dcf08be02294c302ca8702e80c9b4d154047376a992",
+    "confidence_level": 4.0
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_20.txt",
+    "subject": "2296a26b87a88604401971a867e8119b3659c734eb0fe24198974f3891deda48",
+    "object": "91231c413ebd44fd53e878769d690994410f46239200455f49cb723438b08965",
+    "confidence_level": 3.9
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_20.txt",
+    "subject": "2296a26b87a88604401971a867e8119b3659c734eb0fe24198974f3891deda48",
+    "object": "a175028def6fe382386dec6c97136c2d9f4725ea408424a1aeac0484e4938460",
+    "confidence_level": 3.8
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_20.txt",
+    "subject": "2296a26b87a88604401971a867e8119b3659c734eb0fe24198974f3891deda48",
+    "object": "fef6f1296c804b99d861ba67f7429a70bc456e9920fabe10990eb503ad572a43",
+    "confidence_level": 3.7
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_20.txt",
+    "subject": "2296a26b87a88604401971a867e8119b3659c734eb0fe24198974f3891deda48",
+    "object": "223cc387ed2872508ef372cf4da376957eb4745713f472c400adcfa6081c399e",
+    "confidence_level": 3.6
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_20.txt",
+    "subject": "2296a26b87a88604401971a867e8119b3659c734eb0fe24198974f3891deda48",
+    "object": "86e30eb5554b884dfbdbeeae526321ac7049d2781580fd2eb00a4ebfa9b10730",
+    "confidence_level": 3.5
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_20.txt",
+    "subject": "2296a26b87a88604401971a867e8119b3659c734eb0fe24198974f3891deda48",
+    "object": "5aa36eee0dda30820c6a1813e36bb2fef036259b5b85e9efecde93e1d4746620",
+    "confidence_level": 3.4
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_20.txt",
+    "subject": "2296a26b87a88604401971a867e8119b3659c734eb0fe24198974f3891deda48",
+    "object": "1f8b58154efa490ff6220ae70211928bc56b8753c7e26ff0387ca45dc9da6c3d",
+    "confidence_level": 3.3
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_20.txt",
+    "subject": "2296a26b87a88604401971a867e8119b3659c734eb0fe24198974f3891deda48",
+    "object": "9aafd568176635d90cee3469752394b672f6c54d81a8f178f8676227eec73f20",
+    "confidence_level": 3.2
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_20.txt",
+    "subject": "2296a26b87a88604401971a867e8119b3659c734eb0fe24198974f3891deda48",
+    "object": "fe0758f930ad1a48718e5f3c5fa618e060aed6409a6ff130b755c481a4c768b7",
+    "confidence_level": 3.1
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_20.txt",
+    "subject": "2296a26b87a88604401971a867e8119b3659c734eb0fe24198974f3891deda48",
+    "object": "a180f86e9957d4a68ff5e9af86aab8b1f9dad9e4dea6e2363b2feb90986397b6",
+    "confidence_level": 3.0
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_20.txt",
+    "subject": "2296a26b87a88604401971a867e8119b3659c734eb0fe24198974f3891deda48",
+    "object": "bed304ac8ccce51840981b67628252b81a45f97891eb5a217e0eb959d15c1634",
+    "confidence_level": 2.9
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_20.txt",
+    "subject": "2296a26b87a88604401971a867e8119b3659c734eb0fe24198974f3891deda48",
+    "object": "9db1c40a73dd4cf09038eaf5bf1323b7071d0b8885170cca312bfa7b931ffd4b",
+    "confidence_level": 2.8
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_20.txt",
+    "subject": "2296a26b87a88604401971a867e8119b3659c734eb0fe24198974f3891deda48",
+    "object": "352e627b78eaea3d03140af61716a23474928b99c47304df84722b90a60d26f3",
+    "confidence_level": 2.7
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_20.txt",
+    "subject": "2296a26b87a88604401971a867e8119b3659c734eb0fe24198974f3891deda48",
+    "object": "e00f5c8a15d11e31dea2e93ab145e344fed73f2bb814cb2b7b6a52f2121ddbcf",
+    "confidence_level": 2.6
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_20.txt",
+    "subject": "2296a26b87a88604401971a867e8119b3659c734eb0fe24198974f3891deda48",
+    "object": "b20fc8a822b2e2749a5965e675bd0141bb6fe1f7ec714230b24461a444f2a413",
+    "confidence_level": 2.5
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_20.txt",
+    "subject": "2296a26b87a88604401971a867e8119b3659c734eb0fe24198974f3891deda48",
+    "object": "8b2649c4074fd71a1adf003c16b1fcdf2eacce04092c9d2ad5f04dd3b95214d8",
+    "confidence_level": 2.4
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_20.txt",
+    "subject": "2296a26b87a88604401971a867e8119b3659c734eb0fe24198974f3891deda48",
+    "object": "9232f39249e95ec8d24a21892546de64413a9e91b77fa930eac8c702c7c44ce7",
+    "confidence_level": 2.3
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_20.txt",
+    "subject": "2296a26b87a88604401971a867e8119b3659c734eb0fe24198974f3891deda48",
+    "object": "a89a44bb76e373f353f428546d53ef3e191e7c1cb9bb20513d0afcd6704f00e3",
+    "confidence_level": 2.2
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_20.txt",
+    "subject": "2296a26b87a88604401971a867e8119b3659c734eb0fe24198974f3891deda48",
+    "object": "b920ba939c03cdb10cbcd4324092f104abe816aeb8e58647f2e7dca5d64bf126",
+    "confidence_level": 2.1
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_20.txt",
+    "subject": "2296a26b87a88604401971a867e8119b3659c734eb0fe24198974f3891deda48",
+    "object": "803ce05f797558fd44844844a04db1693476ae92e35f301658d3f3ef69b6e729",
+    "confidence_level": 2.0
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_20.txt",
+    "subject": "a667afb0479b317301bb208b28fc15fe592e65e352feeec3708fca6059362bf1",
+    "object": "f3c3b9baba0220b56388d272e4329fd131a13360744625382b45e01626e613aa",
+    "confidence_level": 1.9
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_20.txt",
+    "subject": "a667afb0479b317301bb208b28fc15fe592e65e352feeec3708fca6059362bf1",
+    "object": "a54726ed14def71dccd185f51e29008e94b6ba618d1179dc4e84d962b0624b1b",
+    "confidence_level": 1.8
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_20.txt",
+    "subject": "a667afb0479b317301bb208b28fc15fe592e65e352feeec3708fca6059362bf1",
+    "object": "b920ba939c03cdb10cbcd4324092f104abe816aeb8e58647f2e7dca5d64bf126",
+    "confidence_level": 1.7
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_20.txt",
+    "subject": "a667afb0479b317301bb208b28fc15fe592e65e352feeec3708fca6059362bf1",
+    "object": "803ce05f797558fd44844844a04db1693476ae92e35f301658d3f3ef69b6e729",
+    "confidence_level": 1.6
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_20.txt",
+    "subject": "a667afb0479b317301bb208b28fc15fe592e65e352feeec3708fca6059362bf1",
+    "object": "2296a26b87a88604401971a867e8119b3659c734eb0fe24198974f3891deda48",
+    "confidence_level": 1.5
+  },
+  {
+    "dataset": "cadets_e3",
+    "result_file": "result_20.txt",
+    "subject": "a667afb0479b317301bb208b28fc15fe592e65e352feeec3708fca6059362bf1",
+    "object": "1441029e00d31ee5a5cc2b5b9a671397cd7876c09ea88bdab89983e8a5059f62",
+    "confidence_level": 1.4
+  }
+]

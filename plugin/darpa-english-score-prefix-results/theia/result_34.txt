@@ -1,0 +1,28 @@
+===== 问题 34 =====
+You will be provided with a time-ordered sequence of system log entries. Each entry is denoted as a system event in the format: subject,event_type,object. Your task is to perform a comprehensive analysis based on three distinct dimensions: 1.Temporal Analysis: Investigate the chronological order of events to identify sequential patterns between different events. 2.Contextual Analysis: Model the context by constructing a neighborhood graph centered on a subject or object. 3.Propagation Analysis: Track the propagation of system events from a subject or object to understand its evolutionary path.After the analysis, please assign scores to each of the three dimensions (1-5). The output must be a json format: {"temporal_score": %.2f, "contextual_score": %.2f, "propagation_score": %.2f}.
+bin bash,CLONE,bin bash
+bin bash,OPEN,proc uptime
+bin bash,READ,proc uptime
+bin bash,OPEN,proc 317 status
+bin bash,READ,proc 317 status
+bin bash,OPEN,proc 763 stat
+bin bash,READ,proc 763 stat
+bin bash,OPEN,proc 1691 stat
+bin bash,READ,proc 1691 stat
+bin bash,OPEN,proc 1855 cmdline
+bin bash,READ,proc 1855 cmdline
+bin bash,OPEN,proc 2429 status
+bin bash,READ,proc 2429 status
+bin bash,EXECUTE,usr bin sudo
+bin bash,CLONE,usr bin sudo
+bin bash,OPEN,proc 1854 statm
+bin bash,READ,proc 1854 statm
+bin bash,OPEN,proc 3220 statm
+bin bash,READ,proc 3220 statm
+
+--- 回答 ---
+{
+  "temporal_score": 4.80,
+  "contextual_score": 4.60,
+  "propagation_score": 4.70
+}

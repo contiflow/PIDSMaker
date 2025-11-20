@@ -1,0 +1,41 @@
+===== 问题 94 =====
+You will be provided with a time-ordered sequence of system log entries. Each entry is denoted as a system event in the format: subject,event_type,object. Your task is to perform a comprehensive analysis based on three distinct dimensions: 1.Temporal Analysis: Investigate the chronological order of events to identify sequential patterns between different events. 2.Contextual Analysis: Model the context by constructing a neighborhood graph centered on a subject or object. 3.Propagation Analysis: Track the propagation of system events from a subject or object to understand its evolutionary path. After the analysis, please provide potential causal relations between subjects or objects in descending order of confidence level (0-5). The output must be a json list: [{"subject": "", "object": "", "confidence level": %.2f}]
+88094E00-0000-0000-0000-000000000020,EVENT_OPEN,0100D00F-9027-1E00-0000-0000C03C8811
+88094E00-0000-0000-0000-000000000020,EVENT_OPEN,0100D00F-B90B-0600-0000-000048FF350F
+88094E00-0000-0000-0000-000000000020,EVENT_READ,0100D00F-B90B-0600-0000-000048FF350F
+88094E00-0000-0000-0000-000000000020,EVENT_READ,0100D00F-B90B-0600-0000-000048FF350F
+88094E00-0000-0000-0000-000000000020,EVENT_OPEN,0100D00F-B90B-0600-0000-000048FF350F
+88094E00-0000-0000-0000-000000000020,EVENT_READ,0100D00F-B90B-0600-0000-000048FF350F
+88094E00-0000-0000-0000-000000000020,EVENT_READ,0100D00F-B90B-0600-0000-000048FF350F
+88094E00-0000-0000-0000-000000000020,EVENT_OPEN,0100D00F-F409-0600-0000-000048CD1A07
+88094E00-0000-0000-0000-000000000020,EVENT_READ,0100D00F-F409-0600-0000-000048CD1A07
+88094E00-0000-0000-0000-000000000020,EVENT_READ,0100D00F-F409-0600-0000-000048CD1A07
+88094E00-0000-0000-0000-000000000020,EVENT_OPEN,0100D00F-621A-2200-0000-0000D27C0602
+88094E00-0000-0000-0000-000000000020,EVENT_READ,0100D00F-621A-2200-0000-0000D27C0602
+88094E00-0000-0000-0000-000000000020,EVENT_READ,0100D00F-621A-2200-0000-0000D27C0602
+
+--- 回答 ---
+```json
+[
+  {
+    "subject": "88094E00-0000-0000-0000-000000000020",
+    "object": "0100D00F-B90B-0600-0000-000048FF350F",
+    "confidence level": 5.00
+  },
+  {
+    "subject": "88094E00-0000-0000-0000-000000000020",
+    "object": "0100D00F-F409-0600-0000-000048CD1A07",
+    "confidence level": 4.50
+  },
+  {
+    "subject": "88094E00-0000-0000-0000-000000000020",
+    "object": "0100D00F-621A-2200-0000-0000D27C0602",
+    "confidence level": 4.50
+  },
+  {
+    "subject": "88094E00-0000-0000-0000-000000000020",
+    "object": "0100D00F-9027-1E00-0000-0000C03C8811",
+    "confidence level": 3.00
+  }
+]
+```

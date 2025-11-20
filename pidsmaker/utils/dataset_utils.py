@@ -240,3 +240,9 @@ OPTC_hostname_map = {
     'optc_h201': 'SysClient0201',
     'optc_h501': 'SysClient0501',
 }
+
+darpa_tc_edge_type_weights = {
+    "THEIA_E3": [],
+    "CADETS_E3": [],
+    "CLEARSCOPE_E3": []
+}

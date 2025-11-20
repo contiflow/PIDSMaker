@@ -1,0 +1,39 @@
+===== 问题 27 =====
+You will be provided with a time-ordered sequence of system log entries. Each entry is denoted as a system event in the format: subject,event_type,object. Your task is to perform a comprehensive analysis based on three distinct dimensions: 1.Temporal Analysis: Investigate the chronological order of events to identify sequential patterns between different events. 2.Contextual Analysis: Model the context by constructing a neighborhood graph centered on a subject or object. 3.Propagation Analysis: Track the propagation of system events from a subject or object to understand its evolutionary path.After the analysis, please assign scores to each of the three dimensions (1-5). The output must be a json format: {"temporal_score": %.2f, "contextual_score": %.2f, "propagation_score": %.2f}.
+home admin Downloads firefox firefox,CLONE,home admin Downloads firefox firefox
+home admin Downloads firefox firefox,OPEN,home admin  cache mozilla firefox pe11scpa default safebrowsing test-phish-simple cache
+home admin Downloads firefox firefox,READ,home admin  cache mozilla firefox pe11scpa default safebrowsing test-phish-simple cache
+home admin Downloads firefox firefox,UNLINK,home admin  cache mozilla firefox pe11scpa default safebrowsing test-phish-simple cache
+home admin Downloads firefox firefox,EXECUTE,home admin Downloads firefox firefox
+home admin Downloads firefox firefox,OPEN,usr lib x86_64-linux-gnu gconv gconv-modules cache
+home admin Downloads firefox firefox,OPEN,home admin  cache mozilla firefox pe11scpa default cache2 entries 2A9622EF9D4C1CF5A21E0ECC93716C4D8A7280D7
+home admin Downloads firefox firefox,READ,home admin  cache mozilla firefox pe11scpa default cache2 entries 2A9622EF9D4C1CF5A21E0ECC93716C4D8A7280D7
+home admin Downloads firefox firefox,WRITE,home admin  cache mozilla firefox pe11scpa default cache2 entries 2A9622EF9D4C1CF5A21E0ECC93716C4D8A7280D7
+home admin Downloads firefox firefox,UNLINK,home admin  cache mozilla firefox pe11scpa default cache2 entries 2A9622EF9D4C1CF5A21E0ECC93716C4D8A7280D7
+home admin Downloads firefox firefox,OPEN,home admin  cache mozilla firefox pe11scpa default cache2 entries 88A92B89C43ABA47DE8E327314CA6DE7E3BEA2C0
+home admin Downloads firefox firefox,READ,home admin  cache mozilla firefox pe11scpa default cache2 entries 88A92B89C43ABA47DE8E327314CA6DE7E3BEA2C0
+home admin Downloads firefox firefox,WRITE,home admin  cache mozilla firefox pe11scpa default cache2 entries 88A92B89C43ABA47DE8E327314CA6DE7E3BEA2C0
+home admin Downloads firefox firefox,UNLINK,home admin  cache mozilla firefox pe11scpa default cache2 entries 88A92B89C43ABA47DE8E327314CA6DE7E3BEA2C0
+home admin Downloads firefox firefox,OPEN,home admin  cache mozilla firefox pe11scpa default cache2 entries 0212A461818948498174F7BB749CAB0DFC41DE00
+home admin Downloads firefox firefox,READ,home admin  cache mozilla firefox pe11scpa default cache2 entries 0212A461818948498174F7BB749CAB0DFC41DE00
+home admin Downloads firefox firefox,WRITE,home admin  cache mozilla firefox pe11scpa default cache2 entries 0212A461818948498174F7BB749CAB0DFC41DE00
+home admin Downloads firefox firefox,UNLINK,home admin  cache mozilla firefox pe11scpa default cache2 entries 0212A461818948498174F7BB749CAB0DFC41DE00
+home admin Downloads firefox firefox,OPEN,home admin  cache mozilla firefox pe11scpa default cache2 entries 8CEACCAD2D5E0AC0918D6BFACE6CB8C1225BDE1E
+home admin Downloads firefox firefox,WRITE,home admin  cache mozilla firefox pe11scpa default cache2 entries 8CEACCAD2D5E0AC0918D6BFACE6CB8C1225BDE1E
+home admin Downloads firefox firefox,OPEN,home admin  cache mozilla firefox pe11scpa default cache2 entries AF81ED61B93200750F9B15AAEB734B0589EC24B6
+home admin Downloads firefox firefox,READ,home admin  cache mozilla firefox pe11scpa default cache2 entries AF81ED61B93200750F9B15AAEB734B0589EC24B6
+home admin Downloads firefox firefox,WRITE,home admin  cache mozilla firefox pe11scpa default cache2 entries AF81ED61B93200750F9B15AAEB734B0589EC24B6
+home admin Downloads firefox firefox,OPEN,home admin Downloads firefox firefox
+home admin Downloads firefox firefox,OPEN,home admin Downloads firefox browser crashreporter-override ini
+home admin Downloads firefox firefox,READ,home admin Downloads firefox browser crashreporter-override ini
+home admin Downloads firefox firefox,READ,home admin  cache mozilla firefox pe11scpa default cache2 entries 8CEACCAD2D5E0AC0918D6BFACE6CB8C1225BDE1E
+home admin Downloads firefox firefox,UNLINK,home admin  cache mozilla firefox pe11scpa default cache2 entries AF81ED61B93200750F9B15AAEB734B0589EC24B6
+home admin Downloads firefox firefox,OPEN,home admin  cache mozilla firefox pe11scpa default thumbnails 40e22f099297611c1b1ca9a75f7b39ea png tmp
+home admin Downloads firefox firefox,WRITE,home admin  cache mozilla firefox pe11scpa default thumbnails 40e22f099297611c1b1ca9a75f7b39ea png tmp
+
+--- 回答 ---
+{
+  "temporal_score": 4.80,
+  "contextual_score": 4.60,
+  "propagation_score": 4.70
+}

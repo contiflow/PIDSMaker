@@ -1,0 +1,22 @@
+===== 问题 90 =====
+You will be provided with a time-ordered sequence of system log entries. Each entry is denoted as a system event in the format: subject,event_type,object. Your task is to perform a comprehensive analysis based on three distinct dimensions: 1.Temporal Analysis: Investigate the chronological order of events to identify sequential patterns between different events. 2.Contextual Analysis: Model the context by constructing a neighborhood graph centered on a subject or object. 3.Propagation Analysis: Track the propagation of system events from a subject or object to understand its evolutionary path.After the analysis, please assign scores to each of the three dimensions (1-5). The output must be a json format: {"temporal_score": %.2f, "contextual_score": %.2f, "propagation_score": %.2f}.
+4CB02FBC-270B-4822-BB91-22C283EF1DFE,EVENT_CREATE_THREAD,3FACA614-A4E6-46B4-B06F-53DB6A2D961E
+3FACA614-A4E6-46B4-B06F-53DB6A2D961E,EVENT_CREATE_OBJECT,0B415FCE-3559-4DBB-AC5B-B9A0E17CB024
+3FACA614-A4E6-46B4-B06F-53DB6A2D961E,EVENT_CREATE_OBJECT,26D8D56D-BBD6-4B1C-B9B4-3EB34A68C9E7
+3FACA614-A4E6-46B4-B06F-53DB6A2D961E,EVENT_CREATE_OBJECT,07A1412F-50BA-4415-901F-88F23ADEBD9D
+3FACA614-A4E6-46B4-B06F-53DB6A2D961E,EVENT_OTHER,07A1412F-50BA-4415-901F-88F23ADEBD9D
+3FACA614-A4E6-46B4-B06F-53DB6A2D961E,EVENT_CREATE_OBJECT,A2F2C0AF-15E9-4072-A81D-B74D2DD95B86
+88A5B328-92B0-44FB-8EEF-5A02C526D44C,EVENT_OPEN,A61BF47A-CFA4-4756-88D4-A4AA855DB649
+88A5B328-92B0-44FB-8EEF-5A02C526D44C,EVENT_CHECK_FILE_ATTRIBUTES,A61BF47A-CFA4-4756-88D4-A4AA855DB649
+88A5B328-92B0-44FB-8EEF-5A02C526D44C,EVENT_OTHER,A2F2C0AF-15E9-4072-A81D-B74D2DD95B86
+88A5B328-92B0-44FB-8EEF-5A02C526D44C,EVENT_CREATE_OBJECT,A2F2C0AF-15E9-4072-A81D-B74D2DD95B86
+4CB02FBC-270B-4822-BB91-22C283EF1DFE,EVENT_OTHER,9E1E1A89-A90B-4B68-9C63-F70051B407F2
+88A5B328-92B0-44FB-8EEF-5A02C526D44C,EVENT_CREATE_OBJECT,9E1E1A89-A90B-4B68-9C63-F70051B407F2
+88A5B328-92B0-44FB-8EEF-5A02C526D44C,EVENT_CREATE_OBJECT,4CE71520-93B6-456C-91EE-C2BE57DFE173
+
+--- 回答 ---
+{
+  "temporal_score": 4.67,
+  "contextual_score": 4.33,
+  "propagation_score": 4.50
+}

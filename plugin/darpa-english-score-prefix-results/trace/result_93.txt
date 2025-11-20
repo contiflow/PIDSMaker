@@ -1,0 +1,41 @@
+===== 问题 93 =====
+You will be provided with a time-ordered sequence of system log entries. Each entry is denoted as a system event in the format: subject,event_type,object. Your task is to perform a comprehensive analysis based on three distinct dimensions: 1.Temporal Analysis: Investigate the chronological order of events to identify sequential patterns between different events. 2.Contextual Analysis: Model the context by constructing a neighborhood graph centered on a subject or object. 3.Propagation Analysis: Track the propagation of system events from a subject or object to understand its evolutionary path.After the analysis, please assign scores to each of the three dimensions (1-5). The output must be a json format: {"temporal_score": %.2f, "contextual_score": %.2f, "propagation_score": %.2f}.
+firefox,CLONE,firefox
+firefox,EXIT,firefox
+firefox,UNIT,firefox
+firefox,FORK,firefox
+firefox,CREATE_OBJECT,home admin  cache mozilla firefox wyd8o2f2 default safebrowsing-updating test-phish-simple pset
+firefox,WRITE,home admin  cache mozilla firefox wyd8o2f2 default safebrowsing-updating test-phish-simple pset
+firefox,CLOSE,home admin  cache mozilla firefox wyd8o2f2 default safebrowsing-updating test-phish-simple pset
+firefox,OPEN,home admin  cache mozilla firefox wyd8o2f2 default safebrowsing-updating test-phish-simple pset
+firefox,READ,home admin  cache mozilla firefox wyd8o2f2 default safebrowsing-updating test-phish-simple pset
+firefox,UNLINK,home admin  cache mozilla firefox wyd8o2f2 default safebrowsing-updating test-phish-simple pset
+firefox,CREATE_OBJECT,dev shm org chromium UA8Ynp
+firefox,UNLINK,dev shm org chromium UA8Ynp
+firefox,TRUNCATE,dev shm org chromium UA8Ynp
+firefox,READ,dev shm org chromium UA8Ynp
+firefox,CLOSE,dev shm org chromium UA8Ynp
+firefox,CREATE_OBJECT,dev shm org chromium 6n4yVy
+firefox,CLOSE,dev shm org chromium 6n4yVy
+firefox,UNLINK,dev shm org chromium 6n4yVy
+firefox,UNLINK,home admin  cache mozilla firefox wyd8o2f2 default cache2 doomed 686691962
+firefox,UNLINK,home admin  cache mozilla firefox wyd8o2f2 default cache2 doomed 1824917114
+firefox,OPEN,proc 19993 mountinfo
+firefox,READ,proc 19993 mountinfo
+firefox,CLOSE,proc 19993 mountinfo
+firefox,CREATE_OBJECT,dev shm org chromium 6Ahbin
+firefox,CLOSE,dev shm org chromium 6Ahbin
+firefox,UNLINK,dev shm org chromium 6Ahbin
+firefox,CREATE_OBJECT,dev shm org chromium FdB0QT
+firefox,CLOSE,dev shm org chromium FdB0QT
+firefox,UNLINK,dev shm org chromium FdB0QT
+firefox,OPEN,proc 20920 maps
+firefox,READ,proc 20920 maps
+firefox,CLOSE,proc 20920 maps
+
+--- 回答 ---
+{
+  "temporal_score": 4.80,
+  "contextual_score": 4.60,
+  "propagation_score": 4.70
+}

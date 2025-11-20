@@ -1,0 +1,43 @@
+===== 问题 63 =====
+You will be provided with a time-ordered sequence of system log entries. Each entry is denoted as a system event in the format: subject,event_type,object. Your task is to perform a comprehensive analysis based on three distinct dimensions: 1.Temporal Analysis: Investigate the chronological order of events to identify sequential patterns between different events. 2.Contextual Analysis: Model the context by constructing a neighborhood graph centered on a subject or object. 3.Propagation Analysis: Track the propagation of system events from a subject or object to understand its evolutionary path.After the analysis, please assign scores to each of the three dimensions (1-5). The output must be a json format: {"temporal_score": %.2f, "contextual_score": %.2f, "propagation_score": %.2f}.
+firefox,CLONE,firefox
+firefox,EXIT,firefox
+firefox,UNIT,firefox
+firefox,FORK,firefox
+firefox,OPEN,home admin  mozilla firefox wyd8o2f2 default sessionstore js
+firefox,READ,home admin  mozilla firefox wyd8o2f2 default sessionstore js
+firefox,CLOSE,home admin  mozilla firefox wyd8o2f2 default sessionstore js
+firefox,RENAME,home admin  mozilla firefox wyd8o2f2 default sessionstore js
+firefox,CREATE_OBJECT,dev shm org chromium fEI7CU
+firefox,UNLINK,dev shm org chromium fEI7CU
+firefox,TRUNCATE,dev shm org chromium fEI7CU
+firefox,READ,dev shm org chromium fEI7CU
+firefox,CLOSE,dev shm org chromium fEI7CU
+firefox,CREATE_OBJECT,dev shm org chromium B2v0I0
+firefox,UNLINK,dev shm org chromium B2v0I0
+firefox,TRUNCATE,dev shm org chromium B2v0I0
+firefox,READ,dev shm org chromium B2v0I0
+firefox,CLOSE,dev shm org chromium B2v0I0
+firefox,CREATE_OBJECT,dev shm org chromium VMUqtC
+firefox,CLOSE,dev shm org chromium VMUqtC
+firefox,UNLINK,dev shm org chromium VMUqtC
+firefox,OPEN,proc 20199 task 20199 stat
+firefox,READ,proc 20199 task 20199 stat
+firefox,CLOSE,proc 20199 task 20199 stat
+firefox,CREATE_OBJECT,dev shm org chromium xHC8GR
+firefox,CLOSE,dev shm org chromium xHC8GR
+firefox,UNLINK,dev shm org chromium xHC8GR
+firefox,CREATE_OBJECT,dev shm org chromium 6ELl2O
+firefox,CLOSE,dev shm org chromium 6ELl2O
+firefox,UNLINK,dev shm org chromium 6ELl2O
+firefox,UNLINK,home admin  cache mozilla firefox wyd8o2f2 default cache2 doomed 766688544
+firefox,CREATE_OBJECT,dev shm org chromium Q039WP
+firefox,CLOSE,dev shm org chromium Q039WP
+firefox,UNLINK,dev shm org chromium Q039WP
+
+--- 回答 ---
+{
+  "temporal_score": 4.75,
+  "contextual_score": 4.50,
+  "propagation_score": 4.25
+}

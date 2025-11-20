@@ -1,0 +1,34 @@
+===== 问题 7 =====
+You will be provided with a time-ordered sequence of system log entries. Each entry is denoted as a system event in the format: subject,event_type,object. Your task is to perform a comprehensive analysis based on three distinct dimensions: 1.Temporal Analysis: Investigate the chronological order of events to identify sequential patterns between different events. 2.Contextual Analysis: Model the context by constructing a neighborhood graph centered on a subject or object. 3.Propagation Analysis: Track the propagation of system events from a subject or object to understand its evolutionary path.After the analysis, please assign scores to each of the three dimensions (1-5). The output must be a json format: {"temporal_score": %.2f, "contextual_score": %.2f, "propagation_score": %.2f}.
+sbin init,BOOT,sbin init
+sbin init,OPEN,run utmp
+sbin init,READ,run utmp
+usr sbin sshd,OPEN,run utmp
+usr sbin sshd,READ,run utmp
+usr sbin sshd,WRITE,run utmp
+usr sbin sshd,OPEN,var log wtmp
+usr sbin sshd,WRITE,var log wtmp
+usr sbin cron,CLONE,usr sbin cron
+usr sbin cron,OPEN,usr lib libck-connector so 0 0 0
+usr sbin cron,READ,usr lib libck-connector so 0 0 0
+usr sbin cron,OPEN,run utmp
+usr sbin cron,READ,run utmp
+usr sbin sshd,CLONE,usr sbin sshd
+usr sbin sshd,EXECUTE,usr sbin sshd
+usr sbin sshd,OPEN,lib x86_64-linux-gnu libcom_err so 2 1
+usr sbin sshd,READ,lib x86_64-linux-gnu libcom_err so 2 1
+usr sbin sshd,OPEN,usr lib libck-connector so 0 0 0
+usr sbin sshd,READ,usr lib libck-connector so 0 0 0
+usr sbin sshd,OPEN,etc bash_completion d rpmcheck
+usr sbin sshd,READ,etc bash_completion d rpmcheck
+usr sbin sshd,OPEN,etc bash_completion d wol
+usr sbin sshd,READ,etc bash_completion d wol
+usr sbin sshd,OPEN,proc 9144 oom_score_adj
+usr sbin sshd,WRITE,proc 9144 oom_score_adj
+
+--- 回答 ---
+{
+  "temporal_score": 4.67,
+  "contextual_score": 4.33,
+  "propagation_score": 4.50
+}

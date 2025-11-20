@@ -1,0 +1,27 @@
+===== 问题 14 =====
+You will be provided with a time-ordered sequence of system log entries. Each entry is denoted as a system event in the format: subject,event_type,object. Your task is to perform a comprehensive analysis based on three distinct dimensions: 1.Temporal Analysis: Investigate the chronological order of events to identify sequential patterns between different events. 2.Contextual Analysis: Model the context by constructing a neighborhood graph centered on a subject or object. 3.Propagation Analysis: Track the propagation of system events from a subject or object to understand its evolutionary path.After the analysis, please assign scores to each of the three dimensions (1-5). The output must be a json format: {"temporal_score": %.2f, "contextual_score": %.2f, "propagation_score": %.2f}.
+usr lib postgresql 9 1 bin postgres,CLONE,usr lib postgresql 9 1 bin postgres
+usr lib postgresql 9 1 bin postgres,OPEN,var lib postgresql 9 1 main global pg_internal init
+usr lib postgresql 9 1 bin postgres,READ,var lib postgresql 9 1 main global pg_internal init
+usr lib postgresql 9 1 bin postgres,OPEN,var lib postgresql 9 1 main base 11955 11761
+usr lib postgresql 9 1 bin postgres,OPEN,proc 4006 oom_adj
+usr lib postgresql 9 1 bin postgres,WRITE,proc 4006 oom_adj
+usr lib postgresql 9 1 bin postgres,OPEN,proc 4237 oom_adj
+usr lib postgresql 9 1 bin postgres,WRITE,proc 4237 oom_adj
+usr lib postgresql 9 1 bin postgres,OPEN,proc 5433 oom_adj
+usr lib postgresql 9 1 bin postgres,WRITE,proc 5433 oom_adj
+usr lib postgresql 9 1 bin postgres,OPEN,proc 5503 oom_adj
+usr lib postgresql 9 1 bin postgres,WRITE,proc 5503 oom_adj
+usr lib postgresql 9 1 bin postgres,OPEN,proc 6255 oom_adj
+usr lib postgresql 9 1 bin postgres,WRITE,proc 6255 oom_adj
+usr lib postgresql 9 1 bin postgres,OPEN,proc 8050 oom_adj
+usr lib postgresql 9 1 bin postgres,WRITE,proc 8050 oom_adj
+usr lib postgresql 9 1 bin postgres,OPEN,proc 8687 oom_adj
+usr lib postgresql 9 1 bin postgres,WRITE,proc 8687 oom_adj
+
+--- 回答 ---
+{
+  "temporal_score": 4.80,
+  "contextual_score": 4.20,
+  "propagation_score": 4.60
+}

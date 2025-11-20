@@ -1,6 +1,6 @@
 import torch
 import torch.nn as nn
-
+import wandb
 from pidsmaker.config import decoder_matches_objective
 from pidsmaker.decoders import *
 from pidsmaker.encoders import *
@@ -352,8 +352,22 @@ def objective_factory(cfg, in_dim, graph_reindexer, device, objective_cfg=None):
 
         elif objective == "predict_edge_type":
             loss_fn = categorical_loss_fn_factory("cross_entropy")
-            balanced_loss = objective_cfg.predict_edge_type.balanced_loss
-
+            balanced_loss = getattr(objective_cfg.predict_edge_type, "balanced_loss", False)
+            naturalness_loss = getattr(objective_cfg.predict_edge_type, "naturalness_loss", False)
+            loss_fn_weights_type = "none" 
+            if balanced_loss and naturalness_loss:
+                raise ValueError(
+                    "predict_edge_type: only one loss type can be enabled. "
+                    "Set either balanced_loss or naturalness_loss to true."
+                )
+            elif balanced_loss:
+                loss_fn_weights_type = "balanced"
+            elif naturalness_loss:
+                loss_fn_weights_type = "naturalness"
+            else:
+                loss_fn_weights_type = "none"
+            print(f"Using Weights Method: {loss_fn_weights_type}")
+            wandb.log({f"loss_fn_weights_type": loss_fn_weights_type})
             num_edge_types = get_num_edge_type(cfg)
 
             decoder = decoder_factory(
@@ -363,8 +377,9 @@ def objective_factory(cfg, in_dim, graph_reindexer, device, objective_cfg=None):
                 EdgeTypePrediction(
                     decoder=decoder,
                     loss_fn=loss_fn,
-                    balanced_loss=balanced_loss,
+                    loss_fn_weights_type=loss_fn_weights_type,
                     edge_type_dim=num_edge_types,
+                    dataset_name=cfg.dataset.name,
                 )
             )
 
