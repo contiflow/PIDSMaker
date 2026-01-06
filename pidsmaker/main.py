@@ -43,7 +43,110 @@ from pidsmaker.preprocessing import (
 from pidsmaker.triage import (
     tracing,
 )
-from pidsmaker.utils.utils import log, remove_underscore_keys, set_seed
+from pidsmaker.utils.utils import remove_underscore_keys, set_seed, listdir_sorted
+
+import logging
+
+
+class ShortNameFormatter(logging.Formatter):
+    """Formatter that only shows the last part of the module name."""
+    def format(self, record):
+        # Temporarily store original name
+        original_name = record.name
+        # Extract only the last part of the module name (after the last dot)
+        if record.name:
+            record.name = record.name.split('.')[-1]
+        # Format the message
+        result = super().format(record)
+        # Restore original name to avoid side effects
+        record.name = original_name
+        return result
+
+
+logging.basicConfig(
+    level=logging.INFO,
+    format='[%(levelname)s]%(asctime)s:  %(message)s (%(name)s):%(lineno)d',
+    handlers=[logging.StreamHandler()]
+)
+# Apply the custom formatter to the root logger
+for handler in logging.root.handlers:
+    handler.setFormatter(ShortNameFormatter('[%(levelname)s]%(asctime)s:  %(message)s (%(name)s):%(lineno)d'))
+logger = logging.getLogger(__name__)
+
+# Optional experiment manager import
+try:
+    from pidsmaker.experiments.experiment_manager import (
+        ExperimentManager,
+        clean_config_for_storage,
+    )
+    EXPERIMENT_MANAGER_AVAILABLE = True
+except ImportError:
+    EXPERIMENT_MANAGER_AVAILABLE = False
+    logger.debug("Experiment manager not available")
+
+
+def load_previous_evaluation_results(cfg):
+    """
+    Load previous evaluation results when evaluation task is not restarted.
+    Returns the best stats based on best_model_selection configuration.
+    """
+    try:
+        in_dir = cfg.detection.evaluation._precision_recall_dir
+        test_losses_dir = os.path.join(cfg.detection.gnn_training._edge_losses_dir, "test")
+        
+        if not os.path.exists(in_dir) or not os.path.exists(test_losses_dir):
+            return None
+        
+        # Get all model epoch directories
+        sorted_files = listdir_sorted(test_losses_dir) if os.path.exists(test_losses_dir) else []
+        if not sorted_files:
+            return None
+        
+        # Initialize best metrics based on best_model_selection
+        best_model_selection = cfg.detection.evaluation.best_model_selection
+        best_metrics = {
+            "adp_score": float("-inf"),
+            "discrimination": float("-inf"),
+            "best_stats": None,
+        }
+        
+        # Iterate through all stats files to find the best one
+        for model_epoch_dir in sorted_files:
+            stats_file = os.path.join(in_dir, f"stats_{model_epoch_dir}.pth")
+            if not os.path.exists(stats_file):
+                continue
+            
+            try:
+                stats = torch.load(stats_file)
+                
+                # Use the same logic as evaluation.py to pick best epoch
+                if best_model_selection == "best_adp":
+                    condition = (stats.get("adp_score", float("-inf")) > best_metrics["adp_score"]) or (
+                        stats.get("adp_score", float("-inf")) == best_metrics["adp_score"]
+                        and stats.get("discrimination", float("-inf")) > best_metrics["discrimination"]
+                    )
+                elif best_model_selection == "best_discrimination":
+                    condition = stats.get("discrimination", float("-inf")) > best_metrics["discrimination"]
+                else:
+                    # Default to best_adp if unknown
+                    condition = (stats.get("adp_score", float("-inf")) > best_metrics["adp_score"]) or (
+                        stats.get("adp_score", float("-inf")) == best_metrics["adp_score"]
+                        and stats.get("discrimination", float("-inf")) > best_metrics["discrimination"]
+                    )
+                
+                if condition:
+                    best_metrics["adp_score"] = stats.get("adp_score", float("-inf"))
+                    best_metrics["discrimination"] = stats.get("discrimination", float("-inf"))
+                    best_metrics["best_stats"] = stats
+                    best_metrics["best_epoch"] = model_epoch_dir
+            except Exception as e:
+                logger.warning(f"Failed to load stats from {stats_file}: {e}")
+                continue
+        
+        return best_metrics["best_stats"] if best_metrics["best_stats"] else None
+    except Exception as e:
+        logger.warning(f"Failed to load previous evaluation results: {e}")
+        return None
 
 
 def get_task_to_module(cfg):
@@ -91,6 +194,29 @@ def clean_cfg_for_log(cfg):
 
 def main(cfg, project=None, exp=None, sweep_id=None, **kwargs):
     set_seed(cfg)
+    
+    # Initialize experiment manager if available
+    experiment_manager = None
+    experiment_id = None
+    if EXPERIMENT_MANAGER_AVAILABLE:
+        try:
+            # Get results directory from config or use default
+            results_dir = getattr(cfg, "_experiment_results_dir", "experiment_results")
+            experiment_manager = ExperimentManager(results_dir=results_dir)
+            
+            # Clean config for storage
+            clean_cfg = clean_config_for_storage(cfg)
+            
+            # Start experiment
+            exp_name = exp or f"{cfg.dataset.name}_{cfg._model}"
+            experiment_id = experiment_manager.start_experiment(
+                config=clean_cfg,
+                description=f"Experiment: {exp_name} | Project: {project}",
+            )
+            logger.info(f"===MAIN===> Started experiment tracking: {experiment_id}")
+        except Exception as e:
+            logger.warning(f"===MAIN===> Fail: initialize experiment manager: {e}")
+            experiment_manager = None
 
     def run_task(task: str, cfg, method=None, iteration=None):
         start = time.time()
@@ -102,33 +228,70 @@ def main(cfg, project=None, exp=None, sweep_id=None, **kwargs):
                 "subtask": cfg.experiment.uncertainty.deep_ensemble.restart_from,
                 "concat_value": str(iteration),
             }
+            logger.info(f"Subtask concat value: {subtask_concat_value}")
         else:
             subtask_concat_value = None
-
         # This updates all task paths
         should_restart = update_task_paths_to_restart(
             cfg, subtask_concat_value=subtask_concat_value
         )
-
         task_to_module = get_task_to_module(cfg)
         module = task_to_module[task]["module"]
         task_path = task_to_module[task]["task_path"]
-
+        logger.info(f"######## Task {task}")
+        logger.info(f"######## Task path: {task_path}")
+        logger.info(f"######## Should restart: {should_restart[task]}")
         if should_restart[task]:
-            return_value = module.main(cfg)
+            # Pass experiment_manager to evaluation task
+            if task == "evaluation" and experiment_manager:
+                return_value = module.main(cfg, experiment_manager=experiment_manager)
+            else:
+                return_value = module.main(cfg)
+            logger.info(f"######## Return value: {return_value}")
             set_task_to_done(task_path)
+            logger.info(f"######## Set task to done")
+        elif task == "evaluation":
+            # Load previous evaluation results if task is not restarted
+            return_value = load_previous_evaluation_results(cfg)
+            if return_value:
+                logger.info(f"######## Loaded previous evaluation results")
+                logger.info(f"######## Best evaluation stats:")
+                for k, v in return_value.items():
+                    if not isinstance(v, (wandb.Image, str)) and not k.endswith("_img") and not k.endswith("_file"):
+                        logger.info(f"  {k}: {v}")
+            else:
+                logger.info(f"######## No previous evaluation results found")
 
         return {"time": time.time() - start, "return": return_value}
 
     def run_pipeline(cfg, method=None, iteration=None):
-        tasks = get_task_to_module(cfg).keys()
+        all_tasks = get_task_to_module(cfg).keys()
+        logger.info("===MAIN===> run_pipeline")
+        # If --run_task is specified, only run that task
+        if cfg._run_task:
+            if cfg._run_task not in all_tasks:
+                raise ValueError(
+                    f"Invalid task name '{cfg._run_task}'. "
+                    f"Valid tasks are: {', '.join(all_tasks)}"
+                )
+            tasks = [cfg._run_task]
+            logger.info(f"===MAIN===> Running task: {cfg._run_task}")
+        else:
+            tasks = list(all_tasks)
+            logger.info(f"===MAIN===> Running all tasks: {tasks}")
+        
         task_results = {task: run_task(task, cfg, method, iteration) for task in tasks}
-
-        metrics = task_results["evaluation"]["return"] or {}
-        metrics = {
-            **metrics,
-            "val_score": task_results["gnn_training"]["return"],
-        }
+        logger.info(f"===MAIN===> All Tasks Completed")
+        
+        # Only try to get metrics if the relevant tasks were run
+        metrics = {}
+        if "evaluation" in task_results:
+            metrics = task_results["evaluation"]["return"] or {}
+        if "gnn_training" in task_results:
+            metrics = {
+                **metrics,
+                "val_score": task_results["gnn_training"]["return"],
+            }
 
         times = {
             f"time_{task}": round(results["time"], 2) for task, results in task_results.items()
@@ -138,20 +301,30 @@ def main(cfg, project=None, exp=None, sweep_id=None, **kwargs):
     def run_pipeline_with_experiments(cfg):
         # Standard behavior: we run the whole pipeline
         if cfg.experiment.used_method == "none":
-            log("Running pipeline in 'Standard' mode.")
+            logger.info("Running pipeline in 'Standard' mode.")
             metrics, times = run_pipeline(cfg)
             wandb.log(metrics)
             wandb.log(times)
+            
+            # Update experiment manager with final results
+            if experiment_manager and experiment_id:
+                try:
+                    experiment_manager.update_results({
+                        "final_metrics": metrics,
+                        "execution_times": times,
+                    })
+                except Exception as e:
+                    logger.warning(f"Failed to update experiment manager with final results: {e}")
 
         elif cfg.experiment.used_method == "uncertainty":
-            log("Running pipeline in 'Uncertainty' mode.")
+            logger.info("Running pipeline in 'Uncertainty' mode.")
             method_to_metrics = defaultdict(list)
             original_cfg = copy.deepcopy(cfg)
 
             uncertainty_methods = get_uncertainty_methods_to_run(cfg)
             for method in uncertainty_methods:
                 iterations = getattr(cfg.experiment.uncertainty, method).iterations
-                log(f"[@method {method}] - Started", pre_return_line=True)
+                logger.info(f"[@method {method}] - Started")
 
                 if method == "hyperparameter":
                     hyperparameters = cfg.experiment.uncertainty.hyperparameter.hyperparameters
@@ -162,13 +335,13 @@ def main(cfg, project=None, exp=None, sweep_id=None, **kwargs):
 
                     hyper_to_metrics = defaultdict(list)
                     for hyper in hyperparameters:
-                        log(
+                        logger.info(
                             f"[@hyperparameter {hyper}] - Started",
                             pre_return_line=True,
                         )
 
                         for i in range(iterations):
-                            log(f"[@iteration {i}]", pre_return_line=True)
+                            logger.info(f"[@iteration {i}]")
                             cfg = update_cfg_for_uncertainty_exp(
                                 method,
                                 i,
@@ -188,7 +361,7 @@ def main(cfg, project=None, exp=None, sweep_id=None, **kwargs):
                         wandb.run.tags = list(wandb.run.tags) + [str(new_tag)]
 
                     for i in range(iterations):
-                        log(f"[@iteration {i}]", pre_return_line=True)
+                        logger.info(f"[@iteration {i}]")
                         cfg = update_cfg_for_uncertainty_exp(
                             method,
                             i,
@@ -229,7 +402,7 @@ def main(cfg, project=None, exp=None, sweep_id=None, **kwargs):
 
     # Sweep  mode
     else:
-        log("Running pipeline in 'Tuning' mode.")
+        logger.info("Running pipeline in 'Tuning' mode.")
         sweep_config = get_tuning_sweep_cfg(cfg)
         if not sweep_id:
             sweep_config["name"] = exp
@@ -250,13 +423,29 @@ def main(cfg, project=None, exp=None, sweep_id=None, **kwargs):
         count = sweep_config["count"] if "count" in sweep_config else None
         wandb.agent(sweep_id, lambda: run_pipeline_from_sweep(cfg), count=count)
 
-    log("==" * 30)
-    log("Run finished.")
-    log("==" * 30)
+    # Finish experiment tracking
+    if experiment_manager and experiment_id:
+        try:
+            # Record final metrics and times if available
+            if "metrics" in locals() and "times" in locals():
+                experiment_manager.update_results({
+                    "final_metrics": metrics,
+                    "execution_times": times,
+                })
+            experiment_manager.finish_experiment(status="completed", experiment_id=experiment_id)
+            logger.info(f"Finished experiment tracking: {experiment_id}")
+        except Exception as e:
+            logger.warning(f"Failed to finish experiment tracking: {e}")
+    
+    logger.info("==" * 30)
+    logger.info("Run finished.")
+    logger.info("==" * 30)
 
 
 if __name__ == "__main__":
+    logger.info("===MAIN===> Starting...")
     args, unknown_args = get_runtime_required_args(return_unknown_args=True)
+    logger.info("===MAIN===> args")
 
     exp_name = (
         args.exp.replace("dataset", args.dataset)
@@ -265,34 +454,25 @@ if __name__ == "__main__":
     )
     tags = args.tags.split(",") if args.tags != "" else [args.model]
 
-    # Configure wandb settings to reduce upload overhead
-    wandb_settings = None
-    if args.wandb and args.tuning_mode == "none":
-        wandb_settings = wandb.Settings(
-            # Reduce sync frequency to speed up runs
-            _disable_stats=True,  # Disable system stats collection
-            _disable_meta=True,  # Disable metadata collection
-            sync_tensorboard=False,
-        )
-    
     wandb.init(
         mode=("online" if (args.wandb and args.tuning_mode == "none") else "disabled"),
         project=args.project,
         name=exp_name,
         tags=tags,
-        settings=wandb_settings,
     )
-
+    logger.info("===MAIN===> Wandb")
     if len(unknown_args) > 0:
         raise argparse.ArgumentTypeError(f"Unknown args {unknown_args}")
 
     cfg = get_yml_cfg(args)
+    logger.info("===MAIN===> cfg")
+    
     wandb.config.update(clean_cfg_for_log(cfg))
 
     main(cfg, project=args.project, exp=exp_name, sweep_id=args.sweep_id)
 
     wandb.finish()
-
+    logger.info("===MAIN===> DONE")
     # If it's a one-time run, we delete the files as we can't leverage them in future
     if cfg._restart_from_scratch:
         shutil.rmtree(cfg.preprocessing.build_graphs._task_path, ignore_errors=True)

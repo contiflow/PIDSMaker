@@ -28,11 +28,13 @@ from pidsmaker.utils.utils import (
     get_all_files_from_folders,
     get_node_to_path_and_type,
     listdir_sorted,
-    log,
     mean,
     percentile_90,
     std,
 )
+import logging
+
+logger = logging.getLogger(__name__)
 
 
 def classifier_evaluation(y_test, y_test_pred, scores):
@@ -40,7 +42,7 @@ def classifier_evaluation(y_test, y_test_pred, scores):
     if labels_exist:
         tn, fp, fn, tp = confusion_matrix(y_test, y_test_pred).ravel()
     else:
-        log("WARNING: Computing confusion matrix failed.")
+        logger.info("WARNING: Computing confusion matrix failed.")
         tn, fp, fn, tp = 1, 1, 1, 1  # only to not break tests
 
     eps = 1e-12
@@ -53,17 +55,17 @@ def classifier_evaluation(y_test, y_test_pred, scores):
     try:
         auc_val = roc_auc_score(y_test, scores)
     except ValueError as e:
-        log(f"WARNING: AUC calculation failed: {e}")
+        logger.info(f"WARNING: AUC calculation failed: {e}")
         auc_val = float("nan")
     try:
         ap = ap_score(y_test, scores)
     except ValueError as e:
-        log(f"WARNING: AP calculation failed: {e}")
+        logger.info(f"WARNING: AP calculation failed: {e}")
         ap = float("nan")
     try:
         balanced_acc = balanced_accuracy_score(y_test, y_test_pred)
     except ValueError as e:
-        log(f"WARNING: Balanced ACC calculation failed: {e}")
+        logger.info(f"WARNING: Balanced ACC calculation failed: {e}")
         balanced_acc = float("nan")
 
     sensitivity = tp / (tp + fn + eps)
@@ -103,23 +105,6 @@ def compute_mcc(tp, fp, tn, fn):
     return mcc
 
 
-def get_threshold(val_tw_path, threshold_method: str):
-    threshold_method = threshold_method.strip()
-    if threshold_method == "max_val_loss":
-        return calculate_threshold(val_tw_path, threshold_method)["max"]
-    elif threshold_method == "mean_val_loss":
-        return calculate_threshold(val_tw_path, threshold_method)["mean"]
-    elif threshold_method == "threatrace":
-        return 1.5
-    elif threshold_method == "flash":
-        return 0.53
-    elif threshold_method == "nodlink":
-        return calculate_threshold(val_tw_path, threshold_method)["percentile_90"]
-    elif threshold_method == "magic":
-        return calculate_threshold(val_tw_path, threshold_method)["mean"]
-    raise ValueError(f"Invalid threshold method `{threshold_method}`")
-
-
 def reduce_losses_to_score(losses: list[float], threshold_method: str):
     threshold_method = threshold_method.strip()
     if threshold_method == "mean_val_loss":
@@ -135,8 +120,24 @@ def reduce_losses_to_score(losses: list[float], threshold_method: str):
 
 
 def calculate_threshold(val_tw_dir, threshold_method):
+    """
+    Calculate threshold based on the specified method.
+    Only computes the necessary statistics based on threshold_method.
+    """
+    threshold_method = threshold_method.strip()
+    
+    # Handle fixed threshold methods that don't require data loading
+    if threshold_method == "threatrace":
+        thr = 1.5
+        logger.info(f"Threshold (threatrace): {thr:.3f} (fixed value)")
+        return thr
+    elif threshold_method == "flash":
+        thr = 0.53
+        logger.info(f"Threshold (flash): {thr:.3f} (fixed value)")
+        return thr
+    
+    # Load data for methods that require computation
     filelist = listdir_sorted(val_tw_dir)
-
     loss_list = []
     for file in sorted(filelist):
         f = os.path.join(val_tw_dir, file)
@@ -145,16 +146,31 @@ def calculate_threshold(val_tw_dir, threshold_method):
             loss_list.extend(df["magic_score"].values())
         else:
             loss_list.extend(df["loss"].values())
-
-    thr = {
-        "max": max(loss_list),
-        "mean": mean(loss_list),
-        "percentile_90": percentile_90(loss_list),
-    }
-    log(
-        f"Thresholds: MEAN={thr['mean']:.3f}, STD={std(loss_list):.3f}, MAX={thr['max']:.3f}, 90 Percentile={thr['percentile_90']:.3f}"
-    )
-
+    
+    # Calculate only the required threshold based on method
+    if threshold_method == "max_val_loss":
+        thr = max(loss_list)
+        logger.info(
+            f"Threshold (MAX): {thr:.3f} computed on {len(loss_list)} loss values"
+        )
+    elif threshold_method == "mean_val_loss":
+        thr = mean(loss_list)
+        logger.info(
+            f"Threshold (MEAN): {thr:.3f}, STD={std(loss_list):.3f} computed on {len(loss_list)} loss values"
+        )
+    elif threshold_method == "nodlink":
+        thr = percentile_90(loss_list)
+        logger.info(
+            f"Threshold (90th Percentile): {thr:.3f} computed on {len(loss_list)} loss values"
+        )
+    elif threshold_method == "magic":
+        thr = mean(loss_list)
+        logger.info(
+            f"Threshold (MEAN for magic): {thr:.3f}, STD={std(loss_list):.3f} computed on {len(loss_list)} magic_score values"
+        )
+    else:
+        raise ValueError(f"Invalid threshold method `{threshold_method}`")
+    
     return thr
 
 
@@ -1035,27 +1051,12 @@ def get_detected_tps_node_level(scores, nodes, node2attack, y_truth, cfg):
 
 
 def get_ground_truth_nids(cfg):
-    # ground_truth_nids, ground_truth_paths = [], {}
-    # for file in cfg.dataset.ground_truth_relative_path:
-    #     with open(os.path.join(cfg._ground_truth_dir, file), 'r') as f:
-    #         reader = csv.reader(f)
-    #         for row in reader:
-    #             node_uuid, node_labels, node_id = row[0], row[1], row[2]
-    #             ground_truth_nids.append(int(node_id))
-    #             ground_truth_paths[int(node_id)] = node_labels
-    ground_truth_nids, ground_truth_paths, uuid_to_node_id = labelling.get_ground_truth(cfg)
-    return set(ground_truth_nids), ground_truth_paths
+    ground_truth_nids, ground_truth_paths, _ = labelling.get_ground_truth(cfg)
+    return ground_truth_nids, ground_truth_paths
 
 
 def get_ground_truth_uuid_to_node_id(cfg):
-    # uuid_to_node_id = {}
-    # for file in cfg.dataset.ground_truth_relative_path:
-    #     with open(os.path.join(cfg._ground_truth_dir, file), 'r') as f:
-    #         reader = csv.reader(f)
-    #         for row in reader:
-    #             node_uuid, node_labels, node_id = row[0], row[1], row[2]
-    #             uuid_to_node_id[node_uuid] = node_id
-    ground_truth_nids, ground_truth_paths, uuid_to_node_id = labelling.get_ground_truth(cfg)
+    _, _, uuid_to_node_id = labelling.get_ground_truth(cfg)
     return uuid_to_node_id
 
 
@@ -1067,7 +1068,7 @@ def compute_tw_labels(cfg):
     out_file = os.path.join(out_path, "tw_to_malicious_nodes.pkl")
     uuid_to_node_id = get_ground_truth_uuid_to_node_id(cfg)
 
-    log("Computing time-window labels...")
+    logger.info("Computing time-window labels...")
     os.makedirs(out_path, exist_ok=True)
 
     t_to_node = labelling.get_t2malicious_node(cfg)
@@ -1091,7 +1092,7 @@ def compute_tw_labels(cfg):
                     tw_to_malicious_nodes[i].append(node_id)
                 num_found_event_labels += 1
 
-    log(f"Found {num_found_event_labels}/{len(t_to_node)} edge labels.")
+    logger.info(f"Found {num_found_event_labels}/{len(t_to_node)} edge labels.")
     torch.save(tw_to_malicious_nodes, out_file)
 
     # Used to retrieve node ID from node raw UUID
@@ -1103,7 +1104,7 @@ def compute_tw_labels(cfg):
     for tw, nodes in tw_to_malicious_nodes.items():
         unique_nodes, counts = np.unique(nodes, return_counts=True)
         node_to_count = {node: count for node, count in zip(unique_nodes, counts)}
-        log(f"TW {tw} -> {len(unique_nodes)} malicious nodes + {len(nodes)} malicious edges")
+        logger.info(f"TW {tw} -> {len(unique_nodes)} malicious nodes + {len(nodes)} malicious edges")
 
         node_to_count = {
             uuid_to_node_id[node_id]: count for node_id, count in node_to_count.items()

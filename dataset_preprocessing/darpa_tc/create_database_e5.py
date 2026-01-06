@@ -5,7 +5,10 @@ from tqdm import tqdm
 
 from pidsmaker.config import get_runtime_required_args, get_yml_cfg
 from pidsmaker.utils.dataset_utils import edge_reversed, exclude_edge_type
-from pidsmaker.utils.utils import init_database_connection, log, stringtomd5
+from pidsmaker.utils.utils import init_database_connection, stringtomd5
+import logging
+
+logger = logging.getLogger(__name__)
 
 from . import filelist
 
@@ -262,25 +265,25 @@ if __name__ == "__main__":
 
     index_id = 0
 
-    log("Processing netflow data")
+    logger.info("Processing netflow data")
     index_id, net_uuid2hash = store_netflow(
         file_path=raw_dir, cur=cur, connect=connect, index_id=index_id, filelist=filelist
     )
 
-    log("Processing subject data")
+    logger.info("Processing subject data")
     index_id, subject_uuid2hash = store_subject(
         file_path=raw_dir, cur=cur, connect=connect, index_id=index_id, filelist=filelist
     )
 
-    log("Processing file data")
+    logger.info("Processing file data")
     index_id, file_uuid2hash = store_file(
         file_path=raw_dir, cur=cur, connect=connect, index_id=index_id, filelist=filelist
     )
 
-    log("Extracting the node list")
+    logger.info("Extracting the node list")
     nodeid2msg = create_node_list(cur=cur)
 
-    log("Processing the events")
+    logger.info("Processing the events")
     store_event(
         file_path=raw_dir,
         cur=cur,

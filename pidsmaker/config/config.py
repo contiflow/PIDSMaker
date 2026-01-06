@@ -24,6 +24,7 @@ DATASET_DEFAULT_CONFIG = {
                 "2019-05-15 15:08:00",
             ],
         ],
+
     },
     "THEIA_E3": {
         "raw_dir": "",
@@ -63,6 +64,7 @@ DATASET_DEFAULT_CONFIG = {
                 "2018-04-10 15:00:00",
             ],
         ],
+        "scale_factor": 1.0,  # Scale factor for naturalness weights in edge type prediction
     },
     "CADETS_E5": {
         "raw_dir": "",
@@ -122,6 +124,7 @@ DATASET_DEFAULT_CONFIG = {
             ["E3-CADETS/node_Nginx_Backdoor_12.csv", "2018-04-12 13:59:00", "2018-04-12 14:39:00"],
             ["E3-CADETS/node_Nginx_Backdoor_13.csv", "2018-04-13 09:03:00", "2018-04-13 09:16:00"],
         ],
+        "scale_factor": 0.4,  # Scale factor for naturalness weights in edge type prediction
     },
     "CLEARSCOPE_E5": {
         "raw_dir": "",
@@ -192,6 +195,7 @@ DATASET_DEFAULT_CONFIG = {
             ],
             # ["E3-CLEARSCOPE/node_clearscope_e3_firefox_0412.csv", '2018-04-12 15:18:00', '2018-04-12 15:25:00'],
         ],
+        "scale_factor": 0.3,  # Scale factor for naturalness weights in edge type prediction
     },
     "optc_h201": {
         "raw_dir": "",
@@ -442,7 +446,11 @@ OBJECTIVES_CFG = {
         **DECODERS_CFG,
         "balanced_loss": Arg(bool),
         "naturalness_loss": Arg(bool),
+        "random_loss": Arg(bool),
         "use_triplet_types": Arg(bool),
+        "scale_factor": Arg(
+            float, desc="Scale factor for naturalness weights. If not specified, uses dataset default scale_factor."
+        ),
     },
     "predict_node_type": {
         "decoder": Arg(
@@ -560,6 +568,22 @@ TASK_ARGS = {
                 bool,
                 desc="Enable LLM-based edge augmentation for graphs.",
             ),
+            "enable_rcaid": Arg(
+                bool,
+                desc="Enable RCAID-based edge augmentation for graphs.",
+            ),
+            "use_unit_merge_augmentation": Arg(
+                bool,
+                desc="Enable unit merge augmentation to merge nodes connected by self-loop EVENT_UNIT edges.",
+            ),
+            "enable_plug1": Arg(
+                bool,
+                desc="Enable plug1 mode which uses plugged database versions (e.g., theia_e3_plugged instead of theia_e3).",
+            ),
+            "enable_plug1_pruned": Arg( 
+                bool, 
+                desc="Enable plug1 pruned mode which uses plugged database versions (e.g., theia_e3_plugin1_cut instead of theia_e3_plugged).",
+            ), 
             "edge_augmentation": {
                 "llm_api_url": Arg(
                     str,
@@ -810,17 +834,14 @@ TASK_ARGS = {
             "wandb": {
                 "upload_images": Arg(
                     bool,
-                    default=True,
                     desc="Whether to upload evaluation images (scores, ADP, discrimination curves) to wandb. Disable to speed up runs.",
                 ),
                 "upload_images_only_best": Arg(
                     bool,
-                    default=False,
                     desc="If True, only upload images for the best epoch. Requires upload_images=True.",
                 ),
                 "upload_key_metrics_only": Arg(
                     bool,
-                    default=False,
                     desc="If True, only upload key metrics (adp_score, discrimination, precision, recall, fscore) instead of all stats. Speeds up wandb sync.",
                 ),
             },
@@ -846,6 +867,13 @@ TASK_ARGS = {
                     str,
                     vals=OR(THRESHOLD_METHODS),
                     desc="Time-window detection. The code is broken and needs work to be updated.",
+                ),
+                "use_dst_node_loss": Arg(
+                    bool,
+                    desc="Whether to consider the loss of destination nodes when computing the time-window scores.",
+                ),
+                "use_kmeans": Arg(
+                    bool, desc="Whether to cluster nodes after thresholding as done in Orthrus"
                 ),
             },
             "node_tw_evaluation": {

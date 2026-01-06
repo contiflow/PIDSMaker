@@ -7,7 +7,10 @@ import matplotlib.pyplot as plt
 import networkx as nx
 import numpy as np
 
-from pidsmaker.utils.utils import get_node_to_path_and_type, log, log_tqdm
+from pidsmaker.utils.utils import get_node_to_path_and_type, log_tqdm
+import logging
+
+logger = logging.getLogger(__name__)
 
 
 class DEPIMPACT:
@@ -531,4 +534,4 @@ def visualize_dependency_graph(dependency_graph, ground_truth_nids, poi, tw, out
     plt.savefig(svg)
     plt.close(fig)
 
-    log(f"Figure saved to {svg}")
+    logger.info(f"Figure saved to {svg}")

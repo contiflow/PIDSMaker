@@ -11,7 +11,10 @@ import numpy as np
 import torch
 from gensim.models import Word2Vec
 
-from pidsmaker.utils.utils import log, log_start
+from pidsmaker.utils.utils import log_start
+import logging
+
+logger = logging.getLogger(__name__)
 
 FLOAT = np.float32
 INT = np.uint64
@@ -326,7 +329,7 @@ def process_documents(func):
             reader.read_document(document)
 
         reader.reduce()
-        log("Finished Processing Corpus. Targets Covered: {}".format(reader.target_coverage()))
+        logger.info("Finished Processing Corpus. Targets Covered: {}".format(reader.target_coverage()))
         return reader.vector_array, reader.count_array
 
     return wrapper
@@ -449,27 +452,27 @@ def feat_training_for_one_split(
 
     log_dir = out_dir
 
-    log(
+    logger.info(
         "=== PARAMETER SUMMARY ----------------------------------------------------------------------"
     )
-    log("Training data: {}".format(dataset))
-    log("Total number of epochs: {}".format(epochs))
+    logger.info("Training data: {}".format(dataset))
+    logger.info("Total number of epochs: {}".format(epochs))
     if model_input is None:
-        log("Node vector dimensionality: {}".format(emb_dim))
+        logger.info("Node vector dimensionality: {}".format(emb_dim))
         # adjust alacarte context window size for segmentation
-        log("word2vec context window size: {}".format(window_size))
-        log("Minimal count threshold: {}".format(min_count))
-        log("Training algorithm: {}".format("CBOW" if not use_skip_gram else "Skip-Gram"))
-        log("Number of working threads: {}".format(num_workers))
+        logger.info("word2vec context window size: {}".format(window_size))
+        logger.info("Minimal count threshold: {}".format(min_count))
+        logger.info("Training algorithm: {}".format("CBOW" if not use_skip_gram else "Skip-Gram"))
+        logger.info("Number of working threads: {}".format(num_workers))
     else:
-        log("Other parameters follow the input model from: {}".format(model_input))
+        logger.info("Other parameters follow the input model from: {}".format(model_input))
         if add_paths:
-            log("Current training data is additional training data: {}".format(add_paths))
-    log("Context information for OOV embedding learning is in directory: {}".format(corpus_dir))
+            logger.info("Current training data is additional training data: {}".format(add_paths))
+    logger.info("Context information for OOV embedding learning is in directory: {}".format(corpus_dir))
     # adjust A La Carte context window size for segmentation
-    log("A La Carte context window size: {}".format(window_size))
-    log("Model is used to fulfill adjacency lists in directory: {}".format(adjacency_dir))
-    log(
+    logger.info("A La Carte context window size: {}".format(window_size))
+    logger.info("Model is used to fulfill adjacency lists in directory: {}".format(adjacency_dir))
+    logger.info(
         "=== ----------------------------------------------------------------------------------------"
     )
 
@@ -479,7 +482,7 @@ def feat_training_for_one_split(
     if model_input is None or add_paths:
         paths = load_data(dataset)
         if verbose:
-            log("{} paths loaded".format(len(paths)))
+            logger.info("{} paths loaded".format(len(paths)))
 
     # ===-----------------------------------------------------------------------===
     # Training using Word2Vec if needed
@@ -509,16 +512,16 @@ def feat_training_for_one_split(
                 compute_loss=compute_loss,
             )
     else:
-        log("Loading existing model from: {}".format(model_input))
+        logger.info("Loading existing model from: {}".format(model_input))
         model = Word2Vec.load(model_input)
         if add_paths:
-            log("Resuming training using additional data")
+            logger.info("Resuming training using additional data")
             model.train(paths, epochs=epochs, compute_loss=compute_loss)
 
     # Note: currently word2vec outputs normalized vectors (and replaces the original un-normalized ones)
     model.init_sims(replace=True)
     wv = model.wv
-    log("Trained embedding vectors have shape: {}".format(wv.vectors.shape))
+    logger.info("Trained embedding vectors have shape: {}".format(wv.vectors.shape))
 
     # ===-----------------------------------------------------------------------===
     # Saving models
@@ -526,14 +529,14 @@ def feat_training_for_one_split(
     # Save the model, which supports later online training (e.g., add addition training paths)
     if model_input is None or add_paths:
         out_path = os.path.join(log_dir, "model.bin")
-        log("Saving the model at: {}".format(out_path))
+        logger.info("Saving the model at: {}".format(out_path))
         model.save(out_path)
 
     # ===-----------------------------------------------------------------------===
     # Using trained embeddings to train A La Carte model and save the model
     # or use an existing A La Carte matrix model
     # ===-----------------------------------------------------------------------===
-    log("Loading w2v embeddings as source embeddings to A La Carte model")
+    logger.info("Loading w2v embeddings as source embeddings to A La Carte model")
     w2v = OrderedDict(load_vectors(wv))
 
     if matrix_input is not None:
@@ -545,22 +548,22 @@ def feat_training_for_one_split(
         M = M.reshape(d, d)
     else:
         matrix_file = os.path.join(log_dir, "matrix.bin")
-        log("Learning induction matrix and saving to {}".format(matrix_file))
+        logger.info("Learning induction matrix and saving to {}".format(matrix_file))
         targets = w2v.keys()
         M = None
 
         alc = ALaCarteReader(w2v, targets, wnd=window_size, checkpoint=None, comm=None)
 
-        log("Building A La Carte context vectors")
+        logger.info("Building A La Carte context vectors")
         if corpus:
             context_vectors = FLOAT(0.0)
             target_counts = INT(0)
-            log("Source corpus: {}".format(corpus))
+            logger.info("Source corpus: {}".format(corpus))
             context_vectors, target_counts = corpus_documents(
                 corpus, alc, verbose=verbose, comm=None, english=None, lower=None
             )
         else:
-            log("At least one corpus file is required by A La Carte model to learn")
+            logger.info("At least one corpus file is required by A La Carte model to learn")
             exit(1)
 
         nz = target_counts > 0
@@ -569,22 +572,22 @@ def feat_training_for_one_split(
         from sklearn.linear_model import LinearRegression as LR
         from sklearn.preprocessing import normalize
 
-        log("Learning induction matrix")
+        logger.info("Learning induction matrix")
         X = np.true_divide(context_vectors[nz], target_counts[nz, None], dtype=FLOAT)
         Y = np.vstack([vector for vector, count in zip(w2v.values(), target_counts) if count])
         M = LR(fit_intercept=False).fit(X, Y).coef_.astype(FLOAT)
-        log(
+        logger.info(
             "Finished learning transform; Average cosine similarity: {}".format(
                 np.mean(np.sum(normalize(X.dot(M.T)) * normalize(Y), axis=1))
             )
         )
 
-        log("Saving induction transform to {}".format(matrix_file))
+        logger.info("Saving induction transform to {}".format(matrix_file))
         dump_vectors(zip(targets, target_counts), log_dir + "/source_vocab_counts.txt")
         context_vectors.tofile(log_dir + "/source_context_vectors.bin")
         M.tofile(matrix_file)
 
-    log("Loading adjacency lists from: {}".format(adjacency_dir))
+    logger.info("Loading adjacency lists from: {}".format(adjacency_dir))
 
     # if split in {'train', 'val'}:
     if True:
@@ -600,26 +603,26 @@ def feat_training_for_one_split(
 
         for filename in sorted(os.listdir(adjacency_dir)):
             if filename:
-                log("Loading adjacency list: {}".format(filename))
+                logger.info("Loading adjacency list: {}".format(filename))
                 input_path = os.path.join(adjacency_dir, filename)
 
                 # Going through the input data to find all the targets
-                log("Loading targets from: {}".format(input_path))
+                logger.info("Loading targets from: {}".format(input_path))
                 targets = obtain_targets_from_file(input_path, w2v)
-                log("A total number of {} targets identified".format(len(targets)))
+                logger.info("A total number of {} targets identified".format(len(targets)))
                 # target_dict now holds all unknown OOV embeddings
                 # TODO: we also manually add the new embeddings into the word2vec keyed vectors (see wv.add method)
                 target_dict = {}
                 if not len(targets):
-                    log("No uncovered targets found")
+                    logger.info("No uncovered targets found")
                 else:
                     # reloading ALC reader for new targets
                     alc = ALaCarteReader(w2v, targets, wnd=window_size, checkpoint=None, comm=None)
-                    log("Rebuilding A La Carte context vectors for {}".format(filename))
+                    logger.info("Rebuilding A La Carte context vectors for {}".format(filename))
                     corpus_file = os.path.join(adjacency_dir, filename)
                     test_context_vectors = FLOAT(0.0)
                     test_target_counts = INT(0)
-                    log("Source corpus for {}: {}".format(filename, corpus_file))
+                    logger.info("Source corpus for {}: {}".format(filename, corpus_file))
                     test_context_vectors, test_target_counts = corpus_documents(
                         corpus_file, alc, verbose=verbose, comm=None, english=None, lower=None
                     )
@@ -638,7 +641,7 @@ def feat_training_for_one_split(
                     target_vecs = test_context_vectors.dot(M.T)
                     for gram, vector in zip(targets, target_vecs):
                         if np.count_nonzero(vector) == 0:
-                            log("[!]Zero-vector target: {}".format(gram))
+                            logger.info("[!]Zero-vector target: {}".format(gram))
                             # assert (np.count_nonzero(vector) > 0), "zero-vector target could result in NaN"
                         else:
                             vector = vector / np.linalg.norm(vector)
@@ -674,7 +677,7 @@ def feat_training_for_one_split(
                             )
                         )
                     else:
-                        log(f"Unknown node name for source node {srcid}: {src_name}")
+                        logger.info(f"Unknown node name for source node {srcid}: {src_name}")
 
                     if srcid not in indexid2vec:
                         indexid2vec[srcid] = src_feature
@@ -695,7 +698,7 @@ def feat_training_for_one_split(
                             )
                         )
                     else:
-                        log(f"Unknown node name for destination node {dstid}: {dst_name}")
+                        logger.info(f"Unknown node name for destination node {dstid}: {dst_name}")
 
                     if dstid not in indexid2vec:
                         indexid2vec[dstid] = dst_feature
@@ -716,7 +719,7 @@ def feat_training_for_one_split(
                             )
                         )
                     else:
-                        log("Unknown edge name: {}".format(edge_name))
+                        logger.info("Unknown edge name: {}".format(edge_name))
 
                     if edge_name not in edgelabel2vec:
                         edgelabel2vec[edge_name] = edge_feature
@@ -730,17 +733,17 @@ def feat_training_for_one_split(
     # Saving embeddings (for reuse or checking embedding quality)
     # ===-----------------------------------------------------------------------===
     embed_file_name = "model.wv"
-    log("Saving the embeddings at: {}".format(log_dir + "/" + embed_file_name))
+    logger.info("Saving the embeddings at: {}".format(log_dir + "/" + embed_file_name))
     torch.save(wv, log_dir + "/" + embed_file_name)
     # ===-----------------------------------------------------------------------===
     # Output some stats and results
     # ===-----------------------------------------------------------------------===
-    log(
+    logger.info(
         "=== RESULTS REPORT -------------------------------------------------------------------------"
     )
     w2v_loss = model.get_latest_training_loss()
-    log("alacarte Training loss: {}".format(w2v_loss))
-    log(
+    logger.info("alacarte Training loss: {}".format(w2v_loss))
+    logger.info(
         "=== ----------------------------------------------------------------------------------------"
     )
 

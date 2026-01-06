@@ -194,3 +194,18 @@ nltk_data
 plugin/random-seq/*.jsonl 
 
 
+plug2results/
+plugin1edges/
+rcaidedges/
+runs/
+scripts/exps*/
+scripts/*.logs 
+scripts/nohup.out
+
+experiment_results/
+
+utils-docs/
+utils-scripts/
+
+streamlit_app.py
+STREAMLIT_README.md

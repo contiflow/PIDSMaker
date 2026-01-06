@@ -1,7 +1,9 @@
 import torch
 import torch.nn as nn
 
-from pidsmaker.utils.utils import log
+import logging
+
+logger = logging.getLogger(__name__)
 
 
 class ValidationWrapper(nn.Module):
@@ -25,8 +27,8 @@ class ValidationWrapper(nn.Module):
             self.ys = torch.tensor(self.ys)
             malicious_mean = self.losses[self.ys == 1].mean()
             benign_mean = self.losses[self.ys == 0].mean()
-            log(f"=> Total mean score of fake malicious edges: {malicious_mean:.4f}")
-            log(f"=> Total mean score of benign malicious edges: {benign_mean:.4f}")
+            logger.info(f"=> Total mean score of fake malicious edges: {malicious_mean:.4f}")
+            logger.info(f"=> Total mean score of benign malicious edges: {benign_mean:.4f}")
             # ap = ap_score(self.ys, self.losses)
             score = malicious_mean - benign_mean
         else:

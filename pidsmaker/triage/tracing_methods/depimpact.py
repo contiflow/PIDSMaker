@@ -6,7 +6,9 @@ import time
 import torch
 
 import pidsmaker.utils.labelling as labelling
-from pidsmaker.utils.utils import log
+import logging
+
+logger = logging.getLogger(__name__)
 
 from .depimpact_utils import DEPIMPACT, log_with_pid, visualize_dependency_graph
 
@@ -43,7 +45,7 @@ def split_list(lst, n):
 
 def worker_func(task_list, worker_num):
     pid = os.getpid()
-    log(f"Start worker {str(worker_num)} with pid {pid}")
+    logger.info(f"Start worker {str(worker_num)} with pid {pid}")
 
     result = []
 
@@ -74,7 +76,7 @@ def worker_func(task_list, worker_num):
 
         result.append((tw, graph_dir, subgraph_nodes, poi, time_taken))
 
-    log(f"Finish worker {str(worker_num)} with pid {pid}")
+    logger.info(f"Finish worker {str(worker_num)} with pid {pid}")
 
     return result
 
@@ -90,7 +92,7 @@ def run(tasks, workers):
     with multiprocessing.Pool(processes=workers) as pool:
         results = pool.starmap(worker_func, arg_list)
 
-    log("Finish tracing work")
+    logger.info("Finish tracing work")
     all_results = []
     for result in results:
         all_results.extend(result)
@@ -119,8 +121,8 @@ def main(evaluation_results, tw_to_timestr, cfg):
 
     all_results = run(tasks, workers)
 
-    log("==" * 20)
-    log("Results of each poi tracing")
+    logger.info("==" * 20)
+    logger.info("Results of each poi tracing")
     tw_to_info = {}
     detailed_info = []
     for result in all_results:
@@ -133,14 +135,14 @@ def main(evaluation_results, tw_to_timestr, cfg):
         )
 
         # check tracing result of each poi
-        log("--" * 20)
+        logger.info("--" * 20)
         if int(poi) in ground_truth_nids:
-            log(f"POI {str(poi)} in time window {str(tw)} is a TP POI")
+            logger.info(f"POI {str(poi)} in time window {str(tw)} is a TP POI")
             tp_or_fp = "TP"
         else:
-            log(f"POI {str(poi)} in time window {str(tw)} is a FP POI")
+            logger.info(f"POI {str(poi)} in time window {str(tw)} is a FP POI")
             tp_or_fp = "FP"
-        log(f"Tracing poi {str(poi)} in time window {str(tw)} leads to:")
+        logger.info(f"Tracing poi {str(poi)} in time window {str(tw)} leads to:")
         tps = 0
         fps = 0
         for n in list(subgraph_nodes):
@@ -150,16 +152,16 @@ def main(evaluation_results, tw_to_timestr, cfg):
                 fps += 1
         time_taken_str = f"{time_taken:.2f}"
         detailed_info.append((int(poi), tw, tp_or_fp, tps, fps, time_taken_str))
-        log(f"TPS: {tps}, FPS: {fps}")
-        log(f"{time_taken:.2f} seconds is taken")
-        log("--" * 20)
+        logger.info(f"TPS: {tps}, FPS: {fps}")
+        logger.info(f"{time_taken:.2f} seconds is taken")
+        logger.info("--" * 20)
 
         if int(tw) not in tw_to_info:
             tw_to_info[int(tw)] = {}
             tw_to_info[int(tw)]["graph_dir"] = graph_dir
             tw_to_info[int(tw)]["subgraph_nodes"] = set()
         tw_to_info[int(tw)]["subgraph_nodes"] |= set(subgraph_nodes)
-    log("==" * 20)
+    logger.info("==" * 20)
 
     out_dir = cfg.triage.tracing._tracing_graph_dir
     os.makedirs(out_dir, exist_ok=True)
@@ -180,7 +182,7 @@ def main(evaluation_results, tw_to_timestr, cfg):
         all_traced_nodes |= set(subgraph.nodes())
 
         if cfg.triage.tracing.depimpact.visualize:
-            log(f"Visualize graph for tw {str(tw)}")
+            logger.info(f"Visualize graph for tw {str(tw)}")
             visualize_dependency_graph(
                 dependency_graph=subgraph,
                 ground_truth_nids=ground_truth_nids,

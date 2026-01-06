@@ -6,7 +6,10 @@ from pidsmaker.featurization.featurization_utils import (
     get_corpus,
     get_corpus_using_neighbors_features,
 )
-from pidsmaker.utils.utils import log, log_start
+from pidsmaker.utils.utils import log_start
+import logging
+
+logger = logging.getLogger(__name__)
 
 
 def doc2vec(
@@ -24,10 +27,10 @@ def doc2vec(
     )
     model.build_vocab(tagged_data)
 
-    log("Training Doc2vec...")
+    logger.info("Training Doc2vec...")
     model.train(tagged_data, total_examples=model.corpus_count, epochs=epochs, compute_loss=True)
 
-    log(f"Saving Doc2Vec model to {model_save_path}")
+    logger.info(f"Saving Doc2Vec model to {model_save_path}")
     os.makedirs(model_save_path, exist_ok=True)
     model.save(os.path.join(model_save_path, "doc2vec_model.model"))
     return model
@@ -49,7 +52,7 @@ def main(cfg):
     emb_dim = cfg.featurization.feat_training.emb_dim
     alpha = cfg.featurization.feat_training.doc2vec.alpha
 
-    log("Start building and training Doc2Vec model...")
+    logger.info("Start building and training Doc2Vec model...")
     doc2vec(
         tagged_data=tagged_data,
         model_save_path=model_save_path,

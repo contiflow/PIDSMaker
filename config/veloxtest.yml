@@ -1,0 +1,15 @@
+# Simply the same config as orthrus_non_snooped + encoder set to none
+
+_include_yml: orthrus_non_snooped
+
+detection:
+  graph_preprocessing:
+    intra_graph_batching:
+      used_methods: edges
+  gnn_training:
+    lr: 0.0001
+    num_epochs: 1
+    encoder:
+      used_methods: none # uses only a linear layer
+      x_is_tuple: True
+

@@ -3,7 +3,10 @@ from collections import defaultdict
 
 import networkx as nx
 
-from pidsmaker.utils.utils import log, log_tqdm
+from pidsmaker.utils.utils import log_tqdm
+import logging
+
+logger = logging.getLogger(__name__)
 
 
 def get_mean_time_delta(snapshot):
@@ -86,10 +89,10 @@ def main(train_graphs, val_graphs, cfg):
     )
 
     selected_processes_paths = {n: combined_graph.nodes[n]["label"] for n in selected_processes}
-    log("Selected processes for synthetic attacks:")
+    logger.info("Selected processes for synthetic attacks:")
     for k, v in selected_processes_paths.items():
-        log(f"{k}: {v}")
-    log("")
+        logger.info(f"{k}: {v}")
+    logger.info("")
 
     # Get all files in the dataset
     all_files = {
@@ -184,15 +187,15 @@ def main(train_graphs, val_graphs, cfg):
                     break
 
         for split, items in split2paths.items():
-            log(f"Split: {split}", pre_return_line=True)
+            logger.info(f"Split: {split}", pre_return_line=True)
             for snapshot, l in items.items():
-                log(f"  Snapshot {snapshot}:")
+                logger.info(f"  Snapshot {snapshot}:")
                 for event in l:
-                    log(f"    {event}")
+                    logger.info(f"    {event}")
 
-    log(
+    logger.info(
         f"Successfully added {tot_edges} synthetic edges in {len(tot_snapshots)}/{len(train_graphs) + len(val_graphs)} snapshots."
     )
-    log(f"Snapshots: {','.join(list(map(str, tot_snapshots)))}")
+    logger.info(f"Snapshots: {','.join(list(map(str, tot_snapshots)))}")
 
     return [*train_graphs, *val_graphs]

@@ -6,7 +6,10 @@ from tqdm import tqdm
 
 from pidsmaker.config import get_runtime_required_args, get_yml_cfg
 from pidsmaker.utils.dataset_utils import edge_reversed, exclude_edge_type
-from pidsmaker.utils.utils import init_database_connection, log
+from pidsmaker.utils.utils import init_database_connection
+import logging
+
+logger = logging.getLogger(__name__)
 
 from . import filelist
 
@@ -68,7 +71,7 @@ def store_netflow(file_path, cur, connect, index_id, filelist):
     ex.execute_values(cur, sql, datalist, page_size=10000)
     connect.commit()
 
-    log(f"Netflow: successful_num = {successful_num}, failed_num = {failed_num}")
+    logger.info(f"Netflow: successful_num = {successful_num}, failed_num = {failed_num}")
 
     return index_id, net_uuid2hash
 
@@ -116,7 +119,7 @@ def store_subject(file_path, cur, connect, index_id, filelist):
     ex.execute_values(cur, sql, datalist, page_size=10000)
     connect.commit()
 
-    log(f"Subject: success_count = {success_count}, fail_count = {fail_count}")
+    logger.info(f"Subject: success_count = {success_count}, fail_count = {fail_count}")
 
     return index_id, subject_uuid2hash
 
@@ -152,7 +155,7 @@ def store_file(file_path, cur, connect, index_id, filelist):
     ex.execute_values(cur, sql, datalist, page_size=10000)
     connect.commit()
 
-    log(f"File: success_count = {success_count}, fail_count = {fail_count}")
+    logger.info(f"File: success_count = {success_count}, fail_count = {fail_count}")
 
     return index_id, file_uuid2hash
 
@@ -286,25 +289,25 @@ if __name__ == "__main__":
 
     index_id = 0
 
-    log("Processing netflow data")
+    logger.info("Processing netflow data")
     index_id, net_uuid2hash = store_netflow(
         file_path=raw_dir, cur=cur, connect=connect, index_id=index_id, filelist=filelist
     )
 
-    log("Processing subject data")
+    logger.info("Processing subject data")
     index_id, subject_uuid2hash = store_subject(
         file_path=raw_dir, cur=cur, connect=connect, index_id=index_id, filelist=filelist
     )
 
-    log("Processing file data")
+    logger.info("Processing file data")
     index_id, file_uuid2hash = store_file(
         file_path=raw_dir, cur=cur, connect=connect, index_id=index_id, filelist=filelist
     )
 
-    log("Extracting the node list")
+    logger.info("Extracting the node list")
     nodeid2msg = create_node_list(cur=cur)
 
-    log("Processing the events")
+    logger.info("Processing the events")
     store_event(
         file_path=raw_dir,
         cur=cur,

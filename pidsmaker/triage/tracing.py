@@ -8,7 +8,10 @@ from pidsmaker.detection.evaluation_methods.evaluation_utils import classifier_e
 from pidsmaker.triage.tracing_methods import (
     depimpact,
 )
-from pidsmaker.utils.utils import listdir_sorted, log
+from pidsmaker.utils.utils import listdir_sorted
+import logging
+
+logger = logging.getLogger(__name__)
 
 
 def get_new_stats(tw_to_info, evaluation_results, cfg):
@@ -115,19 +118,19 @@ def main(cfg):
         tw_to_info, all_traced_nodes = depimpact.main(results, tw_to_time, cfg)
         new_stats = get_new_stats(tw_to_info=tw_to_info, evaluation_results=results, cfg=cfg)
 
-        log(f"Best model epoch is {best_model_epoch}")
-        log("==" * 20)
-        log("Before triage:")
+        logger.info(f"Best model epoch is {best_model_epoch}")
+        logger.info("==" * 20)
+        logger.info("Before triage:")
         for k, v in best_stats.items():
-            log(f"{k}: {v}")
-        log("==" * 20)
+            logger.info(f"{k}: {v}")
+        logger.info("==" * 20)
 
         stats_traced = {}
-        log("After triage:")
+        logger.info("After triage:")
         for k, v in new_stats.items():
-            log(f"{k}: {v}")
+            logger.info(f"{k}: {v}")
             stats_traced["tracing_" + k] = v
-        log("==" * 20)
+        logger.info("==" * 20)
 
         # wandb.log(best_stats)
         wandb.log(stats_traced)

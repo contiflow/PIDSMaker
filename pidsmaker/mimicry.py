@@ -4,11 +4,14 @@ import random
 from collections import defaultdict
 
 import networkx as nx
+import logging
 
 from pidsmaker.config import *
 from pidsmaker.utils.dataset_utils import get_rel2id
 from pidsmaker.utils.utils import *
 from pidsmaker.utils.utils import datetime_to_ns_time_US
+
+logger = logging.getLogger(__name__)
 
 possible_structure = [
     ["EVENT_OPEN", "EVENT_READ"],
@@ -141,7 +144,7 @@ def save_mimicry_nodes(cfg, cur, nodes, attack):
         for line in data:
             csv_writer.writerow(line)
 
-    log(f"{len(data)} mimicry nodes saved into {save_dir}.")
+    logger.info(f"{len(data)} mimicry nodes saved into {save_dir}.")
 
 
 def gen_mimicry_edges(cfg):
@@ -271,14 +274,14 @@ def gen_mimicry_edges(cfg):
                         0,
                     )
                 else:
-                    log(f"Undefined event type {ope}")
+                    logger.info(f"Undefined event type {ope}")
 
                 mimicry_events.append(event)
 
         save_mimicry_nodes(cfg, cur, mimicry_GPs, attack)
 
         attack_mimicry_events[attack_index] = mimicry_events
-        log(f"For attack {attack_index}, {len(mimicry_events)} mimicry events are generated")
+        logger.info(f"For attack {attack_index}, {len(mimicry_events)} mimicry events are generated")
         attack_index += 1
 
     return attack_mimicry_events

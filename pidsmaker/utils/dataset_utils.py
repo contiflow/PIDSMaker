@@ -209,7 +209,11 @@ def get_num_edge_type(cfg):
         and "edge_type_triplet" in cfg.detection.graph_preprocessing.edge_features
     ):
         return sum([len(events) for events in possible_events.values()])
-    return cfg.dataset.num_edge_types
+    # Automatically infer from rel2id dictionary to avoid hardcoding
+    rel2id = get_rel2id(cfg)
+    # Count the number of edge types by finding the maximum ID
+    max_id = max(k for k in rel2id.keys() if isinstance(k, int))
+    return max_id
 
 
 def get_rel2id_considering_triplets(cfg):

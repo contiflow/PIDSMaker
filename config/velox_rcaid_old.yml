@@ -1,0 +1,10 @@
+# RCAID-based edge augmentation configuration
+# This config enables RCAID method for edge augmentation
+
+_include_yml: velox
+
+preprocessing:
+  transformation:
+    used_methods: rcaid_pseudo_graph
+    rcaid_pseudo_graph:
+      use_pruning: True

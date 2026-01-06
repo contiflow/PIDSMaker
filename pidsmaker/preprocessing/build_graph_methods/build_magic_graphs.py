@@ -10,10 +10,12 @@ from pidsmaker.utils.dataset_utils import get_node_map, get_rel2id
 from pidsmaker.utils.utils import (
     datetime_to_ns_time_US,
     init_database_connection,
-    log,
     log_start,
     ns_time_to_datetime_US,
 )
+import logging
+
+logger = logging.getLogger(__name__)
 
 
 def get_node_list(cur, cfg):
@@ -217,7 +219,7 @@ def generate_graphs(cur, uuid2type, graph_out_dir, hash2uuid, cfg):
                         + ns_time_to_datetime_US(batch_edges[-1][-2])
                     )
 
-                    log(f"Start create edge fused time window graph for {time_interval}")
+                    logger.info(f"Start create edge fused time window graph for {time_interval}")
 
                     g = nx.DiGraph()
                     node_visited = set()

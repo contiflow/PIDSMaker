@@ -3,7 +3,10 @@ import os
 from gensim.models import Word2Vec
 
 from pidsmaker.featurization.featurization_utils import get_corpus
-from pidsmaker.utils.utils import log, log_start
+from pidsmaker.utils.utils import log_start
+import logging
+
+logger = logging.getLogger(__name__)
 
 
 def train_word2vec(corpus, cfg, model_save_path):
@@ -34,20 +37,23 @@ def train_word2vec(corpus, cfg, model_save_path):
     )
 
     epoch_loss = model.get_latest_training_loss()
-    log(f"Epoch: 0/{epochs}; loss: {epoch_loss}")
+    logger.info(f"Epoch: 0/{epochs}; loss: {epoch_loss}")
 
     for epoch in range(epochs - 1):
         model.running_training_loss = 0
+        # Note: gensim will automatically decay alpha during training
+        # The warning about "Effective alpha higher" can be safely ignored
+        # as gensim handles learning rate decay internally
         model.train(corpus, epochs=1, total_examples=len(corpus), compute_loss=compute_loss)
         epoch_loss = model.get_latest_training_loss()
-        log(f"Epoch: {epoch + 1}/{epochs}; loss: {epoch_loss}")
+        logger.info(f"Epoch: {epoch + 1}/{epochs}; loss: {epoch_loss}")
 
     loss = model.get_latest_training_loss()
-    log(f"Epoch: {epochs}; loss: {loss}")
+    logger.info(f"Epoch: {epochs}; loss: {loss}")
 
     model.init_sims(replace=True)
     model.save(os.path.join(model_save_path, "word2vec.model"))
-    log(f"Save word2vec to {os.path.join(model_save_path, 'word2vec.model')}")
+    logger.debug(f"Save word2vec to {os.path.join(model_save_path, 'word2vec.model')}")
 
 
 def main(cfg):
@@ -55,10 +61,10 @@ def main(cfg):
     model_save_path = cfg.featurization.feat_training._model_dir
     os.makedirs(model_save_path, exist_ok=True)
 
-    log("Loading and tokenizing corpus from database...")
+    logger.info("Loading and tokenizing corpus from database...")
     multi_dataset_training = cfg.featurization.feat_training.multi_dataset_training
 
     corpus = get_corpus(cfg, gather_multi_dataset=multi_dataset_training)
 
-    log(f"Building feature word2vec model and save model to {model_save_path}")
+    logger.info(f"Building feature word2vec model and save model to {model_save_path}")
     train_word2vec(corpus=corpus, cfg=cfg, model_save_path=model_save_path)

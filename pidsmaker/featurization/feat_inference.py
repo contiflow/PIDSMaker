@@ -1,5 +1,6 @@
 import os
 
+import numpy as np
 import torch
 
 from pidsmaker.config import update_cfg_for_multi_dataset
@@ -12,6 +13,8 @@ from pidsmaker.utils.utils import (
     log_tqdm,
 )
 
+from pidsmaker.preprocessing.transformation import PSEUDO_ROOT_HASH
+
 from .feat_inference_methods import (
     feat_inference_alacarte,
     feat_inference_doc2vec,
@@ -21,12 +24,15 @@ from .feat_inference_methods import (
     feat_inference_TRW,
     feat_inference_word2vec,
 )
-
+import logging
+from tqdm import tqdm
+logger = logging.getLogger(__name__)
 
 def feat_inference(indexid2vec, etype2oh, ntype2oh, sorted_paths, out_dir, cfg):
-    for path in log_tqdm(sorted_paths, desc="Computing edge embeddings"):
+    for path in tqdm(sorted_paths, desc="Computing edge embeddings for all graphs"):
         graph = torch.load(path)
         sorted_edges = graph.edges(data=True, keys=True)
+        # graph's edge's format is (src-index_id, dst-index_id, event_uuid, time, label, y)
 
         src, dst, msg, t, y = [], [], [], [], []
         for u, v, k, attr in sorted_edges:
@@ -112,11 +118,15 @@ def main_from_config(cfg):
     base_dir = cfg.preprocessing.transformation._graphs_dir
     split_to_files = get_split_to_files(cfg, base_dir)
 
-    # Here we get a mapping {node_id => embedding vector}
+    # Embedding all nodes in the dataset
     indexid2vec = get_indexid2vec(cfg)
+    if indexid2vec is not None:
+        indexid2vec[PSEUDO_ROOT_HASH] = np.zeros(list(indexid2vec.values())[0].shape)
 
     # Create edges for Train, Val, Test sets
     for split, sorted_paths in split_to_files.items():
+        logger.info(f" Feat Inference: Computing edge embeddings for {split} set: {len(sorted_paths)} graphs")
+        logger.info(f" All paths: {sorted_paths}")
         feat_inference(
             indexid2vec=indexid2vec,
             etype2oh=etype2onehot,

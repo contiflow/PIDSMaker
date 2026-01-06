@@ -1,3 +1,5 @@
-_include_yml: veloxplug1
-
 _include_yml: veloxplug2
+
+preprocessing:
+  build_graphs:
+    enable_plug1_pruned: True

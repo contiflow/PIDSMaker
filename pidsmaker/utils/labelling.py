@@ -2,14 +2,17 @@ import csv
 import os.path
 from collections import defaultdict
 
-from pidsmaker.utils.utils import datetime_to_ns_time_US, init_database_connection, log
+from pidsmaker.utils.utils import datetime_to_ns_time_US, init_database_connection
+import logging
+
+logger = logging.getLogger(__name__)
 
 
 def get_ground_truth(cfg):
-    cur, connect = init_database_connection(cfg)
-    uuid2nids, nid2uuid = get_uuid2nids(cur)
+    cur, _ = init_database_connection(cfg)
+    uuid2nids, _ = get_uuid2nids(cur)
 
-    ground_truth_nids, ground_truth_paths = [], {}
+    ground_truth_nids, ground_truth_paths = set(), {}
     uuid_to_node_id = {}
     for file in cfg.dataset.ground_truth_relative_path:
         with open(os.path.join(cfg._ground_truth_dir, file), "r") as f:
@@ -17,7 +20,7 @@ def get_ground_truth(cfg):
             for row in reader:
                 node_uuid, node_labels, _ = row[0], row[1], row[2]
                 node_id = uuid2nids[node_uuid]
-                ground_truth_nids.append(int(node_id))
+                ground_truth_nids.add(int(node_id))
                 ground_truth_paths[int(node_id)] = node_labels
                 uuid_to_node_id[node_uuid] = str(node_id)
 
@@ -33,13 +36,13 @@ def get_ground_truth(cfg):
                 for row in reader:
                     node_uuid, node_labels, _ = row[0], row[1], row[2]
                     node_id = uuid2nids[node_uuid]
-                    ground_truth_nids.append(int(node_id))
+                    ground_truth_nids.add(int(node_id))
                     ground_truth_paths[int(node_id)] = node_labels
                     uuid_to_node_id[node_uuid] = str(node_id)
         num_mimicry_GPs = len(ground_truth_nids) - num_GPs
-        log(f"{num_mimicry_GPs} mimicry ground truth nodes loaded")
+        logger.info(f"{num_mimicry_GPs} mimicry ground truth nodes loaded")
 
-    return set(ground_truth_nids), ground_truth_paths, uuid_to_node_id
+    return ground_truth_nids, ground_truth_paths, uuid_to_node_id
 
 
 def get_GP_of_each_attack(cfg):
@@ -77,7 +80,7 @@ def get_GP_of_each_attack(cfg):
                     node_uuid, node_labels, _ = row[0], row[1], row[2]
                     node_id = uuid2nids[node_uuid]
                     attack_to_nids[i]["nids"].add(int(node_id))
-            log(f"{num_mimicry_GPs} mimicry ground truth nodes loaded")
+            logger.info(f"{num_mimicry_GPs} mimicry ground truth nodes loaded")
     return attack_to_nids
 
 
@@ -89,7 +92,7 @@ def get_uuid2nids(cur):
     }
     uuid2nids = {}
     nid2uuid = {}
-    for node_type, query in queries.items():
+    for _, query in queries.items():
         cur.execute(query)
         rows = cur.fetchall()
         for row in rows:
@@ -145,7 +148,7 @@ def get_t2malicious_node(cfg) -> dict[list]:
                     node_id = uuid2nids[node_uuid]
                     ground_truth_nids.add(str(node_id))
             num_mimicry_GPs = len(ground_truth_nids) - num_GPs
-            log(f"{num_mimicry_GPs} mimicry nodes loaded")
+            logger.info(f"{num_mimicry_GPs} mimicry nodes loaded")
 
         rows = get_events(cur, start_time, end_time)
         for row in rows:

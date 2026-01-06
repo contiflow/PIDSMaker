@@ -7,26 +7,29 @@ import torch
 import tqdm
 
 from pidsmaker.detection.evaluation_methods.evaluation_utils import (
+    calculate_threshold,
     classifier_evaluation,
     compute_kmeans_labels,
     get_ground_truth_nids,
     get_node_to_path_and_type,
-    get_threshold,
     plot_precision_recall,
     plot_scores_with_paths_node_level,
     plot_simple_scores,
     reduce_losses_to_score,
     viz_graph,
 )
-from pidsmaker.utils.utils import listdir_sorted, log
+from pidsmaker.utils.utils import listdir_sorted
+import logging
+
+logger = logging.getLogger(__name__)
 
 
 def get_node_predictions(val_tw_path, test_tw_path, cfg, tw_to_malicious_nodes):
     ground_truth_nids, ground_truth_paths = get_ground_truth_nids(cfg)
-    log("Calculating threshold...")
+    logger.info("Calculating threshold...")
 
-    thr = get_threshold(val_tw_path, cfg.detection.evaluation.node_tw_evaluation.threshold_method)
-    log(f"Threshold: {thr:.3f}")
+    thr = calculate_threshold(val_tw_path, cfg.detection.evaluation.node_tw_evaluation.threshold_method)
+    logger.info(f"Threshold: {thr:.3f}")
 
     tw_to_node_to_losses = defaultdict(lambda: defaultdict(list))
     tw_to_edge_index = defaultdict(list)
@@ -110,7 +113,7 @@ def main(val_tw_path, test_tw_path, model_epoch_dir, cfg, tw_to_malicious_nodes,
     simple_scores_img_file = os.path.join(out_dir, f"simple_scores_{model_epoch_dir}.png")
     node_to_path_type = get_node_to_path_and_type(cfg)
 
-    log("Analysis of malicious nodes:")
+    logger.info("Analysis of malicious nodes:")
     nodes, y_truth, y_preds, pred_scores = [], [], [], []
     node_to_correct_pred = {}
     summary_graphs = {}
@@ -132,9 +135,9 @@ def main(val_tw_path, test_tw_path, model_epoch_dir, cfg, tw_to_malicious_nodes,
 
             if y_true == 1:
                 if tw not in malicious_tws:
-                    log(f"TW {tw}")
+                    logger.info(f"TW {tw}")
                     malicious_tws.add(tw)
-                log(
+                logger.info(
                     f"-> Malicious node {nid:<7}: loss={score:.3f} | is TP:"
                     + (" ✅ " if y_true == y_hat else " ❌ ")
                     + (node_to_path[nid]["path"])
@@ -164,7 +167,7 @@ def main(val_tw_path, test_tw_path, model_epoch_dir, cfg, tw_to_malicious_nodes,
     flat_nodes = [e for sublist in nodes for e in sublist]
 
     # Plots the PR curve and scores for mean node loss
-    log(f"Saving figures to {out_dir}...")
+    logger.info(f"Saving figures to {out_dir}...")
     plot_precision_recall(flat_pred_scores, flat_y_truth, pr_img_file)
     plot_simple_scores(flat_pred_scores, flat_y_truth, simple_scores_img_file)
     max_val_loss_tw = [node_to_max_loss_tw.get(n, -1) for n in flat_nodes]

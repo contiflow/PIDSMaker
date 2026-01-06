@@ -15,8 +15,8 @@ from pidsmaker.utils.dataset_utils import (
     get_num_edge_type,
     get_rel2id,
 )
-
-
+import logging
+logger = logging.getLogger(__name__)
 def build_model(data_sample, device, cfg, max_node_num):
     """
     Builds and loads the initial model into memory.
@@ -351,28 +351,41 @@ def objective_factory(cfg, in_dim, graph_reindexer, device, objective_cfg=None):
             )
 
         elif objective == "predict_edge_type":
+            logger.info(f"Objective:  - Predicting Edge Type")
             loss_fn = categorical_loss_fn_factory("cross_entropy")
-            balanced_loss = getattr(objective_cfg.predict_edge_type, "balanced_loss", False)
-            naturalness_loss = getattr(objective_cfg.predict_edge_type, "naturalness_loss", False)
+            balanced_loss = bool(getattr(objective_cfg.predict_edge_type, "balanced_loss", False))
+            naturalness_loss = bool(getattr(objective_cfg.predict_edge_type, "naturalness_loss", False))
+            random_loss = bool(getattr(objective_cfg.predict_edge_type, "random_loss", False))
             loss_fn_weights_type = "none" 
-            if balanced_loss and naturalness_loss:
+            # Check that only one loss type is enabled
+            enabled_losses = sum([balanced_loss, naturalness_loss, random_loss])
+            if enabled_losses > 1:
                 raise ValueError(
                     "predict_edge_type: only one loss type can be enabled. "
-                    "Set either balanced_loss or naturalness_loss to true."
+                    "Set either balanced_loss, naturalness_loss, or random_loss to true."
                 )
             elif balanced_loss:
                 loss_fn_weights_type = "balanced"
             elif naturalness_loss:
                 loss_fn_weights_type = "naturalness"
+            elif random_loss:
+                loss_fn_weights_type = "random"
             else:
                 loss_fn_weights_type = "none"
-            print(f"Using Weights Method: {loss_fn_weights_type}")
+            logger.info(f"Using Weights Method: {loss_fn_weights_type}")
             wandb.log({f"loss_fn_weights_type": loss_fn_weights_type})
             num_edge_types = get_num_edge_type(cfg)
 
             decoder = decoder_factory(
                 method, objective, cfg, in_dim=node_out_dim, out_dim=num_edge_types, device=device
             )
+            
+            # Get scale_factor: priority is objective config > dataset config > default 1.0
+            scale_factor = getattr(objective_cfg.predict_edge_type, "scale_factor", None)
+            if scale_factor is None:
+                # Fall back to dataset-specific scale_factor
+                scale_factor = getattr(cfg.dataset, "scale_factor", 1.0)
+            logger.info(f"Scale Factor: {scale_factor}")
             objectives.append(
                 EdgeTypePrediction(
                     decoder=decoder,
@@ -380,6 +393,7 @@ def objective_factory(cfg, in_dim, graph_reindexer, device, objective_cfg=None):
                     loss_fn_weights_type=loss_fn_weights_type,
                     edge_type_dim=num_edge_types,
                     dataset_name=cfg.dataset.name,
+                    scale_factor=scale_factor,
                 )
             )
 

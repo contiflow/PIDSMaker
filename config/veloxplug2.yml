@@ -4,6 +4,7 @@ _include_yml: velox
 
 detection:
   gnn_training:
+    lr: 0.00001
     decoder:
       predict_edge_type:
         naturalness_loss: True

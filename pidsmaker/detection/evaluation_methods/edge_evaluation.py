@@ -4,12 +4,12 @@ import pandas as pd
 import torch
 
 from pidsmaker.detection.evaluation_methods.evaluation_utils import (
+    calculate_threshold,
     classifier_evaluation,
     compute_discrimination_score,
     compute_discrimination_tp,
     get_detected_tps,
     get_metrics_if_all_attacks_detected,
-    get_threshold,
     plot_detected_attacks_vs_precision,
     plot_discrimination_metric,
     plot_scores_neat,
@@ -18,17 +18,20 @@ from pidsmaker.detection.evaluation_methods.evaluation_utils import (
 )
 from pidsmaker.utils.dataset_utils import get_rel2id_considering_triplets
 from pidsmaker.utils.labelling import get_attack_to_mal_edges, get_ground_truth_edges
-from pidsmaker.utils.utils import listdir_sorted, log, log_tqdm
+from pidsmaker.utils.utils import listdir_sorted, log_tqdm
+import logging
+
+logger = logging.getLogger(__name__)
 
 
 def get_edge_predictions(val_tw_path, test_tw_path, cfg, **kwargs):
     ground_truth_edges = get_ground_truth_edges(cfg)
     threshold_method = cfg.detection.evaluation.edge_evaluation.threshold_method
     if threshold_method == "magic":
-        thr = get_threshold(test_tw_path, threshold_method)
+        thr = calculate_threshold(test_tw_path, threshold_method)
     else:
-        thr = get_threshold(val_tw_path, threshold_method)
-    log(f"Threshold: {thr:.3f}")
+        thr = calculate_threshold(val_tw_path, threshold_method)
+    logger.info(f"Threshold: {thr:.3f}")
 
     scores, y_true, y_hat, src_dst_t_type = [], [], [], []
     edge_type_map = get_rel2id_considering_triplets(cfg)
@@ -59,7 +62,7 @@ def main(val_tw_path, test_tw_path, model_epoch_dir, cfg, tw_to_malicious_nodes,
     )
     attack_to_mal_edges = get_attack_to_mal_edges(cfg)
 
-    log(
+    logger.info(
         f"Found {sum(y_truth)} / {sum(len(edges) for edges in attack_to_mal_edges.values())} malicious edges"
     )
 
@@ -73,7 +76,7 @@ def main(val_tw_path, test_tw_path, model_epoch_dir, cfg, tw_to_malicious_nodes,
     neat_scores_img_file = os.path.join(out_dir, f"neat_scores_{model_epoch_dir}.svg")
     discrim_img_file = os.path.join(out_dir, f"discrim_curve_{model_epoch_dir}.png")
 
-    log(f"Saving figures to {out_dir}...")
+    logger.info(f"Saving figures to {out_dir}...")
     adp_score = plot_detected_attacks_vs_precision(
         scores, src_dst_t_type, edge2attack, y_truth, adp_img_file
     )

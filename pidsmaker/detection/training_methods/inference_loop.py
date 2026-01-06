@@ -8,15 +8,17 @@ import pandas as pd
 import torch
 import torch.nn.functional as F
 from sklearn.neighbors import NearestNeighbors
+import logging
 
 from pidsmaker.utils.utils import (
     calculate_average_from_file,
     get_device,
-    log,
     log_tqdm,
     ns_time_to_datetime_US,
     set_seed,
 )
+
+logger = logging.getLogger(__name__)
 
 
 @torch.no_grad()
@@ -182,8 +184,8 @@ def test_node_level(
                     sample, n_neighbors=min(len(sample), n_neighbors)
                 )
             except KeyError as e:
-                log(f"KeyError encountered: {e}")
-                log(f"Available columns in x_train: {x_train_sampled.columns}")
+                logger.info(f"KeyError encountered: {e}")
+                logger.info(f"Available columns in x_train: {x_train_sampled.columns}")
                 raise
             mean_distance_train = distances_train.mean().mean()
             if mean_distance_train == 0:
@@ -272,9 +274,9 @@ def main(cfg, model, val_data, test_data, epoch, split, logging=True):
 
     inference_device = cfg.detection.gnn_training.inference_device
     if inference_device is not None:
-        if device not in ["cpu", "cuda"]:
-            raise ValueError(f"Invalid inference device {device}")
-        device = torch.device(device)
+        if inference_device not in ["cpu", "cuda"]:
+            raise ValueError(f"Invalid inference device {inference_device}")
+        device = torch.device(inference_device)
     else:
         device = get_device(cfg)
     use_cuda = device == torch.device("cuda")
@@ -332,15 +334,13 @@ def main(cfg, model, val_data, test_data, epoch, split, logging=True):
         if split_name == "val":
             val_score = model.get_val_ap()
             if logging:
-                log(
-                    f"[@epoch{epoch:02d}] Validation finished - Val Loss: {mean_loss:.4f}",
-                    return_line=True,
+                logger.info(
+                    f"[@epoch{epoch:02d}] Validation finished - Val Loss: {mean_loss:.4f}"
                 )
         else:
             if logging:
-                log(
-                    f"[@epoch{epoch:02d}] Test finished - Test Loss: {mean_loss:.4f}",
-                    return_line=True,
+                logger.info(
+                    f"[@epoch{epoch:02d}] Test finished - Test Loss: {mean_loss:.4f}"
                 )
 
     del model

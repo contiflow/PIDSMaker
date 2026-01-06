@@ -12,7 +12,10 @@ from pidsmaker.factory import (
     optimizer_factory,
     optimizer_few_shot_factory,
 )
-from pidsmaker.utils.utils import get_device, log, log_start, log_tqdm, set_seed
+from pidsmaker.utils.utils import get_device, log_start, log_tqdm, set_seed
+import logging
+
+logger = logging.getLogger(__name__)
 
 from . import inference_loop
 
@@ -24,9 +27,27 @@ def main(cfg):
     device = get_device(cfg)
     use_cuda = device == torch.device("cuda")
 
-    # Reset the peak memory usage counter
+    # Initialize CUDA context properly before training
     if use_cuda:
-        torch.cuda.reset_peak_memory_stats(device=device)
+        try:
+            # Create a dummy operation to initialize CUBLAS context
+            # This helps catch initialization errors early
+            dummy = torch.zeros(1, device=device)
+            _ = torch.matmul(dummy, dummy.T)
+            del dummy
+            torch.cuda.synchronize(device=device)
+            # Reset the peak memory usage counter
+            torch.cuda.reset_peak_memory_stats(device=device)
+            logger.info(f"CUDA context initialized successfully on device: {device}")
+        except RuntimeError as e:
+            logger.error(f"Failed to initialize CUDA context: {e}")
+            logger.error("This may be due to:")
+            logger.error("  1. GPU memory exhaustion")
+            logger.error("  2. Multiple processes using the same GPU")
+            logger.error("  3. CUDA driver/runtime issues")
+            logger.error("Consider using --cpu flag or freeing GPU memory")
+            raise
+    
     tracemalloc.start()
 
     train_data, val_data, test_data, max_node_num = get_preprocessed_graphs(cfg)
@@ -111,9 +132,8 @@ def main(cfg):
                 peak_train_gpu_mem = max(peak_train_gpu_mem, peak_inference_gpu_memory)
                 torch.cuda.reset_peak_memory_stats(device=device)
 
-            log(
-                f"[@epoch{epoch:02d}] Training finished - GPU memory: {peak_train_gpu_mem:.2f} GB | CPU memory: {peak_train_cpu_mem:.2f} GB | Mean Loss: {tot_loss:.4f}",
-                return_line=True,
+            logger.info(
+                f"[@epoch{epoch:02d}] Training finished - GPU memory: {peak_train_gpu_mem:.2f} GB | CPU memory: {peak_train_cpu_mem:.2f} GB | Mean Loss: {tot_loss:.4f}"
             )
 
         # Few-shot learning fine tuning
@@ -181,13 +201,12 @@ def main(cfg):
                     global_best_val_score = val_score
                     best_epoch = epoch
 
-                log(
-                    f"[@epoch{tuning_epoch:02d}] Fine-tuning - Train Loss: {tot_loss:.5f} | Val Loss: {val_loss:.4f}",
-                    return_line=True,
+                logger.info(
+                    f"[@epoch{tuning_epoch:02d}] Fine-tuning - Train Loss: {tot_loss:.5f} | Val Loss: {val_loss:.4f}"
                 )
 
                 if patience_counter >= patience_few_shot:
-                    log(f"Early stopping: best few-shot loss is {best_val_score:.4f}")
+                    logger.info(f"Early stopping: best few-shot loss is {best_val_score:.4f}")
                     break
 
             model.load_state_dict(best_model)

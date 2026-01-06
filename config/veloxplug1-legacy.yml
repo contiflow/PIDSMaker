@@ -1,0 +1,21 @@
+# Simply the same config as orthrus_non_snooped + encoder set to none
+
+_include_yml: velox
+
+preprocessing:
+  build_graphs:
+    use_edge_augmentation: True  # Enable LLM-based edge augmentation
+    edge_augmentation:
+      llm_api_url: http://192.168.2.6:8000  # LLM API endpoint
+      llm_model: Qwen/Qwen3-30B-A3B-Instruct-2507  # Model name
+      # llm_api_key: Optional API key (omit if not needed)
+      llm_workers: 5  # Number of concurrent workers
+      llm_timeout: 600  # Request timeout in seconds
+      max_walk_len: 10  # Max nodes in a random walk
+      max_samples: 5  # Max number of samples to process per graph
+      confidence_threshold: 4.0  # Minimum confidence level for adding edges
+
+detection:
+  gnn_training:
+    lr: 0.00001
+      

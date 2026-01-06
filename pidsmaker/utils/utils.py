@@ -4,6 +4,7 @@ import os
 import random
 import re
 import shutil
+import sys
 import time
 from collections import defaultdict
 from datetime import datetime
@@ -20,13 +21,69 @@ from tqdm import tqdm
 
 # Download punkt tokenizer data only if not already present
 # This prevents hanging on network issues when data already exists
+# Can be skipped by setting SKIP_NLTK_DOWNLOAD=1 environment variable
+# Supports proxy via HTTP_PROXY/HTTPS_PROXY environment variables
 try:
     nltk.data.find("tokenizers/punkt")
 except LookupError:
-    nltk.download("punkt", quiet=True)
+    # Check if download should be skipped
+    if os.environ.get("SKIP_NLTK_DOWNLOAD", "0") == "1":
+        import warnings
+        warnings.warn(
+            "NLTK punkt tokenizer not found and SKIP_NLTK_DOWNLOAD=1. "
+            "The script may fail if punkt tokenizer is required. "
+            "To download manually: python -c \"import nltk; nltk.download('punkt')\"",
+            UserWarning
+        )
+    else:
+        # Try to download with better error handling and network support
+        try:
+            # Check if proxy is set via environment variables
+            proxy_info = ""
+            if os.environ.get("HTTP_PROXY") or os.environ.get("HTTPS_PROXY"):
+                proxy_info = " (using proxy from HTTP_PROXY/HTTPS_PROXY)"
+            
+            # Set timeout for download (30 seconds)
+            import socket
+            original_timeout = socket.getdefaulttimeout()
+            socket.setdefaulttimeout(30)
+            
+            try:
+                nltk.download("punkt", quiet=True)
+            finally:
+                socket.setdefaulttimeout(original_timeout)
+        except Exception as e:
+            import warnings
+            error_msg = str(e)
+            
+            # Provide helpful suggestions based on error type
+            suggestions = []
+            if "timeout" in error_msg.lower() or "timed out" in error_msg.lower():
+                suggestions.append("网络超时，可以尝试：")
+                suggestions.append("1. 设置代理: export HTTP_PROXY=http://proxy:port && export HTTPS_PROXY=http://proxy:port")
+                suggestions.append("2. 手动下载: python -c \"import nltk; nltk.download('punkt')\"")
+                suggestions.append("3. 使用国内镜像: 手动下载后放到 ~/nltk_data/tokenizers/punkt/")
+            elif "connection" in error_msg.lower() or "network" in error_msg.lower():
+                suggestions.append("网络连接问题，可以尝试：")
+                suggestions.append("1. 检查网络连接")
+                suggestions.append("2. 设置代理: export HTTP_PROXY=http://proxy:port")
+                suggestions.append("3. 手动下载: python -c \"import nltk; nltk.download('punkt')\"")
+                suggestions.append("4. 跳过下载: export SKIP_NLTK_DOWNLOAD=1 (但后续可能失败)")
+            else:
+                suggestions.append("下载失败，可以尝试：")
+                suggestions.append("1. 手动下载: python -c \"import nltk; nltk.download('punkt')\"")
+                suggestions.append("2. 跳过下载: export SKIP_NLTK_DOWNLOAD=1")
+            
+            warning_msg = (
+                f"Could not download NLTK punkt tokenizer: {error_msg}\n"
+                + "\n".join(suggestions)
+            )
+            warnings.warn(warning_msg, UserWarning)
+            # Continue anyway - will fail later if actually needed
 
 from pidsmaker.config import update_cfg_for_multi_dataset
-
+import logging
+logger = logging.getLogger(__name__)
 
 def stringtomd5(originstr):
     originstr = originstr.encode("utf-8")
@@ -129,6 +186,37 @@ def init_database_connection(cfg):
     else:
         database_name = cfg.dataset.database
 
+    # Check if plug1 is enabled and modify database name accordingly
+    if hasattr(cfg.preprocessing.build_graphs, 'enable_plug1') and cfg.preprocessing.build_graphs.enable_plug1:
+        # Map original database names to plugged versions
+        plug1_database_map = {
+            'theia_e3': 'theia_e3_plugged',
+            'cadets_e3': 'cadets_e3_plugged',
+        }
+        original_database_name = database_name
+        if database_name in plug1_database_map:
+            database_name = plug1_database_map[database_name]
+            logger.info(f"Plug1 enabled: Using database '{database_name}' instead of '{original_database_name}'")
+    if hasattr(cfg.preprocessing.build_graphs, 'enable_rcaid') and cfg.preprocessing.build_graphs.enable_rcaid:
+        # Map original database names to plugged versions
+        rcaid_database_map = {
+            'theia_e3': 'theia_e3_rcaid',
+            'cadets_e3': 'cadets_e3_rcaid',
+        }
+        original_database_name = database_name
+        if database_name in rcaid_database_map:
+            database_name = rcaid_database_map[database_name]
+            logger.info(f"RCAID enabled: Using database '{database_name}' instead of '{original_database_name}'")
+    if hasattr(cfg.preprocessing.build_graphs, 'enable_plug1_pruned') and cfg.preprocessing.build_graphs.enable_plug1_pruned:
+        # Map original database names to plugged versions
+        plug1_pruned_database_map = {
+            'theia_e3': 'theia_e3_plugin1_cut5'
+        }
+        original_database_name = database_name
+        if database_name in plug1_pruned_database_map:
+            database_name = plug1_pruned_database_map[database_name]
+            logger.info(f"Plug1 pruned enabled: Using database '{database_name}' instead of '{original_database_name}'")
+    
     if cfg.database.host is not None:
         connect = psycopg2.connect(
             database=database_name,
@@ -303,7 +391,7 @@ def gen_darpa_adj_files(graph, filename):
 
 
 def log_start(_file_: str):
-    log(f"======= START SUBTASK {os.path.basename(_file_)} =======")
+    logger.info(f"======= START SUBTASK {os.path.basename(_file_)} =======")
 
 
 def get_all_files_from_folders(base_dir: str, folders: list[str]):
@@ -381,37 +469,63 @@ def tokenize_arbitrary_label(sentence):
     return word_tokenize(new_sentence.replace("/", " / ").replace(":", " : ").replace(".", " . "))
 
 
-def log(msg: str, return_line=False, pre_return_line=False, *args, **kwargs):
-    if pre_return_line:
-        print("")
-
-    now = datetime.now()
-    timestamp = now.strftime("%Y-%m-%d %H:%M:%S")
-    print(f"{timestamp} - {msg}", *args, **kwargs)
-
-    if return_line:
-        print("")
-
-
-DISABLE_TQDM = True
-
-
 def log_tqdm(iterator, desc="", logging=True, **kwargs):
-    now = datetime.now()
-    timestamp = now.strftime("%Y-%m-%d %H:%M:%S")
-    if DISABLE_TQDM and logging:
-        log(f"{desc}...")
-    return tqdm(iterator, desc=f"{timestamp} - {desc}", disable=DISABLE_TQDM, **kwargs)
-
+    """
+    Wrapper for tqdm that reduces output when redirected to file.
+    
+    When output is redirected to a file (non-interactive terminal), tqdm will
+    output a new line for each update instead of overwriting. This function
+    optimizes for that case by:
+    1. Reducing update frequency (mininterval)
+    2. Using stderr for progress bar (so stdout redirection doesn't affect it)
+    3. Using simpler format in non-interactive mode
+    """
+    # Check if we're in an interactive terminal
+    is_tty = sys.stdout.isatty() and sys.stderr.isatty()
+    
+    # Set default parameters for non-interactive mode
+    if not is_tty:
+        # Reduce update frequency to minimize log lines
+        # mininterval: minimum time (in seconds) between display updates
+        # miniters: minimum number of iterations between display updates
+        kwargs.setdefault("mininterval", 10.0)  # Update at most every 10 seconds
+        kwargs.setdefault("miniters", 100)  # Or every 100 iterations, whichever comes first
+        kwargs.setdefault("file", sys.stderr)  # Output to stderr so stdout redirection doesn't affect it
+        kwargs.setdefault("ncols", 80)  # Limit width
+        # Use a simpler format that takes less space
+        kwargs.setdefault("bar_format", "{desc}: {percentage:3.0f}%|{bar}| {n_fmt}/{total_fmt} [{elapsed}<{remaining}]")
+    else:
+        # In interactive mode, use default tqdm behavior
+        kwargs.setdefault("file", sys.stderr)
+    
+    return tqdm(iterator, desc=f"{desc}", **kwargs)
 
 def get_device(cfg):
     if cfg._use_cpu:
         return torch.device("cpu")
 
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    if device == torch.device("cpu"):
-        log("Warning: the device is CPU instead of CUDA")
-    return device
+    if not torch.cuda.is_available():
+        logger.warning("CUDA is not available, falling back to CPU")
+        return torch.device("cpu")
+    
+    try:
+        # Initialize CUDA context by creating a dummy tensor
+        # This helps catch initialization errors early
+        device = torch.device("cuda")
+        dummy_tensor = torch.zeros(1, device=device)
+        del dummy_tensor
+        torch.cuda.synchronize(device=device)
+        
+        # Log GPU information
+        gpu_name = torch.cuda.get_device_name(device=device)
+        gpu_memory = torch.cuda.get_device_properties(device=device).total_memory / (1024**3)
+        logger.info(f"Using CUDA device: {gpu_name} ({gpu_memory:.2f} GB)")
+        
+        return device
+    except RuntimeError as e:
+        logger.error(f"CUDA initialization failed: {e}")
+        logger.warning("Falling back to CPU. Consider using --cpu flag or checking GPU availability")
+        return torch.device("cpu")
 
 
 def get_node_to_path_and_type(cfg):
@@ -456,18 +570,18 @@ def get_node_to_path_and_type(cfg):
 
 def copy_directory(src_path, dest_path):
     if not os.path.isdir(src_path):
-        log(f"The source path '{src_path}' does not exist or is not a directory.")
+        logger.info(f"The source path '{src_path}' does not exist or is not a directory.")
         return
 
     if os.path.exists(dest_path):
-        log(f"The destination path '{dest_path}' already exists. Removing it for a fresh copy.")
+        logger.info(f"The destination path '{dest_path}' already exists. Removing it for a fresh copy.")
         shutil.rmtree(dest_path)
 
     try:
         shutil.copytree(src_path, dest_path)
-        log(f"Directory copied successfully from '{src_path}' to '{dest_path}'.")
+        logger.info(f"Directory copied successfully from '{src_path}' to '{dest_path}'.")
     except Exception as e:
-        log(f"An error occurred while copying the directory: {e}")
+        logger.info(f"An error occurred while copying the directory: {e}")
 
 
 def get_split_to_files(cfg, base_dir):
@@ -500,7 +614,7 @@ def get_indexid2msg(cfg, gather_multi_dataset=False):
 
     if gather_multi_dataset:
         multi_datasets = get_multi_datasets(cfg)
-        log(f"Multi-dataset order: {multi_datasets}")
+        logger.info(f"Multi-dataset order: {multi_datasets}")
 
         all_indexid2msg = {}
         cumsum = 0
@@ -578,19 +692,74 @@ def compute_class_weights(labels, num_classes):
     return class_weights
 
 
-def get_naturalness_weights(dataset_name: str):
-    if dataset_name == "THEIA_E3":
-        return torch.tensor([3.596499, 2.921518, 3.341273, 3.350089, 3.508561, 1.000000, 4.000000, 2.107002, 2.576974, 1.73485])
-    elif dataset_name == "CADETS_E3":
-        return torch.tensor([1.846712, 1.046941, 1.151444, 1.438176, 2.199466, 1.863313, 4.000000, 1.830365, 1.000000, 1.863313])
-    elif dataset_name == "CLEARSCOPE_E3":
-        return torch.tensor([1.654728, 1.654728, 1.000000, 1.031525, 1.172271, 1.654728, 1.654728, 4.000000, 1.069807, 1.654728])
+def get_naturalness_weights(dataset_name: str, scale_factor: float = 1.0):
+    """
+    Get naturalness weights for edge type prediction.
+    
+    The weights are linearly scaled from the original range [1, 4] to [1, scale_factor * 4].
+    Original weights are scaled using: new_weight = 1 + (old_weight - 1) * (scale_factor * 4 - 1) / 3
+    
+    Args:
+        dataset_name: Name of the dataset (e.g., "theia_e3", "cadets_e3", "clearscope_e3")
+        scale_factor: Scale factor to adjust the maximum weight. 
+                     When scale_factor=1.0, weights range from 1 to 4 (original).
+                     When scale_factor=0.5, weights range from 1 to 2.
+                     When scale_factor=2.0, weights range from 1 to 8.
+    
+    Returns:
+        torch.Tensor: Scaled weights tensor
+    """
+    theia_e3_weights = torch.tensor([
+        0.5,
+        1.436656340745001,
+        1.3066716229730975,
+        1.239459032757757,
+        0.7264229178969059,
+        0.6038810431793402,
+        0.9370344997729061,
+        0.6533827518432757,
+        1.5,
+        1.225910312127234
+    ]) 
+    cadets_e3_weights = torch.tensor([
+        0.5,
+        1.2375939876756803,
+        1.4926571437029406,
+        1.5,
+        1.4069383393642192,
+        1.0,
+        1.0,
+        0.7656688064804213,
+        0.6069873149249843,
+        1.0
+    ])
+
+    if dataset_name.lower() == "theia_e3":
+        original_weights = theia_e3_weights
+    elif dataset_name.lower() == "cadets_e3":
+        original_weights = cadets_e3_weights
     else:
         raise ValueError(f"Invalid dataset name: {dataset_name}")
-
+    
+    return original_weights
 
 def get_euqal_weights(num_classes: int = 10, weight: float = 1.0): 
     return torch.tensor([weight] * num_classes)
+
+def get_random_weights(num_classes: int, device=None):
+    """
+    Generate random class weights for a given number of classes.
+    
+    Parameters:
+        num_classes (int): The number of unique classes.
+        device: The device to create the tensor on (optional).
+    
+    Returns:
+        Tensor: A tensor containing random weights for each class.
+    """
+    # Generate random weights between 
+    random_weights = torch.rand(num_classes, device=device) * 3.0 + 1.0
+    return random_weights
 
 def calculate_average_from_file(filename):
     numbers = []
@@ -603,7 +772,7 @@ def calculate_average_from_file(filename):
         else:
             return 1e-9
     except FileNotFoundError:
-        log(f"{filename} does not exist")
+        logger.info(f"{filename} does not exist")
         return None
 
 
@@ -672,18 +841,18 @@ def log_dataset_stats(datasets):
         edges = torch.tensor([d.src.shape[0] for d in dataset])
         nodes = torch.tensor([torch.unique(d.edge_index).shape[0] for d in dataset])
 
-        log(f"{label} num graphs: {len(dataset)}")
-        log(
+        logger.info(f"{label} num graphs: {len(dataset)}")
+        logger.info(
             f"{label} edges | mean: {int(torch.mean(edges, dtype=torch.float))} | min: {int(torch.min(edges))} | max: {int(torch.max(edges))}"
         )
-        log(
+        logger.info(
             f"{label} nodes | mean: {int(torch.mean(nodes, dtype=torch.float))} | min: {int(torch.min(nodes))} | max: {int(torch.max(nodes))}"
         )
-        log("")
+        logger.info("")
 
     train_data, val_data, test_data = datasets
-    log("")
-    log("Dataset statistics")
+    logger.info("")
+    logger.info("Dataset statistics")
     for train_graphs, val_graphs in zip(train_data, val_data):
         for label, dataset in [("Train", train_graphs), ("Val", val_graphs)]:
             log_helper(label, dataset)

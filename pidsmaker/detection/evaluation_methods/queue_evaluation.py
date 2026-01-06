@@ -8,6 +8,7 @@ import torch
 import tqdm
 import wandb
 from sklearn.neighbors import LocalOutlierFactor
+import logging
 
 from pidsmaker.detection.evaluation_methods.evaluation_utils import (
     classifier_evaluation,
@@ -16,11 +17,12 @@ from pidsmaker.detection.evaluation_methods.evaluation_utils import (
 from pidsmaker.utils.utils import (
     get_all_files_from_folders,
     listdir_sorted,
-    log,
     mean,
     percentile_90,
     std,
 )
+
+logger = logging.getLogger(__name__)
 
 
 # Kairos code
@@ -110,7 +112,7 @@ def cal_set_rel_bak(node_IDF, s1, s2, num_files):
             if (IDF) > math.log(
                 num_files * 0.9 / (1)
             ):  # TODO: default value for kairos, but can be parametrized
-                log("node:", i, " IDF:", IDF)
+                logger.info(f"node: {i} IDF: {IDF}")
                 count += 1
     return count
 
@@ -136,14 +138,14 @@ def cal_set_rel(train_node_IDF, test_node_IDF, s1, s2, num_test_files, num_train
             if (
                 IDF_test + IDF_train
             ) > 5:  # TODO: default value for kairos, but can be parametrized
-                log(f"node: {i} | IDF test: {IDF_test:.3f} | IDF train: {IDF_train:.3f}")
+                logger.info(f"node: {i} | IDF test: {IDF_test:.3f} | IDF train: {IDF_train:.3f}")
                 count += 1
     return count
 
 
 def cal_anomaly_loss_kairos(loss_list, edge_list):
     if len(loss_list) != len(edge_list):
-        log("error!")
+        logger.info("error!")
         return 0
     count = 0
     loss_sum = 0
@@ -155,7 +157,7 @@ def cal_anomaly_loss_kairos(loss_list, edge_list):
 
     thr = loss_mean + 1.5 * loss_std
 
-    log("thr:", thr)
+    logger.info(f"thr: {thr}")
 
     for i in range(len(loss_list)):
         if loss_list[i] > thr:
@@ -186,7 +188,7 @@ def anomalous_queue_construction_kairos(
         f = open(os.path.join(test_tw_path, f_path))
         edge_loss_list = []
         edge_list = []
-        log("index_count:", index_count)
+        logger.info(f"index_count: {index_count}")
 
         for line in f:
             l = line.strip()
@@ -230,18 +232,8 @@ def anomalous_queue_construction_kairos(
             temp_hq = [copy.deepcopy(current_tw)]
             queues.append(temp_hq)
         index_count += 1
-        log(
-            f_path,
-            "  ",
-            loss_avg,
-            " count:",
-            count,
-            " percentage:",
-            count / len(edge_list),
-            " node count:",
-            len(node_set),
-            " edge count:",
-            len(edge_set),
+        logger.info(
+            f"{f_path}   {loss_avg} count: {count} percentage: {count / len(edge_list)} node count: {len(node_set)} edge count: {len(edge_set)}"
         )
 
     return queues
@@ -258,7 +250,7 @@ def create_queues_kairos(cfg):
 
     test_losses_dir = os.path.join(cfg.detection.gnn_training._edge_losses_dir, "test")
     for model_epoch_dir in tqdm(listdir_sorted(test_losses_dir), desc="Building queues"):
-        log(f"\nEvaluation of model {model_epoch_dir}...")
+        logger.info(f"\nEvaluation of model {model_epoch_dir}...")
         test_tw_path = os.path.join(test_losses_dir, model_epoch_dir)
         queues = anomalous_queue_construction_kairos(
             test_tw_path, train_node_IDF, test_node_IDF, num_train_files, num_test_files, cfg
@@ -283,7 +275,7 @@ def cal_val_thr(graph_dir):
             loss_list.append(jdata["loss"])
 
     thr = max(loss_list)
-    log(
+    logger.info(
         f"Thr = {thr}, Avg = {mean(loss_list)}, STD = {std(loss_list)}, MAX = {max(loss_list)}, 90 Percentile = {percentile_90(loss_list)}"
     )
 
@@ -337,7 +329,7 @@ def cal_set_rel_lof(s1, s2, lof_model, nodelabels_train_val, node2vec):
             try:
                 i = eval(i)
             except:
-                log(i)
+                logger.info(i)
                 exit()
             if "subject" in i:
                 path = i["subject"]
@@ -347,14 +339,14 @@ def cal_set_rel_lof(s1, s2, lof_model, nodelabels_train_val, node2vec):
             try:
                 emb = node2vec[path]
             except Exception as error:
-                log(f"Error at {i}: {error}")
+                logger.info(f"Error at {i}: {error}")
                 continue
                 # exit() #TODO: handle this
 
             lof_score = lof_model.decision_function([emb])
 
         if lof_score < 0:
-            log(f"node:{i}, LOF score:{lof_score}")
+            logger.info(f"node:{i}, LOF score:{lof_score}")
             count += 1
     return count
 
@@ -368,7 +360,7 @@ def anomalous_queue_construction_provnet(
     file_l = listdir_sorted(graph_dir_path)
     index_count = 0
     for f_path in sorted(file_l):
-        log(f"Time window at index {index_count}: {f_path}")
+        logger.info(f"Time window at index {index_count}: {f_path}")
 
         f = open(f"{graph_dir_path}/{f_path}")
         edge_loss_list = []
@@ -415,7 +407,7 @@ def anomalous_queue_construction_provnet(
 
         index_count += 1
 
-        log(
+        logger.info(
             f"Avg loss: {loss_avg} | Anomalies in time window: ({len(node_set)} and {len(edge_set)} malicious nodes and edges)\n"
         )
 
@@ -473,7 +465,7 @@ def create_queues_provnet(cfg):
     val_losses_dir = os.path.join(cfg.detection.gnn_training._edge_losses_dir, "val")
 
     for model_epoch_dir in listdir_sorted(test_losses_dir):
-        log(f"\nEvaluation of model {model_epoch_dir}...")
+        logger.info(f"\nEvaluation of model {model_epoch_dir}...")
         test_tw_path = os.path.join(test_losses_dir, model_epoch_dir)
         val_tw_path = os.path.join(val_losses_dir, model_epoch_dir)
 
@@ -523,17 +515,17 @@ def predict_queues(cfg):
                     anomaly_score = (anomaly_score + 1) * (hq["loss"] + 1)
                 else:
                     anomaly_score = (anomaly_score) * (hq["loss"] + 1)
-            log(f"-> queue anomaly score: {anomaly_score:.2f} | {'ATTACK' if label else ''}")
+            logger.info(f"-> queue anomaly score: {anomaly_score:.2f} | {'ATTACK' if label else ''}")
 
             if anomaly_score > cfg.detection.evaluation.queue_evaluation.queue_threshold:
                 idx_list = []
                 for i in queue:
                     idx_list.append(i["index"])
-                log(f"Anomalous queue: {idx_list}")
+                logger.info(f"Anomalous queue: {idx_list}")
                 detected_queues.append(idx_list)
                 for i in idx_list:
                     pred_label[i] = 1
-                log(f"Anomaly score: {anomaly_score}")
+                logger.info(f"Anomaly score: {anomaly_score}")
 
         out_dir = cfg.detection.evaluation.queue_evaluation._predicted_queues_dir
         os.makedirs(out_dir, exist_ok=True)
@@ -542,7 +534,7 @@ def predict_queues(cfg):
         )
 
         # Calculate the metrics
-        log("\n********************************* Attack Labels *********************************")
+        logger.info("\n********************************* Attack Labels *********************************")
 
         stats = classifier_evaluation(labels, pred_label, pred_label)
         stats["epoch"] = int(re.findall(r"[+-]?\d*\.?\d+", model_epoch_dir)[0])

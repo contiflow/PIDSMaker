@@ -5,7 +5,6 @@ from gensim.models import Word2Vec
 from pidsmaker.utils.utils import (
     get_all_files_from_folders,
     get_indexid2msg,
-    log,
     log_start,
     log_tqdm,
     tokenize_file,
@@ -58,37 +57,37 @@ def train_word2vec(corpus, model_save_path, cfg):
     )
 
     epoch_loss = model.get_latest_training_loss()
-    log(f"Epoch: 0/{epochs}; loss: {epoch_loss}")
+    logger.info(f"Epoch: 0/{epochs}; loss: {epoch_loss}")
 
     for epoch in range(epochs - 1):
         model.train(corpus, epochs=1, total_examples=len(corpus), compute_loss=compute_loss)
         epoch_loss = model.get_latest_training_loss()
-        log(f"Epoch: {epoch + 1}/{epochs}; loss: {epoch_loss}")
+        logger.info(f"Epoch: {epoch + 1}/{epochs}; loss: {epoch_loss}")
 
     loss = model.get_latest_training_loss()
-    log(f"Epoch: {epochs}; loss: {loss}")
+    logger.info(f"Epoch: {epochs}; loss: {loss}")
 
     model.init_sims(replace=True)
     model.save(os.path.join(model_save_path, "trw_word2vec.model"))
-    log(f"Save word2vec to {os.path.join(model_save_path, 'trw_word2vec.model')}")
+    logger.info(f"Save word2vec to {os.path.join(model_save_path, 'trw_word2vec.model')}")
 
 
 def update_word2vec(corpus, model_save_path, cfg):
     epochs = cfg.featurization.feat_training.epochs
     compute_loss = cfg.featurization.feat_training.temporal_rw.compute_loss
 
-    log(f"Loading word2vec from {model_save_path}")
+    logger.info(f"Loading word2vec from {model_save_path}")
     model = Word2Vec.load(os.path.join(model_save_path, "trw_word2vec.model"))
     model.build_vocab(corpus, update=True)
 
     for epoch in range(epochs):
         model.train(corpus, epochs=1, total_examples=len(corpus), compute_loss=compute_loss)
         epoch_loss = model.get_latest_training_loss()
-        log(f"Epoch: {epoch}/{epochs}; loss: {epoch_loss}")
+        logger.info(f"Epoch: {epoch}/{epochs}; loss: {epoch_loss}")
 
     model.init_sims(replace=True)
     model.save(os.path.join(model_save_path, "trw_word2vec.model"))
-    log(f"Save word2vec to {os.path.join(model_save_path, 'trw_word2vec.model')}")
+    logger.info(f"Save word2vec to {os.path.join(model_save_path, 'trw_word2vec.model')}")
 
 
 def main(cfg):
@@ -96,9 +95,9 @@ def main(cfg):
     model_save_path = cfg.featurization.feat_training._model_dir
     os.makedirs(model_save_path, exist_ok=True)
 
-    log(f"Building TRW based word2vec model and save model to {model_save_path}")
+    logger.info(f"Building TRW based word2vec model and save model to {model_save_path}")
 
-    log("Get indexid2msg from database...")
+    logger.info("Get indexid2msg from database...")
     indexid2msg = get_indexid2msg(cfg)
 
     corpus_base_dir = cfg.featurization.feat_training.temporal_rw._random_walk_corpus_dir
@@ -109,7 +108,7 @@ def main(cfg):
     ):
         with open(corpus_file_list[i], "r") as f:
             corpus = f.readlines()
-            log(f"\n{len(corpus)} lines read from {corpus_file_list[i]}")
+            logger.info(f"\n{len(corpus)} lines read from {corpus_file_list[i]}")
 
             tokenized_corpus = tokenize_corpus(corpus, indexid2msg)
 

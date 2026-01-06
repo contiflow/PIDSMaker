@@ -1,0 +1,9 @@
+# Unit Merge-based edge augmentation configuration
+# This config enables Unit Merge method for edge augmentation
+
+_include_yml: velox
+
+preprocessing:
+  build_graphs:
+    use_unit_merge_augmentation: True
+

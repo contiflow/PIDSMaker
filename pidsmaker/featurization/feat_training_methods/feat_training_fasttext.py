@@ -5,7 +5,10 @@ from gensim.models import FastText
 from gensim.models.fasttext import load_facebook_model
 
 from pidsmaker.featurization.featurization_utils import get_corpus
-from pidsmaker.utils.utils import log, log_start
+from pidsmaker.utils.utils import log_start
+import logging
+
+logger = logging.getLogger(__name__)
 
 
 def download_facebook_weights(out_dir):
@@ -31,9 +34,9 @@ def train_fasttext(corpus, cfg):
     if use_pretrained_fb_model:
         out_dir = os.path.join(cfg._artifact_dir, "fasttext_facebook_cc.en.300.bin.gz")
 
-        log("Downloading Facebook's FastText model...")
+        logger.info("Downloading Facebook's FastText model...")
         download_facebook_weights(out_dir)
-        log("Loading Facebook's FastText model...")
+        logger.info("Loading Facebook's FastText model...")
         model = load_facebook_model(out_dir)
 
     else:
@@ -59,7 +62,7 @@ def main(cfg):
     multi_dataset_training = cfg.featurization.feat_training.multi_dataset_training
     corpus = get_corpus(cfg, gather_multi_dataset=multi_dataset_training)
 
-    log("Training FastText model...")
+    logger.info("Training FastText model...")
     model = train_fasttext(
         corpus=corpus,
         cfg=cfg,

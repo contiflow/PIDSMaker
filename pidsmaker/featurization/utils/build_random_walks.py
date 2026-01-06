@@ -8,9 +8,11 @@ from pidsmaker.utils.utils import (
     gen_darpa_adj_files,
     gen_darpa_rw_file,
     get_all_files_from_folders,
-    log,
     log_start,
 )
+import logging
+
+logger = logging.getLogger(__name__)
 
 
 def preprocess_split(split: Literal["train", "val", "test"], split_files: list[str], cfg):
@@ -43,7 +45,7 @@ def preprocess_split(split: Literal["train", "val", "test"], split_files: list[s
         adjacency_file = os.path.join(adjacency_path, f"{split}-{file}.csv")
         os.makedirs(adjacency_path, exist_ok=True)
 
-        log(f"load file: {path}")
+        logger.info(f"load file: {path}")
         graph = torch.load(path)
         gen_darpa_adj_files(graph, adjacency_file)
         g.append(graph)

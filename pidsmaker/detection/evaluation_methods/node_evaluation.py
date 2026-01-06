@@ -5,6 +5,7 @@ import pandas as pd
 import torch
 
 from pidsmaker.detection.evaluation_methods.evaluation_utils import (
+    calculate_threshold,
     classifier_evaluation,
     compute_discrimination_score,
     compute_discrimination_tp,
@@ -13,7 +14,6 @@ from pidsmaker.detection.evaluation_methods.evaluation_utils import (
     get_detected_tps_node_level,
     get_ground_truth_nids,
     get_metrics_if_all_attacks_detected,
-    get_threshold,
     plot_detected_attacks_vs_precision,
     plot_discrimination_metric,
     plot_score_seen,
@@ -27,21 +27,23 @@ from pidsmaker.utils.utils import (
     get_all_files_from_folders,
     get_node_to_path_and_type,
     listdir_sorted,
-    log,
     log_tqdm,
 )
+import logging
+
+logger = logging.getLogger(__name__)
 
 
 def get_node_predictions(val_tw_path, test_tw_path, cfg, **kwargs):
-    ground_truth_nids, ground_truth_paths = get_ground_truth_nids(cfg)
-    log(f"Loading data from {test_tw_path}...")
+    ground_truth_nids, _ = get_ground_truth_nids(cfg)
+    logger.info(f"Loading data from {test_tw_path}...")
 
     threshold_method = cfg.detection.evaluation.node_evaluation.threshold_method
     if threshold_method == "magic":  # data leaking by using test data
-        thr = get_threshold(test_tw_path, threshold_method)
+        thr = calculate_threshold(test_tw_path, threshold_method)
     else:
-        thr = get_threshold(val_tw_path, threshold_method)
-    log(f"Threshold: {thr:.3f}")
+        thr = calculate_threshold(val_tw_path, threshold_method)
+    logger.info(f"Threshold: {thr:.3f}")
 
     node_to_losses = defaultdict(list)
     node_to_max_loss_tw = {}
@@ -80,6 +82,7 @@ def get_node_predictions(val_tw_path, test_tw_path, cfg, **kwargs):
         train_node_set |= set(train_graph.nodes())
 
     use_kmeans = cfg.detection.evaluation.node_evaluation.use_kmeans
+    logger.info(f"Using kmeans: {use_kmeans}")
     results = defaultdict(dict)
     for node_id, losses in node_to_losses.items():
         pred_score = reduce_losses_to_score(
@@ -106,14 +109,14 @@ def get_node_predictions(val_tw_path, test_tw_path, cfg, **kwargs):
 
 def get_node_predictions_node_level(val_tw_path, test_tw_path, cfg, **kwargs):
     ground_truth_nids, ground_truth_paths = get_ground_truth_nids(cfg)
-    log(f"Loading data from {test_tw_path}...")
+    logger.info(f"Loading data from {test_tw_path}...")
 
     threshold_method = cfg.detection.evaluation.node_evaluation.threshold_method
     if threshold_method == "magic":
-        thr = get_threshold(test_tw_path, threshold_method)
+        thr = calculate_threshold(test_tw_path, threshold_method)
     else:
-        thr = get_threshold(val_tw_path, threshold_method)
-    log(f"Threshold: {thr:.3f}")
+        thr = calculate_threshold(val_tw_path, threshold_method)
+    logger.info(f"Threshold: {thr:.3f}")
 
     node_to_values = defaultdict(lambda: defaultdict(list))
     node_to_max_loss_tw = {}
@@ -256,8 +259,10 @@ def main(
     **kwargs,
 ):
     if cfg._is_node_level:
+        logger.info("Evaluating node-level predictions")
         get_preds_fn = get_node_predictions_node_level
     else:
+        logger.info("Evaluating edge-level node predictions")
         get_preds_fn = get_node_predictions
 
     results, thr = get_preds_fn(cfg=cfg, val_tw_path=val_tw_path, test_tw_path=test_tw_path)
@@ -266,7 +271,7 @@ def main(
     os.makedirs(cfg.detection.evaluation._results_dir, exist_ok=True)
     results_save_dir = os.path.join(cfg.detection.evaluation._results_dir, "results.pth")
     torch.save(results, results_save_dir)
-    log(f"Resutls saved to {results_save_dir}")
+    logger.info(f"Resutls saved to {results_save_dir}")
 
     node_to_path = get_node_to_path_and_type(cfg)
 
@@ -285,7 +290,7 @@ def main(
     attack_to_GPs = get_GP_of_each_attack(cfg)
     attack_to_TPs = defaultdict(int)
 
-    log("Analysis of malicious nodes:")
+    logger.info("Analysis of malicious nodes:")
     nodes, y_truth, y_preds, pred_scores, max_val_loss_tw = [], [], [], [], []
     is_seen = []
     for nid, result in results.items():
@@ -304,7 +309,7 @@ def main(
         max_val_loss_tw.append(max_tw)
 
         if y_true == 1:
-            log(
+            logger.debug(
                 f"-> Malicious node {nid:<7}: loss={score:.3f} | is TP:"
                 + (" ✅ " if y_true == y_hat else " ❌ ")
                 + (node_to_path[nid]["path"])
@@ -319,7 +324,7 @@ def main(
     node2attacks = transform_attack2nodes_to_node2attacks(attack2nodes)
 
     # Plots the PR curve and scores for mean node loss
-    log(f"Saving figures to {out_dir}...")
+    logger.info(f"Saving figures to {out_dir}...")
     # plot_precision_recall(pred_scores, y_truth, pr_img_file)
     adp_score = plot_detected_attacks_vs_precision(
         pred_scores, nodes, node2attacks, y_truth, adp_img_file
@@ -353,10 +358,10 @@ def main(
     )
     stats["fp_in_malicious_tw_ratio"] = round(fp_in_malicious_tw_ratio, 3)
 
-    log("TPs per attack:")
+    logger.info("TPs per attack:")
     tps_in_atts = []
     for att, tps in attack_to_TPs.items():
-        log(f"attack {att}: {tps}")
+        logger.info(f"attack {att}: {tps}")
         tps_in_atts.append((att, tps))
 
     stats["percent_detected_attacks"] = (

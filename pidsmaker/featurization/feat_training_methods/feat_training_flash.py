@@ -9,11 +9,13 @@ from pidsmaker.featurization.featurization_utils import get_splits_to_train_feat
 from pidsmaker.utils.utils import (
     get_all_files_from_folders,
     get_indexid2msg,
-    log,
     log_start,
     log_tqdm,
     tokenize_arbitrary_label,
 )
+import logging
+
+logger = logging.getLogger(__name__)
 
 
 def get_node2corpus(cfg, splits):
@@ -97,7 +99,7 @@ def main(cfg):
     min_count = cfg.featurization.feat_training.flash.min_count
     workers = cfg.featurization.feat_training.flash.workers
 
-    log("Training word2vec model...")
+    logger.info("Training word2vec model...")
     model = Word2Vec(vector_size=emb_dim, min_count=min_count, workers=workers, epochs=epochs)
     model.build_vocab(RepeatableIterator(all_phrases), progress_per=10000)
     model.train(RepeatableIterator(all_phrases), total_examples=model.corpus_count, epochs=epochs)

@@ -23,7 +23,8 @@ from .config import (
     UNCERTAINTY_EXP_YML_FOLDER,
     Arg,
 )
-
+import logging 
+logger = logging.getLogger(__name__)
 ROOT_PROJECT_PATH = pathlib.Path(__file__).parent.parent.parent.resolve()
 ROOT_GROUND_TRUTH_DIR = os.path.join(ROOT_PROJECT_PATH, "Ground_Truth/")
 
@@ -42,6 +43,7 @@ def get_default_cfg(args):
     cfg._is_running_mc_dropout = False
 
     cfg._force_restart = args.force_restart
+    cfg._run_task = args.run_task
     cfg._use_cpu = args.cpu
     cfg._model = args.model
     cfg._tuning_mode = args.tuning_mode
@@ -95,6 +97,9 @@ def get_runtime_required_args(return_unknown_args=False, args=None):
     parser.add_argument("dataset", type=str, help="Name of the dataset")
     parser.add_argument("--force_restart",type=str, default="",
         help="The subtask or subtasks from which to restart",
+    )
+    parser.add_argument("--run_task", type=str, default="",
+        help="Run only the specified task (e.g., 'gnn_training', 'evaluation'). If not specified, all tasks will run.",
     )
     parser.add_argument("--restart_from_scratch", action="store_true",
         help="Starts pipeline in a fresh new task path",
@@ -421,9 +426,20 @@ def load_yml_file_recursive(yml_file, syntax_check=TASK_ARGS):
     with open(yml_file, "r") as file:
         user_config = yaml.safe_load(file)
     if "_include_yml" in user_config:
-        yml_to_include = get_yml_file(user_config["_include_yml"])
-        included_config = load_yml_file_recursive(yml_to_include, syntax_check) or {}
-        user_config = deep_merge_dicts(included_config, user_config)
+        # Support both single string and list of strings
+        includes = user_config["_include_yml"]
+        if isinstance(includes, str):
+            includes = [includes]
+        
+        # Process includes in order, merging each one
+        merged_config = {}
+        for yml_to_include_name in includes:
+            yml_to_include = get_yml_file(yml_to_include_name)
+            included_config = load_yml_file_recursive(yml_to_include, syntax_check) or {}
+            merged_config = deep_merge_dicts(merged_config, included_config)
+        
+        # Merge all included configs with user_config
+        user_config = deep_merge_dicts(merged_config, user_config)
     return user_config
 
 
@@ -440,10 +456,10 @@ def deep_merge_dicts(target, source):
 def get_yml_cfg(args):
     # Checks that CLI args are OK
     check_args(args)
-
+    logger.info("check args finished")
     # Inits with default configurations
     cfg = get_default_cfg(args)
-    
+    logger.info("get default cfg finished")
     # Checks that all configurations are valid and merge yml file to cfg
     yml_file = get_yml_file(args.model)
     merge_cfg_and_check_syntax(cfg, yml_file)
@@ -509,11 +525,6 @@ def check_edge_cases(cfg):
         if cfg.detection.graph_preprocessing.inter_graph_batching.used_method != "none":
             raise ValueError("TGN-based encoders do not support inter graph batching yet.")
 
-    if use_rcaid_pseudo_graph:
-        if "predict_edge_type" in decoders:
-            raise ValueError(
-                "Cannot predict edge type as it is removed in the pseudo graph transformation"
-            )
 
     if cfg.featurization.feat_training.used_method == "fasttext":
         if cfg.featurization.feat_training.fasttext.use_pretrained_fb_model:
